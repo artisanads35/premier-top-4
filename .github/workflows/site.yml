@@ -1,0 +1,51 @@
+name: Mise à jour et publication du site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/configure-pages@v6
+        id: pages
+      # Parties déjà collectées et dernières données valables
+      - uses: actions/cache@v6
+        with:
+          path: |
+            data
+            keep
+          key: parties-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: parties-
+      - run: python -m unittest
+      - name: Données du jeu, statistiques et site
+        run: python refresh.py "$SITE_URL"
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - uses: actions/deploy-pages@v5
+        id: deploy
