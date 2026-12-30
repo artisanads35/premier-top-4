@@ -1,7 +1,7 @@
 {
   "name": "Premier Top 4 : débuter sur TFT",
   "short_name": "Premier Top 4",
-  "description": "Compos, exercices et copilote de partie pour débuter sur Teamfight Tactics.",
+  "description": "Compos, guides par niveau et exercices pour débuter sur Teamfight Tactics.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

@@ -185,13 +185,13 @@ function placeUnits(units, carry) {
   list.filter(u => isRanged(o(u)) && u !== carry).forEach(u => put(u, [3, 2], [1, 2, 4, 5, 6, 3]));
   return spot;
 }
-function hexBoard(units, carry, items = {}, fresh = [], stars = {}, missing = []) {
+function hexBoard(units, carry, items = {}, fresh = [], stars = {}) {
   const spot = placeUnits(units, carry);
   const cell = i => {
     const u = spot[i], o = u && by.champion[u];
     if (!o) return `<div class="hex"><i></i></div>`;
     const its = (items[u] || []).filter(x => by.objet[x]), label = `${o.name}${stars[u] ? `, ${stars[u]} étoile${stars[u] > 1 ? "s" : ""}` : ""}, rangée ${Math.floor(i / 7) + 1}, case ${i % 7 + 1}${its.length ? ", avec " + its.map(x => by.objet[x].name).join(", ") : ""}`;
-    return `<a class="hex on k${o.cost} ${fresh.includes(u) ? "new" : ""} ${missing.includes(u) ? "miss" : ""}" data-u="${esc(u)}" href="${link("champion", u)}" aria-label="${esc(label)}" title="${esc(label)}"><i><img src="${esc(o.icon)}" alt=""></i>${stars[u] ? `<b class="st">${"★".repeat(stars[u])}</b>` : ""}${its.length ? `<span class="its">${its.map(x => `<img src="${esc(by.objet[x].icon)}" alt="">`).join("")}</span>` : ""}<span class="nm">${esc(o.name)}</span></a>`;
+    return `<a class="hex on k${o.cost} ${fresh.includes(u) ? "new" : ""}" data-u="${esc(u)}" href="${link("champion", u)}" aria-label="${esc(label)}" title="${esc(label)}"><i><img src="${esc(o.icon)}" alt=""></i>${stars[u] ? `<b class="st">${"★".repeat(stars[u])}</b>` : ""}${its.length ? `<span class="its">${its.map(x => `<img src="${esc(by.objet[x].icon)}" alt="">`).join("")}</span>` : ""}<span class="nm">${esc(o.name)}</span></a>`;
   };
   return `<div class="hexboard"><p class="side">Côté adverse</p>${[0, 1, 2, 3].map(r => `<div class="hexrow">${[0, 1, 2, 3, 4, 5, 6].map(c => cell(r * 7 + c)).join("")}</div>`).join("")}</div>`;
 }
@@ -329,79 +329,47 @@ function augBlock(c, short) {
 }
 const augComps = a => COMPS.comps.flatMap(c => { const x = (augFits(c)[a.tier] || []).find(x => x.a.id === a.id && x.fit); return x ? [{c, why: x.why}] : []; });
 
-/* ---------- Trouver ma compo ---------- */
-// Compare ce que le joueur possède aux champions et objets de chaque compo. Ce n'est pas un winrate.
-function matchComps(comps, bag, owned) {
-  return comps.map(c => {
-    const {items} = compItems(c), left = {...bag}, made = [], early = new Set(Object.values(c.levels || {}).flat());
-    const need = Object.entries(items).sort((a, b) => (b[0] === c.carry) - (a[0] === c.carry)).flatMap(([u, a]) => a.map(i => ({u, i}))), rest = [];
-    let score = 0;
-    for (const n of need) {
-      const f = by.objet[n.i]?.from || [], use = {}; f.forEach(x => use[x] = (use[x] || 0) + 1);
-      if (f.length === 2 && Object.entries(use).every(([x, k]) => (left[x] || 0) >= k)) { Object.entries(use).forEach(([x, k]) => left[x] -= k); made.push(n); score += n.u === c.carry ? 4 : 3; }
-      else rest.push(...f);
-    }
-    const parts = Object.keys(left).filter(x => left[x] > 0 && rest.includes(x)); score += parts.length;
-    const mine = owned.filter(u => c.units.includes(u)), pass = owned.filter(u => !c.units.includes(u) && early.has(u));
-    mine.forEach(u => score += u === c.carry ? 4 : goal(c, u)?.aim === 3 ? 3 : 2); score += pass.length;
-    return {c, score, made, parts, mine, pass};
-  }).filter(r => r.score > 0).sort((a, b) => b.score - a.score || compStats(b.c).top4 - compStats(a.c).top4);
-}
+/* ---------- Bien démarrer ---------- */
+// Page de référence fixe, à lire avant de jouer : elle ne demande et ne retient rien sur la partie du joueur (règles TFT de Riot).
 const COMPONENTS = () => G.items.filter(i => i.kind === "composant");
-const bagTile = i => { const n = state.find.bag[i.id] || 0; return `<span class="bag ${n ? "on" : ""}"><button data-add="${esc(i.id)}" aria-label="Ajouter ${esc(i.name)}, ${n} choisi${n > 1 ? "s" : ""}" title="${esc(i.name)}">${img(i)}<small>${esc(i.name)}</small></button>${n ? `<b>${n}</b><button class="less" data-less="${esc(i.id)}" aria-label="Retirer ${esc(i.name)}">−</button>` : ""}</span>`; };
-function finder() {
-  const f = state.find, use = new Set(COMPS.comps.flatMap(c => [...c.units, ...Object.values(c.levels || {}).flat()]));
-  const res = matchComps(COMPS.comps, f.bag, f.own), any = f.own.length || Object.values(f.bag).some(n => n), best = res[0]?.score || 1;
-  const why = r => [r.mine.length && `<li>Champions que tu as déjà : ${words(r.mine.map(u => esc(by.champion[u].name)))}</li>`, r.made.length && `<li>Tu peux fabriquer : ${words(r.made.map(m => `${esc(by.objet[m.i].name)} pour ${esc(by.champion[m.u].name)}`))}</li>`, r.parts.length && `<li>Composant${r.parts.length > 1 ? "s" : ""} utile${r.parts.length > 1 ? "s" : ""} : ${words(r.parts.map(x => esc(by.objet[x].name)))}</li>`, r.pass.length && `<li>Bon en début de partie : ${words(r.pass.map(u => esc(by.champion[u].name)))}</li>`].filter(Boolean).join("");
-  return `<h1>Trouver ma compo</h1><p>Indique ce que tu as ramassé en début de partie. On te dit vers quelles compos aller, et pourquoi.</p>${stale()}
-  <div class="duo find"><div><h2>Tes composants</h2><div class="bags">${COMPONENTS().map(bagTile).join("")}</div>
-  <h2>Tes champions</h2>${[1, 2, 3, 4].map(k => `<div class="pickrow"><span class="po k${k}">${k} PO</span><div class="picks">${G.champions.filter(c => c.cost === k && use.has(c.id)).sort((a, b) => a.name.localeCompare(b.name, "fr")).map(c => `<button class="pick k${k}" data-own="${esc(c.id)}" aria-pressed="${f.own.includes(c.id)}" title="${esc(c.name)}">${art(c)}<small>${esc(c.name)}</small></button>`).join("")}</div></div>`).join("")}</div>
-  <div class="answers"><h2 role="status">${any ? res.length ? "Ce que je te conseille" : "Rien ne correspond encore" : "Tes compos apparaîtront ici"}</h2>
-  ${any ? res.slice(0, 3).map((r, i) => `<section class="ans k${by.champion[r.c.carry].cost} ${i ? "" : "first"}"><a class="face" href="${link("compo", r.c.id)}" aria-hidden="true" tabindex="-1">${art(by.champion[r.c.carry], "", false)}</a><div><h3><a href="${link("compo", r.c.id)}">${esc(r.c.name)}</a> ${rerollTag(r.c)}</h3>${gauge(100 * r.score / best).replace(/<rect class="m".*?\/>/, "")}<ul>${why(r)}</ul><p class="small muted">${pct(compStats(r.c).top4)} de top 4, ${esc(r.c.level.toLowerCase())}</p><a class="btn ${i ? "" : "main"}" href="#/partie/${esc(r.c.id)}">Jouer cette compo</a></div></section>`).join("") + `<button class="btn" data-clear>Tout effacer</button>` : `<p class="muted">Commence par toucher un composant ou un champion.</p>`}
-  <p class="small muted">Le classement mesure ce que tu possèdes déjà de chaque compo. Ce n'est pas une chance de gagner.</p></div></div>${any && res.length ? `<button class="peek" data-peek>${art(by.champion[res[0].c.carry], "", false)}<span><small>Meilleure piste</small><b>${esc(res[0].c.name)}</b></span><span>Voir pourquoi</span></button>` : ""}`;
+const byTop4 = (a, b) => compStats(b).top4 - compStats(a).top4;
+function startsWith(i) {   // compos dont les objets utilisent ce composant, d'abord pour le champion principal
+  return COMPS.comps.map(c => {
+    const uses = Object.entries(compItems(c).items).flatMap(([u, a]) => a.filter(x => by.champion[u] && by.objet[x]?.from?.includes(i.id)).map(x => ({u, x})));
+    uses.sort((a, b) => (b.u === c.carry) - (a.u === c.carry));
+    return {c, uses, n: uses.reduce((s, x) => s + (x.u === c.carry ? 2 : 1), 0)};
+  }).filter(r => r.n).sort((a, b) => b.n - a.n || byTop4(a.c, b.c)).slice(0, 3);
+}
+function starts() {
+  const early = u => COMPS.comps.filter(c => c.units.includes(u) || [4, 5].some(n => c.levels?.[n]?.includes(u))).sort((a, b) => (b.carry === u) - (a.carry === u) || b.units.includes(u) - a.units.includes(u) || byTop4(a, b));
+  const row = o => { const l = early(o.id); return l.length ? `<li class="from k${o.cost}"><a class="face" href="${link("champion", o.id)}" aria-hidden="true" tabindex="-1">${art(o, "", false)}</a><div><h3><a href="${link("champion", o.id)}">${esc(o.name)}</a></h3><ul>${l.slice(0, 3).map(c => `<li><a href="${link("compo", c.id)}">${esc(c.name)}</a> <small class="muted">${c.carry === o.id ? "champion principal" : c.units.includes(o.id) ? "dans le plateau final" : "utile au début"}</small></li>`).join("")}</ul></div></li>` : ""; };
+  return `<h1>Bien démarrer</h1><p>À lire avant de jouer : les compos vers lesquelles mènent les premiers composants et les premiers champions. Repère deux ou trois pistes qui te plaisent, tu choisiras ensuite selon ta partie.</p>${stale()}
+  <h2>Selon les composants</h2><ul class="froms">${COMPONENTS().map(i => { const l = startsWith(i); return l.length ? `<li class="from"><a class="face" href="${link("objet", i.id)}" aria-hidden="true" tabindex="-1">${img(i)}</a><div><h3><a href="${link("objet", i.id)}">${esc(i.name)}</a></h3><ul>${l.map(r => `<li><a href="${link("compo", r.c.id)}">${esc(r.c.name)}</a> <small class="muted">${esc(by.objet[r.uses[0].x].name)} pour ${esc(by.champion[r.uses[0].u].name)}</small></li>`).join("")}</ul></div></li>` : ""; }).join("")}</ul>
+  ${[1, 2].map(k => `<h2>Selon les champions à ${k} PO</h2><ul class="froms">${G.champions.filter(c => c.cost === k).sort((a, b) => a.name.localeCompare(b.name, "fr")).map(row).join("")}</ul>`).join("")}
+  <p class="small muted">Trois compos au plus par ligne. Pour un composant : celles dont les objets conseillés l'utilisent le plus. Pour un champion : celles qui le jouent, puis les meilleurs taux de top 4. Ce n'est pas une chance de gagner.</p>`;
 }
 
-/* ---------- Mode partie ---------- */
-const liveStore = {get() { try { return JSON.parse(localStorage.getItem("tft-live") || "null"); } catch { return null; } }, set(v) { try { v ? localStorage.setItem("tft-live", JSON.stringify(v)) : localStorage.removeItem("tft-live"); } catch { /* navigation privée */ } }};
-const starOf = n => n >= 9 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0, NEED = {1: 1, 2: 3, 3: 9};
-function liveGame(c) { const l = liveStore.get(); return l && l.comp === c.id ? l : {comp: c.id, level: 4, copies: {}}; }
-function liveTip(c, l) {
-  const key = +(c.style.match(/niveau (\d)/i) || [])[1] || 8, slow = /relances/i.test(c.style), n = u => l.copies[u] || 0;
-  const miss = must3(c).filter(u => n(u) < 9), say = u => `${by.champion[u].name} (${9 - n(u)})`;
-  const phase = slow ? (l.level < key ? 0 : l.level === key && miss.length ? 1 : l.level > key || !miss.length ? 2 : 1) : l.level <= 5 ? 0 : l.level < key ? 1 : 2;
-  let alert = "";
-  if (slow && miss.length && l.level === key) alert = `Reste au niveau ${key}. Copies qui manquent : ${words(miss.map(say))}.`;
-  else if (slow && miss.length && l.level > key) alert = `Tu as dépassé le niveau ${key}, et il te manque encore : ${words(miss.map(say))}. Ils deviennent plus rares en boutique.`;
-  else if (slow && !miss.length) alert = "Tes 3 étoiles indispensables sont prêts : monte de niveau.";
-  else if (!slow && l.level < key) alert = `Économise pour atteindre le niveau ${key} avant de relancer.`;
-  else if (!slow) { const w = c.units.filter(u => by.champion[u].cost === 4 && goal(c, u)?.must && n(u) < 3); if (w.length) alert = `Relance pour : ${words(w.map(u => `${by.champion[u].name} (encore ${3 - n(u)})`))}.`; }
-  return {phase, alert};
-}
-function live(c) {
-  const l = liveGame(c), L = c.levels, {items} = compItems(c), now = l.level, n = u => l.copies[u] || 0, tip = liveTip(c, l);
-  const next = L[now + 1] ? L[now + 1].filter(u => !L[now].includes(u)) : [], out = L[now + 1] ? L[now].filter(u => !L[now + 1].includes(u)) : [];
-  const aim = u => goal(c, u)?.aim || 1, buy = [...new Set([...L[now], ...must3(c), ...next])].sort((a, b) => (n(a) >= NEED[aim(a)]) - (n(b) >= NEED[aim(b)]) || aim(b) - aim(a) || by.champion[a].cost - by.champion[b].cost);
-  const row = u => { const o = by.champion[u], k = NEED[aim(u)], got = Math.min(n(u), 9), soon = !L[now].includes(u); return `<li class="buy k${o.cost} ${got >= k ? "ok" : ""}"><button class="plus" data-copy="${esc(u)}" aria-label="J'ai une copie de plus de ${esc(o.name)} (${got} sur ${k})">${art(o)}<span><b>${esc(o.name)}</b><small>${o.cost} PO${soon ? next.includes(u) ? `, au niveau ${now + 1}` : ", plus tard" : ""}</small></span><span class="pips" aria-hidden="true">${Array.from({length: k}, (_, i) => `<i class="${i < got ? "f" : ""}"></i>`).join("")}</span></button><button class="less" data-uncopy="${esc(u)}" aria-label="Retirer une copie de ${esc(o.name)}" ${got ? "" : "disabled"}>−</button></li>`; };
-  const phase = (c.plan[tip.phase] || c.plan.at(-1)).replace(/^[^:]{3,12} : /, "");
-  return `<div class="livehead"><a class="face" href="${link("compo", c.id)}" aria-label="Fiche ${esc(c.name)}">${art(by.champion[c.carry], "", false)}</a><div><p class="kick">Mode partie</p><h1>${esc(c.name)}</h1></div>
-  <div class="lvl" role="group" aria-label="Ton niveau"><button class="btn" data-live="-1" aria-label="Niveau précédent" ${now <= 4 ? "disabled" : ""}>−</button><p role="status"><small>Niveau</small><b>${now}</b></p><button class="btn main" data-live="1" aria-label="Niveau suivant" ${now >= 9 ? "disabled" : ""}>+</button></div></div>
-  <div class="now"><p><b>Maintenant :</b> ${esc(phase[0].toUpperCase() + phase.slice(1))}</p>${tip.alert ? `<p class="alert">${esc(tip.alert)}</p>` : ""}</div>
-  <div class="duo livegrid"><div>${hexBoard(L[now], L[now].includes(c.carry) ? c.carry : L[now].find(u => /Carry|Caster/.test(by.champion[u]?.role) && isRanged(by.champion[u])), items, [], Object.fromEntries(L[now].filter(n).map(u => [u, starOf(n(u))])), L[now].filter(u => !n(u)))}${traitBar(L[now])}
-  ${next.length ? `<p class="nextup"><b>Au niveau ${now + 1} :</b> fais entrer ${names(next)}${out.length ? ` à la place de ${names(out)}` : ""}.</p>` : `<p class="nextup"><b>Plateau final atteint.</b> Cherche les étoiles qui te manquent.</p>`}</div>
-  <div><h2>À acheter</h2><p class="small muted">Touche un champion à chaque copie achetée. Le plateau s'allume au fur et à mesure.</p><ul class="buys">${buy.map(row).join("")}</ul></div></div>
-  <h2>Objets à fabriquer</h2>${kits(items)}
+/* ---------- Guides par niveau ---------- */
+function guide(c) {
+  const L = c.levels, lv = Object.keys(L).map(Number), {items} = compItems(c), end = L[lv.at(-1)];
+  const step = (n, i) => { const old = i ? L[lv[i - 1]] : [], add = L[n].filter(u => !old.includes(u)), out = old.filter(u => !L[n].includes(u));
+    return `<li class="rung"><p class="num"><small>Niveau</small><b>${n}</b></p><div><p>${i ? `${add.length ? `<b>Entre :</b> ${names(add)}. ` : ""}${out.length ? `<b>Sort :</b> ${names(out)}.` : ""}` : "<b>Plateau de départ</b>"}</p><div class="crew">${L[n].filter(u => by.champion[u]).map(u => `<a class="k${by.champion[u].cost} ${i && add.includes(u) ? "in" : ""}" href="${link("champion", u)}" title="${esc(by.champion[u].name)}">${art(by.champion[u])}<small>${esc(by.champion[u].name)}</small></a>`).join("")}</div></div></li>`; };
+  return `<div class="livehead"><a class="face" href="${link("compo", c.id)}" aria-label="Fiche ${esc(c.name)}">${art(by.champion[c.carry], "", false)}</a><div><p class="kick">Guide par niveau</p><h1>${esc(c.name)}</h1></div></div>
+  <p>À lire avant de jouer. Ce sont des repères généraux : en partie, c'est toi qui décides selon ce que tu trouves.</p>${stale()}
+  <h2>Le plan</h2><ol class="phases">${c.plan.map(phase).join("")}</ol>
+  <h2>Le plateau, niveau par niveau</h2><ol class="rungs">${lv.map(step).join("")}</ol>
+  <h2>Le placement final</h2>${hexBoard(end, c.carry, items, [], Object.fromEntries(end.filter(u => goal(c, u)).map(u => [u, goal(c, u).aim])))}
+  ${starBlock(c)}
+  <h2>Objets à viser</h2>${kits(items)}
   ${augBlock(c, true)}
-  <div class="cta"><a class="btn" href="${link("compo", c.id)}">Fiche complète</a><button class="btn" data-live="new">Nouvelle partie</button><a class="btn" href="#/trouver">Changer de compo</a></div>`;
+  <div class="cta"><a class="btn main" href="${link("compo", c.id)}">Fiche complète</a><a class="btn" href="#/guide">Autres guides</a></div>`;
 }
-
-// Entrée du Mode partie : reprendre, ou choisir sa compo.
-function lobby() {
-  const s = liveStore.get(), c = s && by.compo[s.comp], n = c ? Object.values(s.copies).reduce((a, b) => a + b, 0) : 0;
-  return `<h1>Mode partie</h1><p>Garde cette page à côté du jeu. Tu indiques ton niveau et tes achats, elle te dit qui acheter, quand monter de niveau et quoi fabriquer.</p>${stale()}
-  ${c ? `<a class="panel resume" href="#/partie/${esc(c.id)}">${art(by.champion[c.carry], "", false)}<span><small>Partie en cours</small><b>${esc(c.name)}</b><span>Niveau ${s.level}, ${n} copie${n > 1 ? "s" : ""} achetée${n > 1 ? "s" : ""}</span><i class="btn main">Reprendre</i></span></a>` : ""}
-  <h2>${c ? "Ou commence avec une autre compo" : "Quelle compo joues-tu ?"}</h2><div class="grid cards choose">${COMPS.comps.map(x => `<a class="card k${by.champion[x.carry].cost}" href="#/partie/${esc(x.id)}">${art(by.champion[x.carry])}<span class="cap"><b>${esc(x.name)}</b><small>${esc(x.level)}</small></span></a>`).join("")}</div>
-  <div class="note"><b>Tu ne sais pas encore ?</b><p>Indique tes composants et tes premiers champions, on te propose une compo.</p><a class="btn" href="#/trouver">Trouver ma compo</a></div>`;
+function guides() {
+  return `<h1>Guides par niveau</h1><p>Choisis une compo et lis son guide avant de lancer ta partie : le plan, qui entre à chaque niveau, les étoiles et les objets à viser.</p>${stale()}
+  <div class="grid cards choose">${COMPS.comps.map(x => `<a class="card k${by.champion[x.carry].cost}" href="#/guide/${esc(x.id)}">${art(by.champion[x.carry])}<span class="cap"><b>${esc(x.name)}</b><small>${esc(x.level)}</small></span></a>`).join("")}</div>
+  <div class="note"><b>Tu ne sais pas laquelle choisir ?</b><p>Regarde vers quelles compos mènent les premiers composants et champions.</p><a class="btn" href="#/departs">Bien démarrer</a></div>`;
 }
+const phase = p => { const [, k, t] = p.match(/^([^:]{3,12}) : (.*)$/s) || [, "", p]; return `<li>${k ? `<h3>${esc(k)}</h3>` : ""}<p>${esc(t[0].toUpperCase() + t.slice(1))}</p></li>`; };
 
 /* ---------- Carte de la méta ---------- */
 function metaMap() {
@@ -507,19 +475,18 @@ const card = o => `<a class="card k${o.cost}" href="${link("champion", o.id)}">$
 const poster = c => { const s = compStats(c), o = by.champion[c.carry]; return `<a class="slice k${o.cost}" href="${link("compo", c.id)}">${art(o, "", false)}<span class="cap"><span class="tier">${esc(c.tier)}</span><b>${esc(c.name)}</b><span class="n">${pct(s.top4)} <small>top 4</small></span></span></a>`; };
 const tile = (t, o) => t === "champion" ? card(o) : t === "augment" ? augCard(o) : `<a class="tile" href="${link(t, o.id)}">${img(o)}<div><b>${esc(o.name)}</b><small>${esc(sub(t, o))}</small></div></a>`;
 
-const state = {compos: {sort: "tier", level: "Toutes", style: "Tous"}, browse: {}, level: 9, train: null, family: "Toutes", find: {bag: {}, own: []}};
+const state = {compos: {sort: "tier", level: "Toutes", style: "Tous"}, browse: {}, level: 9, train: null, family: "Toutes"};
 const VIEWS = {
   home() {
-        const solid = COMPS.comps.filter(c => !rareTag(c)), top = (solid.length < 5 ? COMPS.comps : solid).slice(0, 5), demo = usable().find(e => e.kind === "boutique"), saved = liveStore.get(), game = saved && by.compo[saved.comp] ? saved : null;
+        const solid = COMPS.comps.filter(c => !rareTag(c)), top = (solid.length < 5 ? COMPS.comps : solid).slice(0, 5), demo = usable().find(e => e.kind === "boutique");
     const moved = w => PATCH.changes.filter(c => c.way === w && by.champion[c.id]).slice(0, 4);
     const moves = (w, t) => moved(w).length ? `<section><h3 class="${w}">${t}</h3><div class="grid cards">${moved(w).map(c => card(by.champion[c.id])).join("")}</div></section>` : "";
     const face = (n, i) => G.champions.find(x => x.en === n) || by.champion[top[i].carry];
     const panel = (href, o, kick, title, text, cta, main) => `<a class="panel ${main ? "hotp" : ""}" href="${href}">${art(o, "", false)}<span><small>${kick}</small><b>${title}</b><span>${text}</span><i class="btn ${main ? "main" : ""}">${cta}</i></span></a>`;
-    return `<div class="hero"><h1>Vise ton premier top 4</h1><p>Finir dans les 4 premiers sur 8, c'est déjà gagner. On t'accompagne avant, pendant et après ta partie.</p></div>
-    <div class="launch">${panel("#/trouver", face("Twisted Fate", 0), "En début de partie", "Trouver ma compo", "Dis ce que tu as ramassé, on te dit quoi jouer.", "Commencer")}${panel(game ? `#/partie/${esc(game.comp)}` : "#/partie", game ? by.champion[by.compo[game.comp].carry] : face("Draven", 4), "Pendant la partie", "Mode partie", game ? `${esc(by.compo[game.comp].name)}, niveau ${game.level}` : "Qui acheter, quand monter, quoi fabriquer.", game ? "Reprendre" : "Lancer", true)}${panel("#/apprendre", face("Sona", 2), "Entre deux parties", "Apprendre", "Des situations à résoudre, toutes expliquées.", "M'entraîner")}</div>${stale()}
+    return `<div class="hero"><h1>Vise ton premier top 4</h1><p>Finir dans les 4 premiers sur 8, c'est déjà gagner. Choisis ta compo avant de jouer, puis entraîne-toi entre deux parties.</p></div>
+    <div class="launch">${panel("#/departs", face("Twisted Fate", 0), "Avant la partie", "Bien démarrer", "Où mènent les premiers composants et champions.", "Voir les pistes")}${panel("#/guide", face("Draven", 4), "Avant la partie", "Guides par niveau", "Le plan de chaque compo, étape par étape.", "Choisir", true)}${panel("#/apprendre", face("Sona", 2), "Entre deux parties", "Apprendre", "Des situations à résoudre, toutes expliquées.", "M'entraîner")}</div>${stale()}
     <h2 class="sr">Compos les plus fortes, patch ${esc(COMPS.patch)}</h2><div class="bleed lineup">${top.map(poster).join("")}</div>
     <div class="under"><p>Les 5 têtes d'affiche du patch ${esc(COMPS.patch)}</p><a class="btn" href="#/compos">Voir les ${COMPS.comps.length} compos</a></div>
-    <section class="start"><h2>Qu'as-tu ramassé ?</h2><p>Touche tes premiers composants : on te dit vers quelle compo aller.</p><div class="bags">${COMPONENTS().map(bagTile).join("")}</div></section>
     ${demo ? `<section class="bleed hot"><div class="wrap"><div><h2>Que prends-tu dans cette boutique ?</h2><p>Un plateau, ton or, tes PV : tu décides, puis on t'explique la logique de chaque choix.</p><button class="btn main" data-train="boutique">Jouer cette situation</button></div><div class="minishop" aria-hidden="true">${demo.options.map(o => { const c = by.champion[o.unit]; return `<span class="card k${c.cost}">${art(c)}<span class="cap"><b>${esc(c.name)}</b><span class="po">${c.cost} PO</span></span></span>`; }).join("")}</div></div></section>` : ""}
     <h2>Ce que le patch ${esc(PATCH.patch)} a changé</h2><div class="cols">${moves("buff", "Renforcés")}${moves("nerf", "Affaiblis")}</div><p><a href="#/patch">Tous les changements</a></p>${listNote(top)}`;
   },
@@ -537,8 +504,7 @@ const VIEWS = {
   compo(c) {
     const s = compStats(c);
     const {items, guess} = compItems(c);
-    const phase = p => { const [, k, t] = p.match(/^([^:]{3,12}) : (.*)$/s) || [, "", p]; return `<li>${k ? `<h3>${esc(k)}</h3>` : ""}<p>${esc(t[0].toUpperCase() + t.slice(1))}</p></li>`; };
-    return `${banner(by.champion[c.carry], `<p class="kick"><span class="tier">${esc(c.tier)}</span> ${rerollTag(c)}${rareTag(c)} ${esc(c.level)}, ${esc(c.style.toLowerCase())}</p><h1>${esc(c.name)}</h1><p>${esc(c.why)}</p>${statBlock(s)}<div class="cta"><a class="btn main" href="#/partie/${esc(c.id)}">Jouer cette compo</a></div>`)}${stale()}
+    return `${banner(by.champion[c.carry], `<p class="kick"><span class="tier">${esc(c.tier)}</span> ${rerollTag(c)}${rareTag(c)} ${esc(c.level)}, ${esc(c.style.toLowerCase())}</p><h1>${esc(c.name)}</h1><p>${esc(c.why)}</p>${statBlock(s)}<div class="cta"><a class="btn main" href="#/guide/${esc(c.id)}">Guide par niveau</a></div>`)}${stale()}
     ${levelBlock(c, items)}
     ${starBlock(c)}
     <h2>Objets</h2>${kits(items)}
@@ -616,27 +582,29 @@ function browse(k, f = state.browse[k] || 0) {
 
 // Chemin parcouru, attaché à chaque étape de l'historique du navigateur : il reste juste après un retour, une avance ou un rechargement.
 let trail = history.state?.trail || [];
-const LISTS = {champions: "tous les champions", traits: "tous les traits", objets: "tous les objets", augments: "tous les augments", compos: "toutes les compos", partie: "Mode partie", trouver: "Accueil"};
+const LISTS = {champions: "tous les champions", traits: "tous les traits", objets: "tous les objets", augments: "tous les augments", compos: "toutes les compos", guide: "Guides par niveau"};
 function backBar(k, id) {
   const box = $("#back"), a = box.querySelector("a"), last = trail.at(-1);
-  box.hidden = !(id && LISTS[k] || k === "trouver"); if (box.hidden) return;
-  a.href = last ? last.hash || "#/" : k === "trouver" ? "#/" : "#/" + k;
+  box.hidden = !(id && LISTS[k]); if (box.hidden) return;
+  a.href = last ? last.hash || "#/" : "#/" + k;
   a.querySelector("span").textContent = "Retour : " + (last ? last.name : LISTS[k]);
 }
+// Anciennes adresses, encore présentes dans des liens partagés.
+const MOVED = {debuter: "apprendre", trouver: "departs", partie: "guide"};
 function walk(from, name) {
   if (history.state?.trail) { trail = history.state.trail; return; }   // étape déjà visitée
-  if (from !== "#/debuter") trail = [...trail, {hash: from, name}];
+  if (!MOVED[from.slice(2).split("/")[0]]) trail = [...trail, {hash: from, name}];
   history.replaceState({trail}, "");
 }
 function route(focus) {
   const [k = "", raw] = location.hash.replace(/^#\/?/, "").split("/");
-  if (k === "debuter") return location.replace("#/apprendre");
+  if (MOVED[k]) return location.replace("#/" + MOVED[k] + (raw ? "/" + raw : ""));
   let id = ""; try { id = decodeURIComponent(raw || ""); } catch { /* adresse mal formée */ }
   const type = Object.keys(PATHS).find(t => PATHS[t] === k);
   let html;
   if (id && type) html = by[type][id] ? VIEWS[type](by[type][id]) : `<h1>Fiche introuvable</h1><p>Elle a peut-être disparu avec une mise à jour. Utilise la recherche pour retrouver ce que tu cherches.</p>`;
-  else if (k === "trouver") html = finder();
-  else if (k === "partie") html = by.compo[id] ? live(by.compo[id]) : lobby();
+  else if (k === "departs") html = starts();
+  else if (k === "guide") html = by.compo[id] ? guide(by.compo[id]) : guides();
   else if (k === "compos") html = VIEWS.compos();
   else if (BROWSE[k]) html = browse(k);
   else html = (k === "apprendre" || k === "patch" ? VIEWS[k] : VIEWS.home)();
@@ -693,24 +661,6 @@ async function load() {
   AUGS.rank = AUGS.set === G.set ? Object.fromEntries(Object.entries(AUGS.tiers || {}).flatMap(([k, l]) => l.map(i => [i, k]))) : {};
   build();
 }
-function playClick(b) {
-  const d = b.dataset, f = state.find, sel = (k, v) => `[data-${k}="${CSS.escape(v)}"]`;
-  if (d.tr) return showTrait(b);
-  if ("peek" in d) return $(".answers").scrollIntoView({behavior: reduced() ? "auto" : "smooth"});
-  if (d.add || d.less) {
-    const id = d.add || d.less; f.bag[id] = Math.max(0, Math.min(9, (f.bag[id] || 0) + (d.add ? 1 : -1)));
-    if (location.hash !== "#/trouver") { state.click = true; location.hash = "#/trouver"; return; }
-    return redraw(sel(d.less && f.bag[id] ? "less" : "add", id));
-  }
-  if (d.own) { f.own = f.own.includes(d.own) ? f.own.filter(x => x !== d.own) : [...f.own, d.own]; return redraw(sel("own", d.own)); }
-  if ("clear" in d) { state.find = {bag: {}, own: []}; return redraw(sel("add", COMPONENTS()[0].id)); }
-  const c = by.compo[decodeURIComponent(location.hash.split("/")[2] || "")]; if (!c) return;
-  const l = liveGame(c); let to;
-  if (d.live === "new") { l.level = 4; l.copies = {}; to = sel("live", "1"); }
-  else if (d.live) { l.level = Math.max(4, Math.min(9, l.level + +d.live)); to = sel("live", d.live); }
-  else { const u = d.copy || d.uncopy; l.copies[u] = Math.max(0, Math.min(9, (l.copies[u] || 0) + (d.copy ? 1 : -1))); to = sel(d.uncopy && l.copies[u] ? "uncopy" : "copy", u); }
-  liveStore.set(l); redraw(to); if ($(to)?.disabled) $("#main").focus({preventScroll: true});
-}
 // Navigation : l'illustration cliquée devient la bannière, et « retour » retrouve sa place dans la liste.
 const seen = {}; history.scrollRestoration = "manual";
 let hash = location.hash;
@@ -744,7 +694,7 @@ document.addEventListener("click", e => {
   else if (e.target.closest("#results a")) close();
   const tb = e.target.closest("[data-train],[data-pick],[data-check],[data-next],[data-quit]"); if (tb) return trainClick(tb);
   const lb = e.target.closest("[data-level]"); if (lb) { state.level = +lb.dataset.level; return redraw(`[data-level="${state.level}"]`); }
-  const act = e.target.closest("[data-peek],[data-tr],[data-add],[data-less],[data-own],[data-clear],[data-live],[data-copy],[data-uncopy]"); if (act) return playClick(act);
+  const tr = e.target.closest("[data-tr]"); if (tr) return showTrait(tr);
   const fb = e.target.closest("[data-fam]"); if (fb) { state.family = fb.dataset.fam; return redraw(`[data-fam="${state.family}"]`); }
   const b = e.target.closest(".filters button"); if (!b) return;
   const box = b.parentElement, d = b.dataset;
