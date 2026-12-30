@@ -1,0 +1,179 @@
+[
+ {
+  "augment": "DA_Olaf19_HeroAugment",
+  "champion": "DA_Olaf19",
+  "role": "Tireur physique à distance",
+  "kind": "AD",
+  "items": [
+   "DA_SpearOfShojin",
+   "DA_InfinityEdge",
+   "DA_LastWhisper"
+  ],
+  "win": [
+   "Place Olaf au fond : avec cet augment, ce n'est plus un tank.",
+   "Sa compétence gagne en puissance à chaque utilisation : donne-lui du mana et du temps.",
+   "Prévois un autre tank devant, puisque Olaf ne tient plus ce rôle."
+  ],
+  "units": [
+   "DA_Olaf19",
+   "DA_Gnar19",
+   "DA_Swain19",
+   "DA_Vayne19",
+   "DA_Locke19",
+   "DA_Yorick19",
+   "DA_Kayle19",
+   "DA_Zac19"
+  ]
+ },
+ {
+  "augment": "DA_Kennen19_HeroAugment",
+  "champion": "DA_Kennen19",
+  "role": "Assassin magique",
+  "kind": "AP",
+  "items": [
+   "DA_HandOfJustice",
+   "DA_JeweledGauntlet",
+   "DA_HextechGunblade"
+  ],
+  "win": [
+   "Fais-lui réaliser un maximum d'éliminations : chacune renforce sa compétence de façon permanente.",
+   "Prends l'augment tôt pour accumuler plus longtemps.",
+   "Prévois un autre tank devant."
+  ],
+  "units": [
+   "DA_Kennen19",
+   "DA_Qiyana19",
+   "DA_Senna19",
+   "DA_Ekko19",
+   "DA_Yasuo19",
+   "DA_KSante19",
+   "DA_Leona19",
+   "DA_Nasus19"
+  ]
+ },
+ {
+  "augment": "DA_Elise19_HeroAugment",
+  "champion": "DA_Elise19",
+  "role": "Assassin magique",
+  "kind": "AP",
+  "items": [
+   "DA_HandOfJustice",
+   "DA_JeweledGauntlet",
+   "DA_HextechGunblade"
+  ],
+  "win": [
+   "Sa morsure se relance sur les ennemis à faibles PV après une élimination : un premier kill rapide lance l'enchaînement.",
+   "Des alliés qui blessent toute l'équipe adverse l'aident à enchaîner."
+  ],
+  "units": [
+   "DA_Elise19",
+   "DA_Annie19",
+   "DA_Lux19",
+   "DA_Briar19",
+   "DA_Jinx19",
+   "DA_Shyvana19",
+   "DA_Aurora19",
+   "DA_Thresh19"
+  ]
+ },
+ {
+  "augment": "DA_Annie19_HeroAugment",
+  "champion": "DA_Annie19",
+  "role": "Lanceuse de compétences",
+  "kind": "AP",
+  "items": [
+   "DA_SpearOfShojin",
+   "DA_JeweledGauntlet",
+   "DA_RabadonsDeathcap"
+  ],
+  "win": [
+   "Joue Tibbers en même temps : Annie saute sur lui au début du combat.",
+   "Rends Tibbers solide, car elle dépend de lui."
+  ],
+  "units": [
+   "DA_Annie19",
+   "DA_Tibbers19",
+   "DA_Elise19",
+   "DA_Shyvana19",
+   "DA_Jinx19",
+   "DA_Aurora19",
+   "DA_Swain19",
+   "DA_Mel19"
+  ]
+ },
+ {
+  "augment": "DA_Lillia19_HeroAugment",
+  "champion": "DA_Lillia19",
+  "role": "Combattante magique",
+  "kind": "AP",
+  "items": [
+   "DA_SpearOfShojin",
+   "DA_JeweledGauntlet",
+   "DA_HextechGunblade"
+  ],
+  "win": [
+   "Ses dégâts se cumulent dans la durée : elle doit survivre longtemps.",
+   "Prévois un vrai tank pour attirer l'attention à sa place."
+  ],
+  "units": [
+   "DA_Lillia19",
+   "DA_Neeko19",
+   "DA_Gragas19",
+   "DA_Evelynn19",
+   "DA_Leona19",
+   "DA_19_Ahri",
+   "DA_Kaisa19",
+   "DA_KSante19"
+  ]
+ },
+ {
+  "augment": "DA_Sett19_HeroAugment",
+  "champion": "DA_Sett19",
+  "role": "Combattant physique",
+  "kind": "AD",
+  "items": [
+   "DA_Bloodthirster",
+   "DA_TitansResolve",
+   "DA_SteraksGage"
+  ],
+  "win": [
+   "Son coup de poing peut exécuter : associe-le à des alliés qui entament les tanks.",
+   "Donne-lui de quoi survivre au contact."
+  ],
+  "units": [
+   "DA_Sett19",
+   "DA_Kayn19",
+   "DA_Ezreal19",
+   "DA_KSante19",
+   "DA_Yone19",
+   "DA_Alune19",
+   "DA_Thresh19",
+   "DA_Galio19"
+  ]
+ },
+ {
+  "augment": "DA_Renekton19_HeroAugment",
+  "champion": "DA_Renekton19",
+  "role": "Combattant physique",
+  "kind": "AD",
+  "items": [
+   "DA_Bloodthirster",
+   "DA_TitansResolve",
+   "DA_SteraksGage"
+  ],
+  "win": [
+   "Il n'entre en jeu que lorsqu'un allié est en danger : garde une première ligne sans lui.",
+   "Il arrive tard, donc ses dégâts doivent faire basculer la fin du combat."
+  ],
+  "units": [
+   "DA_Renekton19",
+   "DA_Taric19",
+   "DA_Ashe19",
+   "DA_Syndra19",
+   "DA_Zac19",
+   "DA_Graves19",
+   "DA_Zoe19",
+   "DA_Thresh19"
+  ]
+ }
+]

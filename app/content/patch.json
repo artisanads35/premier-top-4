@@ -1,0 +1,188 @@
+{
+ "patch": "19.2",
+ "date": "15 décembre 2026",
+ "source": "https://teamfighttactics.leagueoflegends.com/fr-fr/news/game-updates/teamfight-tactics-patch-19-2/",
+ "changes": [
+  {
+   "id": "DA_Annie19",
+   "way": "nerf",
+   "note": "Bouclier réduit (correctif du 18 décembre)"
+  },
+  {
+   "id": "DA_Jax19",
+   "way": "nerf",
+   "note": "Attaque renforcée et laser EDM moins forts"
+  },
+  {
+   "id": "DA_Ziggs19",
+   "way": "nerf",
+   "note": "Dégâts à l'impact réduits"
+  },
+  {
+   "id": "DA_Ashe19",
+   "way": "nerf",
+   "note": "Effets à l'impact : 60 % → 45 %"
+  },
+  {
+   "id": "DA_Gragas19",
+   "way": "nerf",
+   "note": "Soins réduits"
+  },
+  {
+   "id": "DA_Seraphine19_Indie",
+   "way": "nerf",
+   "note": "Dégâts de compétence réduits"
+  },
+  {
+   "id": "DA_Evelynn19",
+   "way": "nerf",
+   "note": "Résistance ignorée : 40 % → 35 %"
+  },
+  {
+   "id": "DA_Aurora19",
+   "way": "nerf",
+   "note": "Portée de bond : 10 → 4 hexagones"
+  },
+  {
+   "id": "DA_Graves19",
+   "way": "nerf",
+   "note": "Effets à l'impact : 60 % → 40 %"
+  },
+  {
+   "id": "DA_Lillia19",
+   "way": "buff",
+   "note": "Soins augmentés"
+  },
+  {
+   "id": "DA_Neeko19",
+   "way": "buff",
+   "note": "Dégâts de compétence augmentés"
+  },
+  {
+   "id": "DA_Varus19",
+   "way": "buff",
+   "note": "Mana max : 70 → 65"
+  },
+  {
+   "id": "DA_Camille19",
+   "way": "buff",
+   "note": "Dégâts de compétence augmentés"
+  },
+  {
+   "id": "DA_RenataGlasc19",
+   "way": "buff",
+   "note": "Dégâts de compétence augmentés"
+  },
+  {
+   "id": "DA_Tristana19",
+   "way": "buff",
+   "note": "Dégâts de compétence augmentés"
+  },
+  {
+   "id": "DA_Briar19",
+   "way": "buff",
+   "note": "Attaques renforcées plus fortes"
+  },
+  {
+   "id": "DA_Ekko19",
+   "way": "buff",
+   "note": "Passif : 30 % → 35 %"
+  },
+  {
+   "id": "DA_KSante19",
+   "way": "buff",
+   "note": "Bouclier augmenté"
+  },
+  {
+   "id": "DA_Jinx19",
+   "way": "buff",
+   "note": "Dégâts par projectile augmentés"
+  },
+  {
+   "id": "DA_Kayle19",
+   "way": "buff",
+   "note": "Durée de compétence : 4 → 4,5 s"
+  },
+  {
+   "id": "DA_Thresh19",
+   "way": "buff",
+   "note": "Soin initial augmenté"
+  },
+  {
+   "id": "DA_Yuumi19",
+   "way": "buff",
+   "note": "Dégâts des disques augmentés"
+  },
+  {
+   "id": "DA_DrMundo19",
+   "way": "buff",
+   "note": "Résistances et soins augmentés"
+  },
+  {
+   "id": "DA_Aphelios19",
+   "way": "buff",
+   "note": "Dégâts d'attaque : 60 → 65"
+  },
+  {
+   "id": "DA_Smeech19",
+   "way": "buff",
+   "note": "Dégâts et bouclier augmentés"
+  },
+  {
+   "id": "DA_TwistedFate19",
+   "way": "buff",
+   "note": "Dégâts à la cible principale augmentés"
+  },
+  {
+   "id": "DA_Arcanist19",
+   "way": "buff",
+   "note": "Palier 6 : plus de puissance pour l'équipe et les Arcanistes"
+  },
+  {
+   "id": "DA_Heartsteel19",
+   "way": "buff",
+   "note": "Palier 7 : bonus de 120 % → 140 %"
+  },
+  {
+   "id": "DA_Hitmaker19",
+   "way": "buff",
+   "note": "Palier 4 : 40 % → 45 % de dégâts d'attaque"
+  },
+  {
+   "id": "DA_Virtuosos19",
+   "way": "ajusté",
+   "note": "Palier 4 affaibli, palier 6 renforcé"
+  },
+  {
+   "id": "DA_Illbeats19",
+   "way": "ajusté",
+   "note": "Plus de chances d'obtenir de l'or, mais moins par élimination en fin de partie"
+  },
+  {
+   "id": "DA_Jazz19",
+   "way": "ajusté",
+   "note": "Palier 4 refondu : bonus 50 % plus efficace pour les champions Jazz"
+  },
+  {
+   "id": "DA_AdaptiveHelm",
+   "way": "buff",
+   "note": "Résistances : 30 → 35"
+  },
+  {
+   "id": "DA_DragonsClaw",
+   "way": "buff",
+   "note": "PV max : 6 % → 9 %"
+  },
+  {
+   "id": "DA_NashorsTooth",
+   "way": "buff",
+   "note": "Vitesse d'attaque : 10 % → 15 %"
+  },
+  {
+   "id": "DA_SteadfastHeart",
+   "way": "buff",
+   "note": "PV : 250 → 300"
+  }
+ ],
+ "start": "2026-12-15"
+}

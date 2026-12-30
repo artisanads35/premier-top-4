@@ -1,0 +1,1328 @@
+{
+ "set": 19,
+ "patch": "19.2",
+ "sources": {
+  "slides": {
+   "name": "« How to Play Stage 1 + 2 Like a Beast », présentation d'un coach qui se dit top 20",
+   "url": "https://docs.google.com/presentation/d/1maMTNSM1CW_EM6Qifn4FfUSka6AW_Hr3EcpQ3Vq7iDA/htmlpresent"
+  },
+  "mobalytics": {
+   "name": "Guide débutant de Mobalytics (set 19)",
+   "url": "https://mobalytics.gg/tft/guides/tft-beginners-guide"
+  },
+  "esports": {
+   "name": "Conseils de Yenwei, esports.gg (2023)",
+   "url": "https://esports.gg/guides/teamfight-tactics/teamfight-tactics-tips-to-help-you-become-a-better-player"
+  },
+  "leveling": {
+   "name": "Guide des niveaux de Yenwei, esports.gg (2024)",
+   "url": "https://esports.gg/guides/teamfight-tactics/tft-tip-tuesday-beginner-guide-to-leveling"
+  },
+  "jeu": {
+   "name": "Descriptions officielles des traits, objets et compétences du set",
+   "url": ""
+  }
+ },
+ "exercises": [
+  {
+   "id": "shop-paires",
+   "kind": "boutique",
+   "title": "Compléter ses paires",
+   "stage": "2-1",
+   "level": 4,
+   "gold": 8,
+   "hp": 100,
+   "board": [
+    [
+     "DA_Nasus19",
+     1,
+     []
+    ],
+    [
+     "DA_Kennen19",
+     1,
+     []
+    ],
+    [
+     "DA_Qiyana19",
+     1,
+     []
+    ],
+    [
+     "DA_Samira19",
+     1,
+     []
+    ]
+   ],
+   "bench": [
+    [
+     "DA_Nasus19",
+     1,
+     []
+    ]
+   ],
+   "components": [],
+   "note": "",
+   "ask": "Quels champions achètes-tu ? Tu peux en choisir plusieurs, ou aucun.",
+   "options": [
+    {
+     "unit": "DA_Nasus19",
+     "verdict": "buy",
+     "why": "C'est ta 3e copie : Nasus passe 2 étoiles tout de suite. C'est le meilleur achat possible en début de partie."
+    },
+    {
+     "unit": "DA_Kennen19",
+     "verdict": "buy",
+     "why": "Pour 1 PO, tu formes une paire sur un tank que tu joues déjà. Il manquera une seule copie pour les 2 étoiles."
+    },
+    {
+     "unit": "DA_Karthus19",
+     "verdict": "skip",
+     "why": "Aucun trait commun avec ton plateau : il prendrait une place sur le banc sans te renforcer."
+    },
+    {
+     "unit": "DA_Zoe19",
+     "verdict": "skip",
+     "why": "Pas cher, mais elle ne sert ni ton plateau actuel ni une paire."
+    },
+    {
+     "unit": "DA_Varus19",
+     "verdict": "skip",
+     "why": "Aucun trait commun avec ton plateau. Acheter « au cas où » finit par vider ta réserve."
+    }
+   ],
+   "rule": "D'abord les achats qui améliorent ton plateau maintenant : une 3e copie, puis une paire utile. Le reste attend.",
+   "source": "slides"
+  },
+  {
+   "id": "shop-palier",
+   "kind": "boutique",
+   "title": "Rester sur son palier d'intérêts",
+   "stage": "2-5",
+   "level": 5,
+   "gold": 22,
+   "hp": 86,
+   "board": [
+    [
+     "DA_Ashe19",
+     1,
+     []
+    ],
+    [
+     "DA_Taric19",
+     1,
+     []
+    ],
+    [
+     "DA_Zoe19",
+     1,
+     []
+    ],
+    [
+     "DA_Annie19",
+     1,
+     []
+    ],
+    [
+     "DA_Gragas19",
+     1,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [],
+   "note": "",
+   "ask": "Quels champions achètes-tu ? Tu peux en choisir plusieurs, ou aucun.",
+   "options": [
+    {
+     "unit": "DA_Ashe19",
+     "verdict": "buy",
+     "why": "Tu formes une paire sur ton champion principal et tu gardes 20 PO, donc 2 PO d'intérêts."
+    },
+    {
+     "unit": "DA_Illaoi19",
+     "verdict": "skip",
+     "why": "Sans lien avec ton plan. Avec Ashe en plus, tu tomberais à 18 PO et perdrais 1 PO d'intérêt."
+    },
+    {
+     "unit": "DA_Karthus19",
+     "verdict": "skip",
+     "why": "Il partage Arcaniste avec Zoé et Annie, mais tu as déjà le palier 2 et le suivant demande 4 champions."
+    },
+    {
+     "unit": "DA_Camille19",
+     "verdict": "skip",
+     "why": "Combattante physique sans trait commun : elle n'aide pas Ashe."
+    },
+    {
+     "unit": "DA_Lillia19",
+     "verdict": "skip",
+     "why": "Même à 1 PO, elle te ferait passer sous les 20 PO après l'achat d'Ashe."
+    }
+   ],
+   "rule": "Avant d'acheter, regarde sur quelle dizaine tu termines. Un achat moyen qui fait perdre un palier d'intérêts coûte plus que son prix.",
+   "source": "mobalytics"
+  },
+  {
+   "id": "shop-plan",
+   "kind": "boutique",
+   "title": "Résister au champion cher",
+   "stage": "3-2",
+   "level": 6,
+   "gold": 31,
+   "hp": 78,
+   "board": [
+    [
+     "DA_Ashe19",
+     2,
+     []
+    ],
+    [
+     "DA_Annie19",
+     2,
+     []
+    ],
+    [
+     "DA_Taric19",
+     1,
+     []
+    ],
+    [
+     "DA_Lulu19",
+     1,
+     []
+    ],
+    [
+     "DA_Ziggs19",
+     1,
+     []
+    ],
+    [
+     "DA_Syndra19",
+     1,
+     []
+    ]
+   ],
+   "bench": [
+    [
+     "DA_Ashe19",
+     1,
+     []
+    ],
+    [
+     "DA_Lulu19",
+     1,
+     []
+    ]
+   ],
+   "components": [],
+   "note": "Tu joues Colosse Ashe : une compo à relances lentes.",
+   "ask": "Quels champions achètes-tu ? Tu peux en choisir plusieurs, ou aucun.",
+   "options": [
+    {
+     "unit": "DA_Ashe19",
+     "verdict": "buy",
+     "why": "Tu vises Ashe à 3 étoiles, donc chaque copie compte. Il en faut 9 au total."
+    },
+    {
+     "unit": "DA_Lulu19",
+     "verdict": "buy",
+     "why": "3e copie : Lulu passe 2 étoiles et ton plateau devient plus fort tout de suite."
+    },
+    {
+     "unit": "DA_Jhin19",
+     "verdict": "skip",
+     "why": "Fort, mais il ne rentre pas dans ton plan. 4 PO, c'est presque deux copies d'Ashe."
+    },
+    {
+     "unit": "DA_Kayn19",
+     "verdict": "skip",
+     "why": "Aucun lien avec ton plateau."
+    },
+    {
+     "unit": "DA_Taric19",
+     "verdict": "ok",
+     "why": "Achat correct : une paire de tank pour 1 PO. Pas indispensable, mais utile dans cette compo."
+    }
+   ],
+   "rule": "Un champion cher n'est pas forcément un bon achat. Demande-toi : est-ce qu'il finira sur mon plateau ?",
+   "source": "slides"
+  },
+  {
+   "id": "shop-niveau8",
+   "kind": "boutique",
+   "title": "Dépenser au bon moment",
+   "stage": "4-2",
+   "level": 8,
+   "gold": 34,
+   "hp": 58,
+   "board": [
+    [
+     "DA_Jhin19",
+     1,
+     []
+    ],
+    [
+     "DA_Thresh19",
+     1,
+     []
+    ],
+    [
+     "DA_Nasus19",
+     2,
+     []
+    ],
+    [
+     "DA_Galio19",
+     1,
+     []
+    ],
+    [
+     "DA_KSante19",
+     1,
+     []
+    ],
+    [
+     "DA_Lucian19",
+     2,
+     []
+    ],
+    [
+     "DA_Mel19",
+     1,
+     []
+    ],
+    [
+     "DA_Samira19",
+     1,
+     []
+    ]
+   ],
+   "bench": [
+    [
+     "DA_Jhin19",
+     1,
+     []
+    ],
+    [
+     "DA_Thresh19",
+     1,
+     []
+    ]
+   ],
+   "components": [],
+   "note": "Tu joues Classique Jhin et tu viens d'atteindre le niveau 8.",
+   "ask": "Quels champions achètes-tu ? Tu peux en choisir plusieurs, ou aucun.",
+   "options": [
+    {
+     "unit": "DA_Jhin19",
+     "verdict": "buy",
+     "why": "Jhin passe 2 étoiles : c'est exactement pour ça que tu as économisé."
+    },
+    {
+     "unit": "DA_Thresh19",
+     "verdict": "buy",
+     "why": "Thresh passe 2 étoiles. Un carry a besoin d'un tank solide pour avoir le temps de tirer."
+    },
+    {
+     "unit": "DA_Vayne19",
+     "verdict": "skip",
+     "why": "Un autre carry physique, mais tes objets iront sur Jhin. Elle coûterait 4 PO pour rester sur le banc."
+    },
+    {
+     "unit": "DA_Yone19",
+     "verdict": "skip",
+     "why": "Un bon champion, sans rapport avec ta compo."
+    },
+    {
+     "unit": "DA_Galio19",
+     "verdict": "ok",
+     "why": "Paire correcte pour ta première ligne. À prendre si tu gardes assez d'or pour continuer à relancer."
+    }
+   ],
+   "rule": "Au niveau 8, l'or accumulé sert à trouver tes champions clés à 2 étoiles. Garder ses intérêts n'est plus la priorité.",
+   "source": "leveling"
+  },
+  {
+   "id": "shop-rien",
+   "kind": "boutique",
+   "title": "Savoir ne rien acheter",
+   "stage": "2-2",
+   "level": 4,
+   "gold": 10,
+   "hp": 94,
+   "board": [
+    [
+     "DA_Elise19",
+     1,
+     []
+    ],
+    [
+     "DA_Annie19",
+     1,
+     []
+    ],
+    [
+     "DA_Yunara19",
+     1,
+     []
+    ],
+    [
+     "DA_Jax19",
+     1,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [],
+   "note": "Tu as Ionic Spark au palier 3 et Attaquant au palier 2.",
+   "ask": "Quels champions achètes-tu ? Tu peux en choisir plusieurs, ou aucun.",
+   "options": [
+    {
+     "unit": "DA_Kayn19",
+     "verdict": "skip",
+     "why": "Aucun trait commun avec ton plateau."
+    },
+    {
+     "unit": "DA_Varus19",
+     "verdict": "skip",
+     "why": "Aucun trait commun, et pas de paire."
+    },
+    {
+     "unit": "DA_Samira19",
+     "verdict": "skip",
+     "why": "Elle te ferait passer sous les 10 PO sans améliorer ton plateau."
+    },
+    {
+     "unit": "DA_Karthus19",
+     "verdict": "skip",
+     "why": "Il ajouterait Arcaniste avec Annie, mais il faudrait retirer un champion et casser un autre trait."
+    },
+    {
+     "unit": "DA_Neeko19",
+     "verdict": "skip",
+     "why": "Pas chère, mais inutile ici."
+    }
+   ],
+   "rule": "Ne rien acheter est une vraie décision. À 10 PO pile, tu gagnes 1 PO d'intérêt : un achat inutile te coûte donc le champion et l'intérêt.",
+   "source": "mobalytics"
+  },
+  {
+   "id": "aug-eco",
+   "kind": "augment",
+   "title": "Premier choix, plateau fragile",
+   "stage": "2-1",
+   "level": 4,
+   "gold": 6,
+   "hp": 100,
+   "board": [
+    [
+     "DA_Nasus19",
+     1,
+     []
+    ],
+    [
+     "DA_Varus19",
+     1,
+     []
+    ],
+    [
+     "DA_Lux19",
+     1,
+     []
+    ],
+    [
+     "DA_Gragas19",
+     1,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [],
+   "note": "",
+   "ask": "Quel augment choisis-tu ?",
+   "options": [
+    {
+     "augment": "DA_HedgeFund",
+     "verdict": "buy",
+     "why": "22 PO immédiats et un plafond d'intérêts doublé. Pris si tôt, il rapporte pendant toute la partie, et il te laisse choisir ta compo plus tard."
+    },
+    {
+     "augment": "DA_BandOfThievesII",
+     "verdict": "ok",
+     "why": "Solide et flexible, car n'importe qui peut porter des Gants de voleur. Mais il n'aide pas ton or, qui est ton vrai manque ici."
+    },
+    {
+     "augment": "DA_CelestialBlessingIII",
+     "verdict": "skip",
+     "why": "Bon effet, mais soigner un plateau sans carry ni 2 étoiles ne lui fera pas gagner beaucoup de combats."
+    }
+   ],
+   "rule": "Plateau faible, pas de direction et beaucoup de PV : prends l'économie tôt. Elle a le temps de rapporter.",
+   "source": "slides"
+  },
+  {
+   "id": "aug-survie",
+   "kind": "augment",
+   "title": "Dernier choix, peu de PV",
+   "stage": "4-2",
+   "level": 7,
+   "gold": 38,
+   "hp": 28,
+   "board": [
+    [
+     "DA_Kaisa19",
+     2,
+     [
+      "DA_GuinsoosRageblade",
+      "DA_LastWhisper"
+     ]
+    ],
+    [
+     "DA_Leona19",
+     1,
+     []
+    ],
+    [
+     "DA_Gragas19",
+     2,
+     []
+    ],
+    [
+     "DA_Evelynn19",
+     1,
+     []
+    ],
+    [
+     "DA_Lillia19",
+     2,
+     []
+    ],
+    [
+     "DA_Neeko19",
+     2,
+     []
+    ],
+    [
+     "DA_19_Ahri",
+     1,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [],
+   "note": "",
+   "ask": "Quel augment choisis-tu ?",
+   "options": [
+    {
+     "augment": "DA_CelestialBlessingII",
+     "verdict": "buy",
+     "why": "Toute ton équipe se soigne en infligeant des dégâts, dès le prochain combat. À 28 PV, c'est ce qu'il te faut."
+    },
+    {
+     "augment": "DA_MoneyHungry_NotBroken",
+     "verdict": "skip",
+     "why": "7 PO maintenant puis 7 PO par phase : tu risques d'être éliminé avant d'en profiter."
+    },
+    {
+     "augment": "DA_LateGameScaling",
+     "verdict": "skip",
+     "why": "Il renforce surtout les champions à 5 PO, et tu n'en as aucun."
+    }
+   ],
+   "rule": "Plus tes PV sont bas, plus il faut de la force immédiate. Un augment d'économie n'a de valeur que si tu survis pour dépenser l'or.",
+   "source": "slides"
+  },
+  {
+   "id": "aug-hero",
+   "kind": "augment",
+   "title": "Un augment de champion",
+   "stage": "2-1",
+   "level": 4,
+   "gold": 5,
+   "hp": 100,
+   "board": [
+    [
+     "DA_Olaf19",
+     1,
+     []
+    ],
+    [
+     "DA_Gnar19",
+     1,
+     []
+    ],
+    [
+     "DA_Karthus19",
+     1,
+     []
+    ],
+    [
+     "DA_Taric19",
+     1,
+     []
+    ]
+   ],
+   "bench": [
+    [
+     "DA_Olaf19",
+     1,
+     []
+    ]
+   ],
+   "components": [
+    "DA_Component_BFSword",
+    "DA_Component_TearOfTheGoddess"
+   ],
+   "note": "",
+   "ask": "Quel augment choisis-tu ?",
+   "options": [
+    {
+     "augment": "DA_Olaf19_HeroAugment",
+     "verdict": "buy",
+     "why": "Il te donne un 3e Olaf, donc un Olaf 2 étoiles, qui devient tireur. Et tes composants fabriquent une Lance de Shojin, un bon objet pour lui."
+    },
+    {
+     "augment": "DA_SilverSpoon",
+     "verdict": "ok",
+     "why": "10 XP te donnent un niveau en avance, mais tu n'as pas encore un banc assez riche pour en profiter."
+    },
+    {
+     "augment": "DA_ElectrochargeI",
+     "verdict": "skip",
+     "why": "Demande une première ligne qui encaisse longtemps. Ici, elle est encore fragile."
+    }
+   ],
+   "rule": "Un augment de champion est bon quand tu as déjà deux choses : des copies du champion et les composants de ses objets.",
+   "source": "slides"
+  },
+  {
+   "id": "aug-plan",
+   "kind": "augment",
+   "title": "Le nom impressionnant",
+   "stage": "3-2",
+   "level": 6,
+   "gold": 34,
+   "hp": 81,
+   "board": [
+    [
+     "DA_Nasus19",
+     2,
+     []
+    ],
+    [
+     "DA_KSante19",
+     1,
+     []
+    ],
+    [
+     "DA_Samira19",
+     1,
+     []
+    ],
+    [
+     "DA_Lucian19",
+     2,
+     []
+    ],
+    [
+     "DA_Galio19",
+     1,
+     []
+    ],
+    [
+     "DA_RenataGlasc19",
+     1,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [],
+   "note": "Ton plan : Classique Jhin au niveau 8.",
+   "ask": "Quel augment choisis-tu ?",
+   "options": [
+    {
+     "augment": "DA_RadiantRelic",
+     "verdict": "buy",
+     "why": "Un objet radieux au choix parmi 5 : il ira sur Jhin plus tard et sert déjà maintenant. Il fonctionne avec ton plan."
+    },
+    {
+     "augment": "DA_CommerceCore",
+     "verdict": "ok",
+     "why": "Beaucoup de relances, mais ton plan est d'économiser jusqu'au niveau 8. C'est bien meilleur pour une compo à relances."
+    },
+    {
+     "augment": "DA_19_PentakillCrown",
+     "verdict": "skip",
+     "why": "Tu ne joues aucun champion Pentakill. L'emblème et le Gnar t'obligeraient à changer de compo."
+    }
+   ],
+   "rule": "Un augment doit servir la compo que tu joues, pas celle qu'il te fait imaginer. Compare toujours avec ton plateau et ton plan.",
+   "source": "slides"
+  },
+  {
+   "id": "aug-relances",
+   "kind": "augment",
+   "title": "Adapter l'augment au style",
+   "stage": "2-1",
+   "level": 4,
+   "gold": 7,
+   "hp": 100,
+   "board": [
+    [
+     "DA_Ashe19",
+     1,
+     []
+    ],
+    [
+     "DA_Taric19",
+     1,
+     []
+    ],
+    [
+     "DA_Zoe19",
+     1,
+     []
+    ],
+    [
+     "DA_Annie19",
+     1,
+     []
+    ]
+   ],
+   "bench": [
+    [
+     "DA_Ashe19",
+     1,
+     []
+    ]
+   ],
+   "components": [],
+   "note": "Ton plan : Colosse Ashe, avec Ashe à 3 étoiles.",
+   "ask": "Quel augment choisis-tu ?",
+   "options": [
+    {
+     "augment": "DA_RollingForDays",
+     "verdict": "buy",
+     "why": "10 relances valent 20 PO pour une compo qui cherche des copies d'Ashe. C'est exactement ton besoin."
+    },
+    {
+     "augment": "DA_BackupBows",
+     "verdict": "ok",
+     "why": "L'Arc courbe est utile et Ashe attaque beaucoup, mais l'effet complet arrive tard."
+    },
+    {
+     "augment": "DA_LateGameSpecialist",
+     "verdict": "skip",
+     "why": "27 PO au niveau 9 : ta compo relance au niveau 6. Tu atteindras rarement le 9 assez tôt."
+    }
+   ],
+   "rule": "Compo à relances : prends des relances ou des copies. Compo à niveau élevé : prends de l'or ou de l'XP.",
+   "source": "slides"
+  },
+  {
+   "id": "or-garder",
+   "kind": "or",
+   "title": "Tôt dans la partie",
+   "stage": "2-3",
+   "level": 4,
+   "gold": 28,
+   "hp": 90,
+   "board": [
+    [
+     "DA_Lillia19",
+     1,
+     []
+    ],
+    [
+     "DA_Gragas19",
+     2,
+     []
+    ],
+    [
+     "DA_Neeko19",
+     1,
+     []
+    ],
+    [
+     "DA_Jax19",
+     1,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [],
+   "note": "",
+   "ask": "Que fais-tu de ton or ?",
+   "options": [
+    {
+     "text": "Je garde mon or",
+     "verdict": "buy",
+     "why": "Tu gagnes déjà 2 PO d'intérêts, et bientôt 3. Tu as beaucoup de PV : c'est le moment d'économiser."
+    },
+    {
+     "text": "Je relance 5 fois",
+     "verdict": "skip",
+     "why": "Tu passes à 18 PO pour chercher des champions peu chers. Tu perds de l'intérêt à chaque manche suivante."
+    },
+    {
+     "text": "J'achète des niveaux avec tout mon or",
+     "verdict": "skip",
+     "why": "Un niveau de plus n'aide que si tu as un bon champion à ajouter. Ici, ton banc est vide."
+    }
+   ],
+   "rule": "En début de partie, l'or attire l'or. Vise 50 PO tant que tes PV le permettent.",
+   "source": "mobalytics"
+  },
+  {
+   "id": "or-surplus",
+   "kind": "or",
+   "title": "Compo à relances",
+   "stage": "3-5",
+   "level": 6,
+   "gold": 62,
+   "hp": 71,
+   "board": [
+    [
+     "DA_Ashe19",
+     2,
+     []
+    ],
+    [
+     "DA_Annie19",
+     2,
+     []
+    ],
+    [
+     "DA_Taric19",
+     2,
+     []
+    ],
+    [
+     "DA_Lulu19",
+     2,
+     []
+    ],
+    [
+     "DA_Ziggs19",
+     2,
+     []
+    ],
+    [
+     "DA_Syndra19",
+     1,
+     []
+    ]
+   ],
+   "bench": [
+    [
+     "DA_Ashe19",
+     2,
+     []
+    ]
+   ],
+   "components": [],
+   "note": "Ton plan : Ashe à 3 étoiles. Tu as l'équivalent de 6 copies sur 9.",
+   "ask": "Que fais-tu de ton or ?",
+   "options": [
+    {
+     "text": "Je dépense seulement ce qui dépasse 50 PO",
+     "verdict": "buy",
+     "why": "6 relances sans perdre un seul PO d'intérêt. Tu recommences à chaque manche : c'est le principe des relances lentes."
+    },
+    {
+     "text": "Je dépense tout pour finir Ashe maintenant",
+     "verdict": "skip",
+     "why": "Si tu ne trouves pas les copies, tu te retrouves sans or ni intérêts. Avec 71 PV, rien ne presse."
+    },
+    {
+     "text": "Je monte au niveau 7",
+     "verdict": "skip",
+     "why": "Plus tu montes, moins la boutique propose de champions à 2 PO. Finis d'abord Ashe."
+    }
+   ],
+   "rule": "Relances lentes : reste à 50 PO et utilise le surplus. Tu ne casses cette règle que si tu es en danger.",
+   "source": "leveling"
+  },
+  {
+   "id": "or-niveau8",
+   "kind": "or",
+   "title": "Le passage au niveau 8",
+   "stage": "4-2",
+   "level": 7,
+   "gold": 58,
+   "hp": 62,
+   "board": [
+    [
+     "DA_Nasus19",
+     2,
+     []
+    ],
+    [
+     "DA_KSante19",
+     2,
+     []
+    ],
+    [
+     "DA_Samira19",
+     2,
+     []
+    ],
+    [
+     "DA_Lucian19",
+     2,
+     []
+    ],
+    [
+     "DA_Galio19",
+     2,
+     []
+    ],
+    [
+     "DA_Mel19",
+     1,
+     []
+    ],
+    [
+     "DA_RenataGlasc19",
+     1,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [],
+   "note": "Ton plan : Classique Jhin. Il te manque 20 XP pour le niveau 8.",
+   "ask": "Que fais-tu de ton or ?",
+   "options": [
+    {
+     "text": "Je monte au niveau 8, puis je relance avec le reste",
+     "verdict": "buy",
+     "why": "Il te manque 20 XP, soit 20 PO. Il t'en reste 38 pour chercher Jhin et Thresh, plus fréquents à ce niveau."
+    },
+    {
+     "text": "Je relance au niveau 7",
+     "verdict": "skip",
+     "why": "Les champions à 4 PO y sont plus rares : tu paies le même prix pour moins de chances."
+    },
+    {
+     "text": "Je garde 50 PO encore plusieurs manches",
+     "verdict": "skip",
+     "why": "Ton plateau s'essouffle. Attendre te ferait perdre des PV au moment où les autres se renforcent."
+    }
+   ],
+   "rule": "Pour une compo à champions de 4 PO : monte d'abord au niveau 8, puis relance. Garde environ 30 PO pour ce moment.",
+   "source": "esports"
+  },
+  {
+   "id": "or-danger",
+   "kind": "or",
+   "title": "Proche de l'élimination",
+   "stage": "4-5",
+   "level": 8,
+   "gold": 52,
+   "hp": 18,
+   "board": [
+    [
+     "DA_Vayne19",
+     1,
+     []
+    ],
+    [
+     "DA_Zac19",
+     1,
+     []
+    ],
+    [
+     "DA_Yorick19",
+     1,
+     []
+    ],
+    [
+     "DA_Olaf19",
+     2,
+     []
+    ],
+    [
+     "DA_Gnar19",
+     2,
+     []
+    ],
+    [
+     "DA_Taric19",
+     2,
+     []
+    ],
+    [
+     "DA_Draven19",
+     1,
+     []
+    ],
+    [
+     "DA_Graves19",
+     1,
+     []
+    ]
+   ],
+   "bench": [
+    [
+     "DA_Vayne19",
+     1,
+     []
+    ],
+    [
+     "DA_Zac19",
+     1,
+     []
+    ]
+   ],
+   "components": [],
+   "note": "Vayne et Zac sont chacun à une copie des 2 étoiles.",
+   "ask": "Que fais-tu de ton or ?",
+   "options": [
+    {
+     "text": "Je relance maintenant pour des 2 étoiles",
+     "verdict": "buy",
+     "why": "À 18 PV, une ou deux défaites peuvent t'éliminer. L'or non dépensé ne sert à rien une fois hors de la partie."
+    },
+    {
+     "text": "Je garde 50 PO pour les intérêts",
+     "verdict": "skip",
+     "why": "5 PO de plus ne changeront rien si tu perds le prochain combat."
+    },
+    {
+     "text": "Je vise le niveau 9",
+     "verdict": "skip",
+     "why": "Il faut 68 XP : tu dépenserais tout sans améliorer ton plateau tout de suite."
+    }
+   ],
+   "rule": "Tes PV sont aussi une ressource. Quand ils sont bas, transforme ton or en puissance immédiatement.",
+   "source": "mobalytics"
+  },
+  {
+   "id": "obj-maintenant",
+   "kind": "objet",
+   "title": "Assembler ou attendre ?",
+   "stage": "2-3",
+   "level": 4,
+   "gold": 14,
+   "hp": 82,
+   "board": [
+    [
+     "DA_Taric19",
+     2,
+     []
+    ],
+    [
+     "DA_Annie19",
+     1,
+     []
+    ],
+    [
+     "DA_Ashe19",
+     1,
+     []
+    ],
+    [
+     "DA_Zoe19",
+     1,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [
+    "DA_Component_ChainVest",
+    "DA_Component_GiantsBelt"
+   ],
+   "note": "",
+   "ask": "Tu viens de perdre deux combats. Que fais-tu de tes composants ?",
+   "options": [
+    {
+     "text": "Je fabrique une Cape solaire pour Taric",
+     "verdict": "buy",
+     "why": "Un objet solide, utile dès maintenant et dans presque toutes les compos. Tu perds moins de PV en attendant la suite."
+    },
+    {
+     "text": "J'attends les composants parfaits",
+     "verdict": "skip",
+     "why": "Pendant ce temps, tu continues à perdre. Des composants sur le banc n'aident personne."
+    },
+    {
+     "text": "Je donne un composant à chaque tireur",
+     "verdict": "skip",
+     "why": "Deux composants défensifs séparés, sur des champions qui restent au fond : presque aucun effet."
+    }
+   ],
+   "rule": "Si tu perds, assemble tôt un bon objet polyvalent. L'objet parfait qui arrive trop tard vaut moins qu'un bon objet maintenant.",
+   "source": "esports"
+  },
+  {
+   "id": "obj-porteur",
+   "kind": "objet",
+   "title": "Choisir le bon porteur",
+   "stage": "3-1",
+   "level": 5,
+   "gold": 24,
+   "hp": 84,
+   "board": [
+    [
+     "DA_Ashe19",
+     2,
+     []
+    ],
+    [
+     "DA_Taric19",
+     2,
+     []
+    ],
+    [
+     "DA_Lulu19",
+     1,
+     []
+    ],
+    [
+     "DA_Annie19",
+     1,
+     []
+    ],
+    [
+     "DA_Ziggs19",
+     1,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [
+    "DA_InfinityEdge"
+   ],
+   "note": "",
+   "ask": "À qui donnes-tu la Lame d'infini ?",
+   "options": [
+    {
+     "text": "Ashe, 2 étoiles",
+     "verdict": "buy",
+     "why": "Elle inflige des dégâts physiques et tire en continu depuis le fond : elle profite à fond des critiques."
+    },
+    {
+     "text": "Taric, 2 étoiles",
+     "verdict": "skip",
+     "why": "C'est un tank : il a besoin de résister, pas de dégâts critiques."
+    },
+    {
+     "text": "Lulu, 1 étoile",
+     "verdict": "skip",
+     "why": "Elle aide ses alliés et ses effets dépendent de la puissance, pas des dégâts d'attaque."
+    }
+   ],
+   "rule": "Dégâts d'attaque pour ceux qui frappent physiquement, puissance pour ceux qui lancent des sorts, résistances pour ceux qui sont devant.",
+   "source": "jeu"
+  },
+  {
+   "id": "obj-concentrer",
+   "kind": "objet",
+   "title": "Concentrer ou répartir ?",
+   "stage": "4-2",
+   "level": 7,
+   "gold": 30,
+   "hp": 66,
+   "board": [
+    [
+     "DA_Jhin19",
+     2,
+     []
+    ],
+    [
+     "DA_Thresh19",
+     1,
+     [
+      "DA_SpiritVisage"
+     ]
+    ],
+    [
+     "DA_Nasus19",
+     2,
+     []
+    ],
+    [
+     "DA_Lucian19",
+     2,
+     []
+    ],
+    [
+     "DA_Galio19",
+     2,
+     []
+    ],
+    [
+     "DA_KSante19",
+     1,
+     []
+    ],
+    [
+     "DA_Mel19",
+     1,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [
+    "DA_InfinityEdge",
+    "DA_LastWhisper",
+    "DA_Deathblade"
+   ],
+   "note": "",
+   "ask": "Tu as 3 objets offensifs. Comment les distribues-tu ?",
+   "options": [
+    {
+     "text": "Les 3 sur Jhin",
+     "verdict": "buy",
+     "why": "Leurs effets se multiplient sur ton meilleur champion. Ton équipe n'a plus qu'à le protéger."
+    },
+    {
+     "text": "Un sur Jhin, un sur Lucian, un sur Nasus",
+     "verdict": "skip",
+     "why": "Tu obtiens trois champions moyens au lieu d'un champion décisif. Et Nasus est un tank."
+    },
+    {
+     "text": "J'en garde deux pour plus tard",
+     "verdict": "skip",
+     "why": "À ce stade, chaque combat compte. Un objet sur le banc ne vaut rien."
+    }
+   ],
+   "rule": "Équipe d'abord ton carry principal avec 3 objets, puis ton tank principal.",
+   "source": "esports"
+  },
+  {
+   "id": "place-carry",
+   "kind": "placement",
+   "title": "Protéger son carry",
+   "stage": "4-3",
+   "level": 7,
+   "gold": 20,
+   "hp": 60,
+   "board": [
+    [
+     "DA_Vayne19",
+     2,
+     []
+    ],
+    [
+     "DA_Zac19",
+     1,
+     []
+    ],
+    [
+     "DA_Yorick19",
+     1,
+     []
+    ],
+    [
+     "DA_Olaf19",
+     2,
+     []
+    ],
+    [
+     "DA_Gnar19",
+     2,
+     []
+    ],
+    [
+     "DA_Taric19",
+     2,
+     []
+    ],
+    [
+     "DA_Graves19",
+     1,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [],
+   "note": "",
+   "ask": "Où places-tu Vayne ?",
+   "options": [
+    {
+     "text": "Au fond, dans un coin, derrière les tanks",
+     "verdict": "buy",
+     "why": "Sa portée de 5 lui permet de tirer de loin. Les ennemis doivent d'abord passer Zac, Yorick et Taric."
+    },
+    {
+     "text": "Devant, pour attaquer plus vite",
+     "verdict": "skip",
+     "why": "Elle serait la première cible et tomberait avant d'utiliser sa compétence."
+    },
+    {
+     "text": "Au milieu, collée à Graves",
+     "verdict": "skip",
+     "why": "Un seul effet de zone pourrait toucher tes deux sources de dégâts, et elle est plus facile à atteindre."
+    }
+   ],
+   "rule": "Les tanks devant, les champions à distance au fond. Si ton carry meurt avant de lancer sa compétence, change son placement.",
+   "source": "mobalytics"
+  },
+  {
+   "id": "place-amumu",
+   "kind": "placement",
+   "title": "Lire le trait avant de placer",
+   "stage": "3-3",
+   "level": 6,
+   "gold": 26,
+   "hp": 74,
+   "board": [
+    [
+     "DA_Malzahar19",
+     2,
+     []
+    ],
+    [
+     "DA_Amumu19",
+     2,
+     []
+    ],
+    [
+     "DA_Neeko19",
+     2,
+     []
+    ],
+    [
+     "DA_Lux19",
+     2,
+     []
+    ],
+    [
+     "DA_Ekko19",
+     1,
+     []
+    ],
+    [
+     "DA_Braum19",
+     1,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [],
+   "note": "",
+   "ask": "Où places-tu Amumu ?",
+   "options": [
+    {
+     "text": "Devant, sans aucun allié sur les cases voisines",
+     "verdict": "buy",
+     "why": "Son trait Emo lui donne de l'armure et de la résistance magique seulement s'il commence le combat sans allié adjacent."
+    },
+    {
+     "text": "Devant, collé à Braum et Ekko",
+     "verdict": "skip",
+     "why": "C'est le réflexe habituel, mais tu perds le bonus du trait Emo."
+    },
+    {
+     "text": "Au fond, seul",
+     "verdict": "skip",
+     "why": "Il garderait son bonus, mais un tank au fond ne protège personne."
+    }
+   ],
+   "rule": "Avant de placer un champion, relis son trait et sa compétence. Certains bonus dépendent uniquement de la position.",
+   "source": "jeu"
+  }
+ ]
+}

@@ -1,0 +1,1385 @@
+{
+ "patch": "19.2",
+ "set": 19,
+ "read": "2026-12-30",
+ "source": {
+  "name": "SeeMeta",
+  "url": "https://seemeta.com/en/tft/set-19/tier-list",
+  "scope": "Or et plus, 15 au 30 décembre 2026, 61 546 parties"
+ },
+ "comps": [
+  {
+   "id": "colosse-ashe",
+   "name": "Colosse Ashe",
+   "tier": "S+",
+   "stats": [
+    4.15,
+    58.0,
+    10.7
+   ],
+   "units": [
+    "DA_Zac19",
+    "DA_Taric19",
+    "DA_Annie19",
+    "DA_Yorick19",
+    "DA_Vi19",
+    "DA_Ziggs19",
+    "DA_Lulu19",
+    "DA_Syndra19",
+    "DA_Ashe19"
+   ],
+   "carry": "DA_Ashe19",
+   "items": {
+    "DA_Ashe19": [
+     "DA_Deathblade",
+     "DA_InfinityEdge",
+     "DA_LastWhisper"
+    ],
+    "DA_Lulu19": [
+     "DA_ArchangelsStaff",
+     "DA_BlueBuff",
+     "DA_SpearOfShojin"
+    ],
+    "DA_Annie19": [
+     "DA_Crownguard",
+     "DA_GargoyleStoneplate",
+     "DA_SpiritVisage"
+    ]
+   },
+   "style": "Relances lentes (niveau 6)",
+   "level": "Facile",
+   "why": "Un carry à 2 PO, donc facile à trouver, derrière une grosse ligne de Colosses.",
+   "plan": [
+    "Début : garde les Ashe, Annie et Lulu qui passent. Pose tes tanks devant, même à 1 étoile.",
+    "Milieu : monte au niveau 6, reste au-dessus de 50 PO et dépense seulement le surplus en relances pour viser Ashe, Annie et Lulu à 3 étoiles.",
+    "Fin : une fois ces 3 étoiles obtenus, monte de niveau pour ajouter Zac, Yorick puis Vi."
+   ],
+   "win": [
+    "Ashe à 3 étoiles avec ses 3 objets, avec Annie et Lulu à 3 étoiles",
+    "Au moins 4 Colosses devant pour lui laisser le temps de tirer",
+    "Lulu placée près d'elle pour la soutenir"
+   ],
+   "avoid": [
+    "Deux autres joueurs achètent déjà des Ashe",
+    "Tu n'as aucune BF Glaive à donner à Ashe"
+   ],
+   "levels": {
+    "4": [
+     "DA_Ashe19",
+     "DA_Taric19",
+     "DA_Ziggs19",
+     "DA_Annie19"
+    ],
+    "5": [
+     "DA_Ashe19",
+     "DA_Taric19",
+     "DA_Ziggs19",
+     "DA_Annie19",
+     "DA_Lulu19"
+    ],
+    "6": [
+     "DA_Ashe19",
+     "DA_Taric19",
+     "DA_Ziggs19",
+     "DA_Annie19",
+     "DA_Lulu19",
+     "DA_Syndra19"
+    ],
+    "7": [
+     "DA_Ashe19",
+     "DA_Taric19",
+     "DA_Ziggs19",
+     "DA_Annie19",
+     "DA_Lulu19",
+     "DA_Syndra19",
+     "DA_Zac19"
+    ],
+    "8": [
+     "DA_Ashe19",
+     "DA_Taric19",
+     "DA_Ziggs19",
+     "DA_Annie19",
+     "DA_Lulu19",
+     "DA_Syndra19",
+     "DA_Zac19",
+     "DA_Yorick19"
+    ],
+    "9": [
+     "DA_Ashe19",
+     "DA_Taric19",
+     "DA_Ziggs19",
+     "DA_Annie19",
+     "DA_Lulu19",
+     "DA_Syndra19",
+     "DA_Zac19",
+     "DA_Yorick19",
+     "DA_Vi19"
+    ]
+   },
+   "stars": {
+    "DA_Zac19": {
+     "aim": 1,
+     "must": false
+    },
+    "DA_Taric19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Annie19": {
+     "aim": 3,
+     "must": true
+    },
+    "DA_Yorick19": {
+     "aim": 1,
+     "must": false
+    },
+    "DA_Vi19": {
+     "aim": 1,
+     "must": false
+    },
+    "DA_Ziggs19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Lulu19": {
+     "aim": 3,
+     "must": true
+    },
+    "DA_Syndra19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Ashe19": {
+     "aim": 3,
+     "must": true
+    }
+   }
+  },
+  {
+   "id": "classique-jhin",
+   "name": "Classique Jhin",
+   "tier": "S",
+   "stats": [
+    4.13,
+    56.6,
+    16.1
+   ],
+   "games": 30797,
+   "units": [
+    "DA_Galio19",
+    "DA_Nasus19",
+    "DA_KSante19",
+    "DA_Thresh19",
+    "DA_Vladimir19",
+    "DA_Smeech19",
+    "DA_Lucian19",
+    "DA_Mel19",
+    "DA_Jhin19"
+   ],
+   "carry": "DA_Jhin19",
+   "items": {
+    "DA_Jhin19": [
+     "DA_Deathblade",
+     "DA_InfinityEdge",
+     "DA_LastWhisper"
+    ],
+    "DA_Vladimir19": [
+     "DA_Morellonomicon",
+     "DA_BlueBuff",
+     "DA_AdaptiveHelm"
+    ],
+    "DA_Thresh19": [
+     "DA_Crownguard",
+     "DA_GargoyleStoneplate",
+     "DA_SpiritVisage"
+    ]
+   },
+   "style": "Niveau 8 rapide",
+   "level": "Difficile",
+   "why": "Jhin devient plus dangereux à mesure que le combat dure.",
+   "plan": [
+    "Début : joue ton plateau le plus solide et fais des intérêts. Un tireur physique peut garder les objets de Jhin.",
+    "Milieu : préserve tes PV et ton or pour atteindre le niveau 8.",
+    "Fin : relance au niveau 8 pour Jhin et Thresh à 2 étoiles, puis ajoute Vladimir."
+   ],
+   "win": [
+    "Jhin à 2 étoiles avec 3 objets",
+    "Une première ligne qui tient jusqu'à sa quatrième séquence",
+    "Thresh à 2 étoiles pour captiver et encaisser"
+   ],
+   "avoid": [
+    "Tu arrives au niveau 8 sans or pour relancer",
+    "Tu as déjà perdu beaucoup de PV"
+   ],
+   "levels": {
+    "4": [
+     "DA_Nasus19",
+     "DA_Samira19",
+     "DA_Kennen19",
+     "DA_Lucian19"
+    ],
+    "5": [
+     "DA_Nasus19",
+     "DA_Samira19",
+     "DA_Kennen19",
+     "DA_Lucian19",
+     "DA_RenataGlasc19"
+    ],
+    "6": [
+     "DA_Nasus19",
+     "DA_Samira19",
+     "DA_Lucian19",
+     "DA_RenataGlasc19",
+     "DA_KSante19",
+     "DA_Galio19"
+    ],
+    "7": [
+     "DA_Nasus19",
+     "DA_Samira19",
+     "DA_Lucian19",
+     "DA_RenataGlasc19",
+     "DA_KSante19",
+     "DA_Galio19",
+     "DA_Thresh19"
+    ],
+    "8": [
+     "DA_Nasus19",
+     "DA_Samira19",
+     "DA_Lucian19",
+     "DA_KSante19",
+     "DA_Galio19",
+     "DA_Thresh19",
+     "DA_Mel19",
+     "DA_Jhin19"
+    ],
+    "9": [
+     "DA_Nasus19",
+     "DA_Lucian19",
+     "DA_KSante19",
+     "DA_Galio19",
+     "DA_Thresh19",
+     "DA_Mel19",
+     "DA_Jhin19",
+     "DA_Vladimir19",
+     "DA_Smeech19"
+    ]
+   },
+   "stars": {
+    "DA_Galio19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Nasus19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_KSante19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Thresh19": {
+     "aim": 2,
+     "must": true
+    },
+    "DA_Vladimir19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Smeech19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Lucian19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Mel19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Jhin19": {
+     "aim": 2,
+     "must": true
+    }
+   }
+  },
+  {
+   "id": "attaquant-kayle",
+   "name": "Attaquant Kayle",
+   "tier": "S",
+   "stats": [
+    4.21,
+    56.7,
+    10.2
+   ],
+   "units": [
+    "DA_Galio19",
+    "DA_Olaf19",
+    "DA_Swain19",
+    "DA_Yorick19",
+    "DA_Locke19",
+    "DA_Smeech19",
+    "DA_Bard19",
+    "DA_Mel19",
+    "DA_Kayle19"
+   ],
+   "carry": "DA_Kayle19",
+   "items": {
+    "DA_Kayle19": [
+     "DA_GuinsoosRageblade",
+     "DA_JeweledGauntlet",
+     "DA_StrikersFlail"
+    ],
+    "DA_Mel19": [
+     "DA_Morellonomicon",
+     "DA_SpearOfShojin",
+     "DA_VoidStaff"
+    ],
+    "DA_Yorick19": [
+     "DA_GargoyleStoneplate",
+     "DA_SpiritVisage",
+     "DA_WarmogsArmor"
+    ]
+   },
+   "style": "Niveau 8 rapide",
+   "level": "Difficile",
+   "why": "La vitesse d'attaque des Attaquants multiplie les épées que Kayle invoque.",
+   "plan": [
+    "Début : un Attaquant à bas coût peut porter les objets de Kayle en attendant.",
+    "Milieu : économise et monte au niveau 8 sans trop relancer avant.",
+    "Fin : trouve Kayle et Yorick à 2 étoiles, puis complète avec Mel et Smeech."
+   ],
+   "win": [
+    "Kayle à 2 étoiles avec de la vitesse d'attaque",
+    "Yorick bien équipé devant",
+    "Des ennemis regroupés, car les épées touchent une zone"
+   ],
+   "avoid": [
+    "Tes objets sont surtout physiques : Kayle a besoin de puissance"
+   ],
+   "levels": {
+    "4": [
+     "DA_Olaf19",
+     "DA_Taric19",
+     "DA_Ziggs19",
+     "DA_Yunara19"
+    ],
+    "5": [
+     "DA_Olaf19",
+     "DA_Taric19",
+     "DA_Ziggs19",
+     "DA_Yunara19",
+     "DA_Swain19"
+    ],
+    "6": [
+     "DA_Olaf19",
+     "DA_Taric19",
+     "DA_Ziggs19",
+     "DA_Swain19",
+     "DA_Galio19",
+     "DA_Bard19"
+    ],
+    "7": [
+     "DA_Olaf19",
+     "DA_Ziggs19",
+     "DA_Swain19",
+     "DA_Galio19",
+     "DA_Bard19",
+     "DA_Locke19",
+     "DA_Yorick19"
+    ],
+    "8": [
+     "DA_Olaf19",
+     "DA_Swain19",
+     "DA_Galio19",
+     "DA_Bard19",
+     "DA_Locke19",
+     "DA_Yorick19",
+     "DA_Mel19",
+     "DA_Kayle19"
+    ],
+    "9": [
+     "DA_Olaf19",
+     "DA_Swain19",
+     "DA_Galio19",
+     "DA_Bard19",
+     "DA_Locke19",
+     "DA_Yorick19",
+     "DA_Mel19",
+     "DA_Kayle19",
+     "DA_Smeech19"
+    ]
+   },
+   "stars": {
+    "DA_Galio19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Olaf19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Swain19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Yorick19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Locke19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Smeech19": {
+     "aim": 1,
+     "must": false
+    },
+    "DA_Bard19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Mel19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Kayle19": {
+     "aim": 2,
+     "must": true
+    }
+   }
+  },
+  {
+   "id": "pentakill-morde-kayle",
+   "name": "Pentakill Mordekaiser et Kayle",
+   "tier": "S",
+   "stats": [
+    4.18,
+    56.4,
+    12.3
+   ],
+   "units": [
+    "DA_Yorick19",
+    "DA_Olaf19",
+    "DA_Swain19",
+    "DA_Mordekaiser19",
+    "DA_Viego19",
+    "DA_Locke19",
+    "DA_Gnar19",
+    "DA_Karthus19",
+    "DA_Kayle19"
+   ],
+   "carry": "DA_Mordekaiser19",
+   "items": {
+    "DA_Mordekaiser19": [
+     "DA_Bloodthirster",
+     "DA_EdgeOfNight",
+     "DA_GuinsoosRageblade"
+    ],
+    "DA_Kayle19": [
+     "DA_GuinsoosRageblade",
+     "DA_JeweledGauntlet",
+     "DA_VoidStaff"
+    ],
+    "DA_Yorick19": [
+     "DA_GargoyleStoneplate",
+     "DA_SpiritVisage",
+     "DA_WarmogsArmor"
+    ]
+   },
+   "style": "Niveau 8 rapide",
+   "level": "Difficile",
+   "why": "Deux sources de dégâts : Mordekaiser au contact et Kayle à distance.",
+   "plan": [
+    "Début : Gnar, Olaf et Karthus activent Pentakill avec des champions peu chers.",
+    "Milieu : Viego peut tenir le rôle de combattant pendant que tu montes au niveau 8.",
+    "Fin : stabilise avec Kayle et Yorick, puis cherche Mordekaiser, qui coûte 5 PO."
+   ],
+   "win": [
+    "Mordekaiser équipé et lancé avant de tomber",
+    "Le palier 7 de Pentakill",
+    "Yorick à 2 étoiles pour occuper la première ligne"
+   ],
+   "avoid": [
+    "Tu n'as pas de quoi atteindre un niveau élevé : la compo dépend d'un champion à 5 PO"
+   ],
+   "levels": {
+    "4": [
+     "DA_Gnar19",
+     "DA_Olaf19",
+     "DA_Karthus19",
+     "DA_Taric19"
+    ],
+    "5": [
+     "DA_Gnar19",
+     "DA_Olaf19",
+     "DA_Karthus19",
+     "DA_Taric19",
+     "DA_Viego19"
+    ],
+    "6": [
+     "DA_Gnar19",
+     "DA_Olaf19",
+     "DA_Karthus19",
+     "DA_Taric19",
+     "DA_Viego19",
+     "DA_Swain19"
+    ],
+    "7": [
+     "DA_Gnar19",
+     "DA_Olaf19",
+     "DA_Karthus19",
+     "DA_Viego19",
+     "DA_Swain19",
+     "DA_Yorick19",
+     "DA_Kayle19"
+    ],
+    "8": [
+     "DA_Gnar19",
+     "DA_Olaf19",
+     "DA_Karthus19",
+     "DA_Viego19",
+     "DA_Swain19",
+     "DA_Yorick19",
+     "DA_Kayle19",
+     "DA_Locke19"
+    ],
+    "9": [
+     "DA_Gnar19",
+     "DA_Olaf19",
+     "DA_Karthus19",
+     "DA_Viego19",
+     "DA_Swain19",
+     "DA_Yorick19",
+     "DA_Kayle19",
+     "DA_Locke19",
+     "DA_Mordekaiser19"
+    ]
+   },
+   "stars": {
+    "DA_Yorick19": {
+     "aim": 2,
+     "must": true
+    },
+    "DA_Olaf19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Swain19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Mordekaiser19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Viego19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Locke19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Gnar19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Karthus19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Kayle19": {
+     "aim": 2,
+     "must": false
+    }
+   }
+  },
+  {
+   "id": "illbeats-draven",
+   "name": "Illbeats Draven",
+   "tier": "A",
+   "stats": [
+    4.23,
+    54.0,
+    16.6
+   ],
+   "units": [
+    "DA_Swain19",
+    "DA_Olaf19",
+    "DA_Illaoi19",
+    "DA_Braum19",
+    "DA_Kaisa19",
+    "DA_Yuumi19",
+    "DA_Vayne19",
+    "DA_TwistedFate19",
+    "DA_Draven19"
+   ],
+   "carry": "DA_Draven19",
+   "items": {},
+   "style": "Relances lentes (niveau 7)",
+   "level": "Moyen",
+   "deduced": true,
+   "why": "Draven coûte 3 PO et profite à la fois d'Illbeats et des ricochets des Tireurs.",
+   "plan": [
+    "Début : Gnar et Illaoi préparent les traits Tireur et Illbeats.",
+    "Milieu : au niveau 7, relance avec ton surplus pour Draven, Braum et Kai'Sa à 3 étoiles.",
+    "Fin : ajoute Vayne, Yuumi et Twisted Fate."
+   ],
+   "win": [
+    "Draven, Braum et Kai'Sa à 3 étoiles",
+    "Illbeats au palier 4, avec un mix adapté à Draven",
+    "Tireur actif pour toucher plusieurs cibles"
+   ],
+   "avoid": [
+    "Draven est déjà très demandé dans la partie"
+   ],
+   "levels": {
+    "4": [
+     "DA_Gnar19",
+     "DA_Olaf19",
+     "DA_Illaoi19",
+     "DA_Taric19"
+    ],
+    "5": [
+     "DA_Gnar19",
+     "DA_Olaf19",
+     "DA_Illaoi19",
+     "DA_Draven19",
+     "DA_Braum19"
+    ],
+    "6": [
+     "DA_Gnar19",
+     "DA_Olaf19",
+     "DA_Illaoi19",
+     "DA_Draven19",
+     "DA_Braum19",
+     "DA_Kaisa19"
+    ],
+    "7": [
+     "DA_Gnar19",
+     "DA_Olaf19",
+     "DA_Illaoi19",
+     "DA_Draven19",
+     "DA_Braum19",
+     "DA_Kaisa19",
+     "DA_Swain19"
+    ],
+    "8": [
+     "DA_Olaf19",
+     "DA_Illaoi19",
+     "DA_Draven19",
+     "DA_Braum19",
+     "DA_Kaisa19",
+     "DA_Swain19",
+     "DA_Vayne19",
+     "DA_Yuumi19"
+    ],
+    "9": [
+     "DA_Olaf19",
+     "DA_Illaoi19",
+     "DA_Draven19",
+     "DA_Braum19",
+     "DA_Kaisa19",
+     "DA_Swain19",
+     "DA_Vayne19",
+     "DA_Yuumi19",
+     "DA_TwistedFate19"
+    ]
+   },
+   "stars": {
+    "DA_Swain19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Olaf19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Illaoi19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Braum19": {
+     "aim": 3,
+     "must": true
+    },
+    "DA_Kaisa19": {
+     "aim": 3,
+     "must": true
+    },
+    "DA_Yuumi19": {
+     "aim": 1,
+     "must": false
+    },
+    "DA_Vayne19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_TwistedFate19": {
+     "aim": 1,
+     "must": false
+    },
+    "DA_Draven19": {
+     "aim": 3,
+     "must": true
+    }
+   }
+  },
+  {
+   "id": "tireur-vayne",
+   "name": "Tireur Vayne",
+   "tier": "A",
+   "stats": [
+    4.33,
+    54.6,
+    10.8
+   ],
+   "units": [
+    "DA_Yorick19",
+    "DA_Taric19",
+    "DA_Olaf19",
+    "DA_Zac19",
+    "DA_Graves19",
+    "DA_Pyke19",
+    "DA_Gnar19",
+    "DA_TwistedFate19",
+    "DA_Vayne19"
+   ],
+   "carry": "DA_Vayne19",
+   "items": {},
+   "style": "Niveau 8 rapide",
+   "level": "Moyen",
+   "deduced": true,
+   "why": "Vayne inflige des dégâts bruts selon les PV max : elle est faite pour abattre les tanks.",
+   "plan": [
+    "Début : Gnar et Olaf sont peu chers et restent dans la compo finale.",
+    "Milieu : garde ton or pour le niveau 8.",
+    "Fin : cherche Vayne, Zac et Yorick à 2 étoiles, puis Twisted Fate et Pyke."
+   ],
+   "win": [
+    "Vayne à 2 étoiles avec 3 objets",
+    "Au moins 4 Colosses devant elle",
+    "Des adversaires qui misent sur de gros tanks"
+   ],
+   "avoid": [
+    "Des ennemis atteignent facilement ta ligne arrière"
+   ],
+   "levels": {
+    "4": [
+     "DA_Gnar19",
+     "DA_Olaf19",
+     "DA_Taric19",
+     "DA_Samira19"
+    ],
+    "5": [
+     "DA_Gnar19",
+     "DA_Olaf19",
+     "DA_Taric19",
+     "DA_Samira19",
+     "DA_Draven19"
+    ],
+    "6": [
+     "DA_Gnar19",
+     "DA_Olaf19",
+     "DA_Taric19",
+     "DA_Samira19",
+     "DA_Draven19",
+     "DA_Braum19"
+    ],
+    "7": [
+     "DA_Gnar19",
+     "DA_Olaf19",
+     "DA_Taric19",
+     "DA_Draven19",
+     "DA_Braum19",
+     "DA_Vayne19",
+     "DA_Zac19"
+    ],
+    "8": [
+     "DA_Gnar19",
+     "DA_Olaf19",
+     "DA_Taric19",
+     "DA_Draven19",
+     "DA_Vayne19",
+     "DA_Zac19",
+     "DA_Yorick19",
+     "DA_Graves19"
+    ],
+    "9": [
+     "DA_Gnar19",
+     "DA_Olaf19",
+     "DA_Taric19",
+     "DA_Vayne19",
+     "DA_Zac19",
+     "DA_Yorick19",
+     "DA_Graves19",
+     "DA_TwistedFate19",
+     "DA_Pyke19"
+    ]
+   },
+   "stars": {
+    "DA_Yorick19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Taric19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Olaf19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Zac19": {
+     "aim": 2,
+     "must": true
+    },
+    "DA_Graves19": {
+     "aim": 2,
+     "must": true
+    },
+    "DA_Pyke19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Gnar19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_TwistedFate19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Vayne19": {
+     "aim": 2,
+     "must": true
+    }
+   }
+  },
+  {
+   "id": "renegat-evelynn",
+   "name": "Renégat Evelynn",
+   "tier": "A",
+   "stats": [
+    4.31,
+    54.1,
+    12.6
+   ],
+   "units": [
+    "DA_Leona19",
+    "DA_KSante19",
+    "DA_Kennen19",
+    "DA_Gragas19",
+    "DA_Ekko19",
+    "DA_Graves19",
+    "DA_Qiyana19",
+    "DA_Evelynn19",
+    "DA_Aurora19"
+   ],
+   "carry": "DA_Evelynn19",
+   "items": {},
+   "style": "Relances lentes (niveau 7)",
+   "level": "Moyen",
+   "deduced": true,
+   "why": "Evelynn se téléporte derrière sa cible et menace les carrys adverses.",
+   "plan": [
+    "Début : Kennen et Gragas forment une première ligne correcte.",
+    "Milieu : relance avec ton surplus pour Qiyana et Gragas à 3 étoiles, puis Evelynn au niveau 7.",
+    "Fin : ajoute Leona, Graves et Aurora."
+   ],
+   "win": [
+    "Evelynn, Qiyana et Gragas à 3 étoiles",
+    "Au moins 3 autres alliés en vie : c'est la condition de sa durabilité quand elle est dissimulée",
+    "Un placement qui lui donne accès au carry ennemi"
+   ],
+   "avoid": [
+    "Ta première ligne tombe vite : Evelynn perd alors sa protection"
+   ],
+   "levels": {
+    "4": [
+     "DA_Kennen19",
+     "DA_Gragas19",
+     "DA_Qiyana19",
+     "DA_Lillia19"
+    ],
+    "5": [
+     "DA_Kennen19",
+     "DA_Gragas19",
+     "DA_Qiyana19",
+     "DA_Lillia19",
+     "DA_Evelynn19"
+    ],
+    "6": [
+     "DA_Kennen19",
+     "DA_Gragas19",
+     "DA_Qiyana19",
+     "DA_Lillia19",
+     "DA_Evelynn19",
+     "DA_Ekko19"
+    ],
+    "7": [
+     "DA_Kennen19",
+     "DA_Gragas19",
+     "DA_Qiyana19",
+     "DA_Lillia19",
+     "DA_Evelynn19",
+     "DA_Ekko19",
+     "DA_KSante19"
+    ],
+    "8": [
+     "DA_Kennen19",
+     "DA_Gragas19",
+     "DA_Qiyana19",
+     "DA_Evelynn19",
+     "DA_Ekko19",
+     "DA_KSante19",
+     "DA_Leona19",
+     "DA_Graves19"
+    ],
+    "9": [
+     "DA_Kennen19",
+     "DA_Gragas19",
+     "DA_Qiyana19",
+     "DA_Evelynn19",
+     "DA_Ekko19",
+     "DA_KSante19",
+     "DA_Leona19",
+     "DA_Graves19",
+     "DA_Aurora19"
+    ]
+   },
+   "stars": {
+    "DA_Leona19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_KSante19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Kennen19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Gragas19": {
+     "aim": 3,
+     "must": false
+    },
+    "DA_Ekko19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Graves19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Qiyana19": {
+     "aim": 3,
+     "must": true
+    },
+    "DA_Evelynn19": {
+     "aim": 3,
+     "must": true
+    },
+    "DA_Aurora19": {
+     "aim": 2,
+     "must": false
+    }
+   }
+  },
+  {
+   "id": "jazz-jinx",
+   "name": "Jazz Jinx",
+   "tier": "A",
+   "stats": [
+    4.32,
+    53.9,
+    10.7
+   ],
+   "units": [
+    "DA_Braum19",
+    "DA_Annie19",
+    "DA_Galio19",
+    "DA_Shyvana19",
+    "DA_Smeech19",
+    "DA_Lucian19",
+    "DA_Mel19",
+    "DA_Yuumi19",
+    "DA_Jinx19"
+   ],
+   "carry": "DA_Jinx19",
+   "items": {},
+   "style": "Niveau 8 rapide",
+   "level": "Moyen",
+   "deduced": true,
+   "why": "Jazz récompense les plateaux qui activent beaucoup de traits différents.",
+   "plan": [
+    "Début : Lucian et Annie occupent les premiers emplacements.",
+    "Milieu : joue des traits variés et économise pour le niveau 8.",
+    "Fin : trouve Jinx et Shyvana à 2 étoiles, puis Smeech."
+   ],
+   "win": [
+    "Jinx à 2 étoiles avec 3 objets",
+    "Un grand nombre de traits actifs pour renforcer Jazz",
+    "Shyvana assez solide pour prendre sa forme de dragon"
+   ],
+   "avoid": [
+    "Tu enlèves un champion sans vérifier combien de traits tu perds"
+   ],
+   "levels": {
+    "4": [
+     "DA_Annie19",
+     "DA_Elise19",
+     "DA_Yunara19",
+     "DA_Lucian19"
+    ],
+    "5": [
+     "DA_Annie19",
+     "DA_Elise19",
+     "DA_Yunara19",
+     "DA_Lucian19",
+     "DA_Galio19"
+    ],
+    "6": [
+     "DA_Annie19",
+     "DA_Elise19",
+     "DA_Yunara19",
+     "DA_Lucian19",
+     "DA_Galio19",
+     "DA_Braum19"
+    ],
+    "7": [
+     "DA_Annie19",
+     "DA_Elise19",
+     "DA_Lucian19",
+     "DA_Galio19",
+     "DA_Braum19",
+     "DA_Jinx19",
+     "DA_Shyvana19"
+    ],
+    "8": [
+     "DA_Annie19",
+     "DA_Lucian19",
+     "DA_Galio19",
+     "DA_Braum19",
+     "DA_Jinx19",
+     "DA_Shyvana19",
+     "DA_Mel19",
+     "DA_Yuumi19"
+    ],
+    "9": [
+     "DA_Annie19",
+     "DA_Lucian19",
+     "DA_Galio19",
+     "DA_Braum19",
+     "DA_Jinx19",
+     "DA_Shyvana19",
+     "DA_Mel19",
+     "DA_Yuumi19",
+     "DA_Smeech19"
+    ]
+   },
+   "stars": {
+    "DA_Braum19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Annie19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Galio19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Shyvana19": {
+     "aim": 2,
+     "must": true
+    },
+    "DA_Smeech19": {
+     "aim": 1,
+     "must": false
+    },
+    "DA_Lucian19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Mel19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Yuumi19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Jinx19": {
+     "aim": 2,
+     "must": true
+    }
+   }
+  },
+  {
+   "id": "prodige-malzahar",
+   "name": "Prodige Malzahar",
+   "tier": "A",
+   "stats": [
+    4.32,
+    52.8,
+    13.4
+   ],
+   "units": [
+    "DA_Amumu19",
+    "DA_Ekko19",
+    "DA_Braum19",
+    "DA_Leona19",
+    "DA_BaronNashor19",
+    "DA_Neeko19",
+    "DA_Lux19",
+    "DA_Alune19",
+    "DA_Malzahar19"
+   ],
+   "carry": "DA_Malzahar19",
+   "items": {},
+   "style": "Relances lentes (niveau 7)",
+   "level": "Moyen",
+   "deduced": true,
+   "why": "Les Prodiges régénèrent du mana : Malzahar lance son rayon plus souvent.",
+   "plan": [
+    "Début : Neeko et Lux activent Prodige tôt et pour pas cher.",
+    "Milieu : au niveau 7, relance avec ton surplus pour Malzahar et Amumu à 3 étoiles.",
+    "Fin : ajoute Alune, Leona, puis Baron Nashor."
+   ],
+   "win": [
+    "Malzahar et Amumu à 3 étoiles",
+    "Le palier 5 de Prodige",
+    "Amumu seul, sans allié adjacent, pour obtenir son bonus Emo"
+   ],
+   "avoid": [
+    "Tu places un allié à côté d'Amumu par habitude"
+   ],
+   "levels": {
+    "4": [
+     "DA_Neeko19",
+     "DA_Lux19",
+     "DA_Gragas19",
+     "DA_Taric19"
+    ],
+    "5": [
+     "DA_Neeko19",
+     "DA_Lux19",
+     "DA_Gragas19",
+     "DA_Malzahar19",
+     "DA_Amumu19"
+    ],
+    "6": [
+     "DA_Neeko19",
+     "DA_Lux19",
+     "DA_Gragas19",
+     "DA_Malzahar19",
+     "DA_Amumu19",
+     "DA_Ekko19"
+    ],
+    "7": [
+     "DA_Neeko19",
+     "DA_Lux19",
+     "DA_Malzahar19",
+     "DA_Amumu19",
+     "DA_Ekko19",
+     "DA_Braum19",
+     "DA_Alune19"
+    ],
+    "8": [
+     "DA_Neeko19",
+     "DA_Lux19",
+     "DA_Malzahar19",
+     "DA_Amumu19",
+     "DA_Ekko19",
+     "DA_Braum19",
+     "DA_Alune19",
+     "DA_Leona19"
+    ],
+    "9": [
+     "DA_Neeko19",
+     "DA_Lux19",
+     "DA_Malzahar19",
+     "DA_Amumu19",
+     "DA_Ekko19",
+     "DA_Braum19",
+     "DA_Alune19",
+     "DA_Leona19",
+     "DA_BaronNashor19"
+    ]
+   },
+   "stars": {
+    "DA_Amumu19": {
+     "aim": 3,
+     "must": true
+    },
+    "DA_Ekko19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Braum19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Leona19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_BaronNashor19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Neeko19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Lux19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Alune19": {
+     "aim": 2,
+     "must": true
+    },
+    "DA_Malzahar19": {
+     "aim": 3,
+     "must": true
+    }
+   }
+  },
+  {
+   "id": "piscine-taliyah",
+   "name": "Fête à la piscine Taliyah",
+   "tier": "A",
+   "stats": [
+    4.31,
+    55.1,
+    10.5
+   ],
+   "units": [
+    "DA_Illaoi19",
+    "DA_Taric19",
+    "DA_Renekton19",
+    "DA_Zac19",
+    "DA_Graves19",
+    "DA_Pyke19",
+    "DA_Syndra19",
+    "DA_Yuumi19",
+    "DA_Taliyah19"
+   ],
+   "carry": "DA_Taliyah19",
+   "items": {},
+   "style": "Niveau 9 rapide",
+   "level": "Difficile",
+   "deduced": true,
+   "why": "Un trait qui aide dès le début et une carry à 5 PO pour finir.",
+   "plan": [
+    "Début : Taric et Renekton, avec Zoé ou Ashe, activent Fête à la piscine.",
+    "Milieu : Syndra peut porter les objets magiques de Taliyah.",
+    "Fin : stabilise avec Zac et Graves au niveau 8, puis monte au 9 pour Taliyah."
+   ],
+   "win": [
+    "Taliyah équipée, idéalement à 2 étoiles",
+    "Fête à la piscine au palier 5 au minimum",
+    "Les instruments posés près de tes champions clés"
+   ],
+   "avoid": [
+    "Tu es bas en PV avant le niveau 8 : viser une carry à 5 PO devient trop risqué"
+   ],
+   "levels": {
+    "4": [
+     "DA_Taric19",
+     "DA_Zoe19",
+     "DA_Ashe19",
+     "DA_Renekton19"
+    ],
+    "5": [
+     "DA_Taric19",
+     "DA_Zoe19",
+     "DA_Ashe19",
+     "DA_Renekton19",
+     "DA_Illaoi19"
+    ],
+    "6": [
+     "DA_Taric19",
+     "DA_Zoe19",
+     "DA_Ashe19",
+     "DA_Renekton19",
+     "DA_Illaoi19",
+     "DA_Syndra19"
+    ],
+    "7": [
+     "DA_Taric19",
+     "DA_Zoe19",
+     "DA_Ashe19",
+     "DA_Renekton19",
+     "DA_Illaoi19",
+     "DA_Syndra19",
+     "DA_Zac19"
+    ],
+    "8": [
+     "DA_Taric19",
+     "DA_Ashe19",
+     "DA_Renekton19",
+     "DA_Illaoi19",
+     "DA_Syndra19",
+     "DA_Zac19",
+     "DA_Graves19",
+     "DA_Yuumi19"
+    ],
+    "9": [
+     "DA_Taric19",
+     "DA_Renekton19",
+     "DA_Illaoi19",
+     "DA_Syndra19",
+     "DA_Zac19",
+     "DA_Graves19",
+     "DA_Yuumi19",
+     "DA_Taliyah19",
+     "DA_Pyke19"
+    ]
+   },
+   "stars": {
+    "DA_Illaoi19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Taric19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Renekton19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Zac19": {
+     "aim": 2,
+     "must": true
+    },
+    "DA_Graves19": {
+     "aim": 2,
+     "must": true
+    },
+    "DA_Pyke19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Syndra19": {
+     "aim": 2,
+     "must": false
+    },
+    "DA_Yuumi19": {
+     "aim": 2,
+     "must": true
+    },
+    "DA_Taliyah19": {
+     "aim": 2,
+     "must": false
+    }
+   }
+  }
+ ]
+}

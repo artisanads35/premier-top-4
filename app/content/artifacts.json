@@ -1,0 +1,260 @@
+{
+ "DA_Artifact_DeathsDefiance": {
+  "champions": [
+   "DA_Mordekaiser19",
+   "DA_Viego19",
+   "DA_Evelynn19"
+  ],
+  "why": "Étale les dégâts reçus : utile à un combattant qui se soigne ou frappe au contact."
+ },
+ "DA_Artifact_Mittens": {
+  "champions": [
+   "DA_Kayle19",
+   "DA_Vayne19",
+   "DA_Jinx19"
+  ],
+  "why": "Protège du ralentissement : utile à un champion qui dépend de ses attaques."
+ },
+ "DA_Artifact_RapidFireCannon": {
+  "champions": [
+   "DA_Mordekaiser19",
+   "DA_Jinx19",
+   "DA_Kayle19"
+  ],
+  "why": "La portée gagnée à chaque élimination profite à un champion qui attaque et achève."
+ },
+ "DA_Artifact_InfinityForce": {
+  "champions": [
+   "DA_Mordekaiser19",
+   "DA_Evelynn19",
+   "DA_Kayle19"
+  ],
+  "why": "Donne un peu de tout : à mettre sur ton champion principal."
+ },
+ "DA_Artifact_MogulsMail": {
+  "champions": [
+   "DA_Yorick19",
+   "DA_Zac19",
+   "DA_Leona19"
+  ],
+  "why": "Se cumule en subissant des dégâts : pour ton tank principal."
+ },
+ "DA_Artifact_GoldCollector": {
+  "champions": [
+   "DA_Draven19",
+   "DA_Vayne19",
+   "DA_Jhin19"
+  ],
+  "why": "Exécute les ennemis bas en PV : pour ton plus gros carry."
+ },
+ "DA_Artifact_GamblersBlade": {
+  "champions": [
+   "DA_Kaisa19",
+   "DA_Jinx19",
+   "DA_Vayne19",
+   "DA_Kayle19"
+  ],
+  "why": "Vitesse d'attaque et or à chaque attaque : pour un tireur qui attaque vite."
+ },
+ "DA_Artifact_HorizonFocus": {
+  "champions": [
+   "DA_Amumu19",
+   "DA_Braum19",
+   "DA_Zac19"
+  ],
+  "why": "Se déclenche sur un étourdissement : pour un tank qui contrôle les ennemis."
+ },
+ "DA_Artifact_LichBane": {
+  "champions": [
+   "DA_Kayle19",
+   "DA_Malzahar19",
+   "DA_Mel19"
+  ],
+  "why": "Renforce l'attaque qui suit une compétence : pour un champion magique qui lance souvent."
+ },
+ "DA_Artifact_TheIndomitable": {
+  "champions": [
+   "DA_Yorick19",
+   "DA_Leona19",
+   "DA_Thresh19"
+  ],
+  "why": "Attire la cible au contact : pour un tank solide."
+ },
+ "DA_Artifact_Dawncore": {
+  "champions": [
+   "DA_Malzahar19",
+   "DA_Syndra19",
+   "DA_Yuumi19"
+  ],
+  "why": "Réduit le coût des compétences : pour un mage qui lance en boucle."
+ },
+ "DA_Artifact_NavoriFlickerblade": {
+  "champions": [
+   "DA_Jinx19",
+   "DA_Vayne19",
+   "DA_Kaisa19",
+   "DA_Kayle19"
+  ],
+  "why": "Se cumule en attaquant : pour un tireur rapide."
+ },
+ "DA_Artifact_LightshieldCrest": {
+  "champions": [
+   "DA_Leona19",
+   "DA_Braum19",
+   "DA_Yorick19"
+  ],
+  "why": "Le bouclier dépend des résistances du porteur : pour un tank."
+ },
+ "DA_Artifact_LudensTempest": {
+  "champions": [
+   "DA_Vayne19",
+   "DA_Draven19",
+   "DA_Jhin19"
+  ],
+  "why": "Transmet les dégâts en trop : pour un carry aux gros coups."
+ },
+ "DA_Artifact_Fishbones": {
+  "champions": [
+   "DA_Jinx19",
+   "DA_Jhin19",
+   "DA_Vayne19"
+  ],
+  "why": "Attaques sur des cibles aléatoires avec plus de portée : pour un tireur placé au fond."
+ },
+ "DA_Artifact_SeekersArmguard": {
+  "champions": [
+   "DA_Evelynn19",
+   "DA_Mordekaiser19",
+   "DA_Swain19"
+  ],
+  "why": "Résistances et puissance à chaque élimination : pour un combattant magique."
+ },
+ "DA_Artifact_StatikkShiv": {
+  "champions": [
+   "DA_Kayle19",
+   "DA_Ziggs19",
+   "DA_Bard19"
+  ],
+  "why": "Dégâts de zone selon la puissance toutes les 3 attaques : pour un tireur magique."
+ },
+ "DA_Artifact_WitsEnd": {
+  "champions": [
+   "DA_Kayle19",
+   "DA_Mordekaiser19",
+   "DA_Bard19"
+  ],
+  "why": "Dégâts magiques et soin à l'attaque : pour un champion magique qui attaque beaucoup."
+ },
+ "DA_Artifact_ZhonyasParadox": {
+  "champions": [
+   "DA_Evelynn19",
+   "DA_Mordekaiser19",
+   "DA_Vladimir19"
+  ],
+  "why": "Sauve le porteur une fois : pour un carry exposé au contact."
+ },
+ "DA_Artifact_SilvermereDawn": {
+  "champions": [
+   "DA_Yorick19",
+   "DA_Shyvana19",
+   "DA_Leona19"
+  ],
+  "why": "Étourdit à chaque attaque, mais bloque la vitesse d'attaque : pour un tank, pas pour un tireur."
+ },
+ "DA_Artifact_TitanicHydra": {
+  "champions": [
+   "DA_Shyvana19",
+   "DA_Yorick19",
+   "DA_Zac19"
+  ],
+  "why": "Dégâts selon les PV max du porteur : pour un tank avec beaucoup de PV."
+ },
+ "DA_Item_Artifact_TalismanOfAscension": {
+  "champions": [
+   "DA_Jhin19",
+   "DA_Yorick19",
+   "DA_Taliyah19"
+  ],
+  "why": "S'active après 22 secondes : pour un champion qui survit longtemps."
+ },
+ "DA_Artifact_Hullcrusher": {
+  "champions": [
+   "DA_Amumu19",
+   "DA_Evelynn19",
+   "DA_Mordekaiser19"
+  ],
+  "why": "Demande de n'avoir aucun allié adjacent, comme le trait Emo d'Amumu."
+ },
+ "DA_Artifact_BlightingJewel": {
+  "champions": [
+   "DA_Malzahar19",
+   "DA_Mel19",
+   "DA_Yuumi19"
+  ],
+  "why": "Réduit la résistance magique à chaque dégât : pour un mage qui touche souvent."
+ },
+ "DA_Artifact_CappaJuice": {
+  "champions": [
+   "DA_Draven19",
+   "DA_Evelynn19",
+   "DA_Kayle19"
+  ],
+  "why": "Gagne des dégâts à chaque élimination, pour toute la partie : à donner tôt à un carry."
+ },
+ "DA_Artifact_VoidGauntlet": {
+  "champions": [
+   "DA_Zac19",
+   "DA_Yorick19",
+   "DA_Leona19"
+  ],
+  "why": "Explose à la mort selon les PV stockés : pour un tank."
+ },
+ "DA_Artifact_AegisOfDawn": {
+  "champions": [
+   "DA_Leona19",
+   "DA_Braum19",
+   "DA_Yorick19"
+  ],
+  "why": "Vole de l'armure autour de lui : pour un tank entouré d'ennemis."
+ },
+ "DA_Artifact_AegisOfDusk": {
+  "champions": [
+   "DA_Leona19",
+   "DA_Braum19",
+   "DA_Yorick19"
+  ],
+  "why": "Vole de la résistance magique autour de lui : pour un tank entouré d'ennemis."
+ },
+ "DA_Artifact_EternalPact": {
+  "champions": [
+   "DA_Malzahar19",
+   "DA_Syndra19",
+   "DA_Mel19"
+  ],
+  "why": "Donne du mana et de la puissance : pour un mage accompagné d'un gros tank."
+ },
+ "DA_Artifact_HellfireHatchet": {
+  "champions": [
+   "DA_Shyvana19",
+   "DA_Viego19",
+   "DA_Yorick19"
+  ],
+  "why": "Dégâts selon les PV max et vitesse quand le porteur est blessé : pour un combattant résistant."
+ },
+ "DA_Artifact_ForbiddenIdol": {
+  "champions": [
+   "DA_Leona19",
+   "DA_Braum19",
+   "DA_Taric19"
+  ],
+  "why": "Convertit les boucliers en PV max : pour un tank qui se donne des boucliers."
+ },
+ "DA_Artifact_Manazane": {
+  "champions": [
+   "DA_Taliyah19",
+   "DA_Syndra19",
+   "DA_Zac19"
+  ],
+  "why": "Rend 110 mana après la première compétence : pour un champion au sort cher."
+ }
+}
