@@ -5,7 +5,7 @@ const fold = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "
 const fr = (n, d = 1) => Number(n).toLocaleString("fr-FR", {minimumFractionDigits: d, maximumFractionDigits: d});
 const day = t => new Date(t * 1000).toLocaleDateString("fr-FR", {day: "numeric", month: "long"});
 const pct = n => fr(n) + " %";
-let HEROES = [], ARTS = {}, TRAIN = null, G, COMPS, PATCH, S = {}, STATUS = {}, by = {}, INDEX = [];
+let HEROES = [], ARTS = {}, TRAIN = null, AUGS = {}, G, COMPS, PATCH, S = {}, STATUS = {}, by = {}, INDEX = [];
 const RARE = 100; // en dessous, une compo est marquée « peu de parties »
 const TIERS = ["S+", "S", "A", "B", "C"];
 const tierOf = s => { const t = [58, 54, 51, 48].findIndex(x => s.top4 >= x); return TIERS[Math.max(t < 0 ? 4 : t, s.games < RARE ? 2 : 0)]; };
@@ -202,7 +202,7 @@ const goals3 = c => c.units.filter(u => goal(c, u)?.aim === 3);
 const must3 = c => goals3(c).filter(u => goal(c, u).must);
 const isReroll = c => must3(c).length > 0;
 const starTxt = n => `<span class="stars s${n}" role="img" aria-label="${n} étoile${n > 1 ? "s" : ""}">${"★".repeat(n)}</span>`;
-const words = a => a.length > 1 ? `${a.slice(0, -1).join(", ")} et ${a.at(-1)}` : a.join("");
+const words = (a, and = "et") => a.length > 1 ? `${a.slice(0, -1).join(", ")} ${and} ${a.at(-1)}` : a.join("");
 const rerollTag = c => isReroll(c) ? `<span class="tag">Reroll 3★</span>` : "";
 function starBlock(c) {
   const need = must3(c), nm = u => by.champion[u].name, n = S?.comps?.[c.id]?.games;
@@ -245,6 +245,89 @@ function compItems(c) {
 }
 const recipe = i => { const o = by.objet[i]; return o ? `<li><a href="${link("objet", i)}">${img(o, "s")}<span>${esc(o.name)}</span></a>${o.from.length === 2 ? `<span class="rec" role="img" aria-label="${esc(o.from.map(x => by.objet[x].name).join(" + "))}" title="${esc(o.from.map(x => by.objet[x].name).join(" + "))}">${o.from.map(x => img(by.objet[x])).join("+")}</span>` : ""}</li>` : ""; };
 const kits = items => `<div class="kits">${Object.entries(items).map(([u, a]) => by.champion[u] ? `<section class="kit k${by.champion[u].cost}">${art(by.champion[u])}<div><h3>${esc(by.champion[u].name)}</h3><ul>${a.map(recipe).join("")}</ul></div></section>` : "").join("")}</div>`;
+
+/* ---------- Augments conseillés ---------- */
+// Riot ne transmet pas les augments : on croise la force générale relevée (AUGS) avec ce que l'effet apporte au profil de la compo.
+const FORCE = {S: 3, A: 2, B: 1, C: 0, D: -1};
+const force = id => AUGS.rank?.[id];
+const forceTag = id => force(id) ? `<span class="force f${force(id)}" title="Force générale au patch ${esc(AUGS.patch)}">${force(id)}</span>` : "";
+const elide = (w, n) => (/^[aeiouyh]/i.test(fold(n)) ? w.slice(0, -1) + "'" : w + " ") + esc(n);
+function augProfile(c) {
+  const {items} = compItems(c), o = by.champion[c.carry], us = c.units.map(u => by.champion[u]).filter(Boolean), mine = items[c.carry] || [];
+  const parts = mine.flatMap(i => by.objet[i]?.from || []), all = Object.values(items).flat(), three = must3(c).map(u => by.champion[u]), nb = {};
+  us.forEach(u => u.traits.forEach(t => nb[t] = (nb[t] || 0) + 1));
+  const slow = /relances/i.test(c.style), key = +(c.style.match(/niveau (\d)/i) || [])[1] || 8;
+  return {c, o, slow, key, nb, three, cheap3: three.filter(u => u.cost <= 3), front: us.filter(u => !isRanged(u)).length, back: us.filter(isRanged).length, ranged: isRanged(o), ad: o.role.startsWith("AD"), caster: /Caster/.test(o.role), shooter: /Carry/.test(o.role),
+    fighters: us.filter(u => /Fighter|Assassin/.test(u.role)), c4: us.filter(u => u.cost === 4), c5: us.filter(u => u.cost === 5), has: i => mine.includes("DA_" + i), any: i => all.includes("DA_" + i), part: n => parts.filter(x => by.objet[x]?.en === n).length, who: esc(o.name), de: elide("de", o.name), que: elide("que", o.name)};
+}
+const say3 = p => words((p.cheap3.length ? p.cheap3 : p.three).slice(0, 3).map(u => esc(u.name)));
+// [augments du plus fort au moins fort, poids, condition, raison]. Un seul augment par ligne et par palier est retenu.
+const AUG_RULES = [
+  [["PrismaticTicket", "CommerceCore", "RollingForDays", "PatienceIsAVirtue"], 2, p => p.slow && p.three.length, p => `Des relances gratuites pour trouver ${say3(p)}.`],
+  [["CalculatedLoss", "TradeSector", "TradeSectorPlus"], 1.6, p => p.slow && p.three.length, p => `Des relances sans casser ton or, pour ${say3(p)} à 3 étoiles.`],
+  [["InvestedPlusPlus"], 1.5, p => p.slow, () => "Tu restes au-dessus de 50 PO en jouant les relances lentes : chaque manche te rend des relances."],
+  [["HeroicGrabBagPlusPlus", "HeroicGrabBagPlus", "HeroicGrabBag", "TeamBuilding"], 2, p => p.slow && p.cheap3.length, p => `Copie un champion à 3 PO ou moins : parfait pour finir ${say3(p)}.`],
+  [["ForgeAFriend", "ConstructACompanion"], 2.5, p => p.three.some(u => u.cost === 1), p => `Achète ${words(p.three.filter(u => u.cost === 1).slice(0, 2).map(u => esc(u.name)), "ou")} juste après : il passe directement à 3 étoiles.`],
+  [["ChampDeliveryPlus"], 1.3, p => p.slow && p.three.some(u => u.cost === 3), () => "Des champions à 3 PO, le coût que tu cherches à monter."],
+  [["EpicRolldown"], 2, p => !p.slow, p => `20 relances au niveau 8, pile quand tu cherches ${p.o.cost >= 4 ? p.who : "tes champions à 4 PO"}.`],
+  [["ShoppingSpree"], 1.8, p => !p.slow, () => "Tu montes vite de niveau : chaque palier te donne des relances."],
+  [["PatientStudy", "SlamminPlus", "TimeSkip", "KnowledgeDownload", "SilverSpoon"], 1.8, p => !p.slow, p => `De l'XP pour atteindre le niveau ${p.key} plus tôt.`],
+  [["LateGameSpecialist"], 2, p => !p.slow && p.key >= 9, () => "Ton plan va jusqu'au niveau 9 : 27 PO à l'arrivée."],
+  [["ChampDeliveryPlusPlus"], 1.5, p => !p.slow && p.c4.length >= 2, p => `Des champions à 4 PO alors que tu en joues ${p.c4.length}.`],
+  [["19_AimHigh"], 1.4, p => p.key >= 9 && p.c5.length >= 2, () => "Tu vises le niveau 9 et ses champions à 5 PO."],
+  [["HoldTheLine"], 1.8, p => p.ranged && p.front >= 3, p => `Pose tes ${p.front} champions de mêlée au premier rang : ${p.who} gagne ${11 * p.front} % d'attaque et de puissance.`],
+  [["GlassCannon_Gold", "GlassCannon_Silver"], 1.6, p => p.ranged && p.front >= 3, p => `${p.who} joue au dernier rang, protégé : ses dégâts montent, la perte de PV compte peu.`],
+  [["TwinGuardians"], 1.8, p => p.front === 2 || p.front === 3, p => p.front === 2 ? "Tu as exactement 2 champions de mêlée à poser devant." : "Pose seulement 2 champions au premier rang, les autres juste derrière."],
+  [["BoxingLessons"], 1.6, p => p.front >= 5, p => `Avec ${p.front} champions de mêlée, toute l'équipe gagne jusqu'à ${30 * p.front} PV.`],
+  [["BaronsLair"], 1.5, p => p.front >= 4, () => "Ta ligne avant fait durer le combat, et tes dégâts montent avec le temps."],
+  [["TheDropGold", "TheDrop"], .6, p => p.front >= 5, () => "Ta ligne avant tient assez longtemps pour profiter du soin après 12 secondes."],
+  [["TankApprentice"], 1.1, p => p.front >= 5, () => "Des composants défensifs pour ta grosse ligne avant."],
+  [["SwordOverflow", "Swordsmith", "SwordSmith1", "CarveAPath"], 1.7, p => p.ad && p.part("B.F. Sword") >= 2, p => `Les objets ${p.de} demandent ${p.part("B.F. Sword")} BF Glaives.`],
+  [["WandOverflow", "Staffsmith", "StaffSmith1"], 1.7, p => !p.ad && p.part("Needlessly Large Rod") >= 2, p => `Les objets ${p.de} demandent ${p.part("Needlessly Large Rod")} Baguettes trop grosses.`],
+  [["DeadlierBlades"], 2.2, p => p.has("Deathblade"), p => `${p.who} porte déjà la Lame funeste, qui se renforce à chaque élimination.`],
+  [["DeadlierCaps"], 2.2, p => p.has("RabadonsDeathcap"), p => `${p.who} porte déjà la Coiffe de Rabadon, qui se renforce à chaque élimination.`],
+  [["SpeedyDoubleKill"], 2, p => p.has("GuinsoosRageblade"), p => `Donne la Lame enragée de Guinsoo dont ${p.who} a besoin.`],
+  [["OneBuffTwoBuff"], 1.6, p => p.any("BlueBuff") || p.any("RedBuff"), p => `Ta compo utilise le Buff ${p.any("BlueBuff") ? "bleu" : "rouge"}, et le Duplicateur aide à monter un champion.`],
+  [["SoloPlate"], 1.5, p => p.any("GargoyleStoneplate"), () => "Donne le Lithoplastron de ton tank. Place-le seul sur sa rangée pour le bonus."],
+  [["SpiritOfRedemption"], 1.4, p => p.any("SpiritVisage"), () => "Donne le Visage spirituel prévu, et il soigne les voisins de ton tank."],
+  [["PromisedProtection"], 1.2, p => p.caster, p => `${p.who} vit de sa compétence : plus de mana, c'est plus de lancers.`],
+  [["CryMeARiver", "CyberneticUplink_Gold", "FlowingTears"], 1.8, p => p.caster, p => `Du mana pour ${p.que} lance sa compétence plus souvent.`],
+  [["CasterApprentice"], 1.7, p => p.caster && !p.ad, p => `Une Larme puis une Baguette : les bases des objets ${p.de}.`],
+  [["MarksmanApprentice", "BackupBows"], 1.7, p => p.ranged && p.part("Recurve Bow") >= 1 && !p.caster, p => `Des Arcs courbes pour les objets ${p.de}.`],
+  [["ThatsThatEspresso"], 1.9, p => p.shooter && p.part("Recurve Bow") >= 1, p => `${p.who} attaque sans arrêt : la vitesse d'attaque profite à plein.`],
+  [["CyberneticImplants_Gold", "FocusedFire"], 1.7, p => p.ad, p => `Plus de dégâts d'attaque, la statistique ${p.de}.`],
+  [["FighterFlightII", "FighterFlight"], 1.9, p => !p.ranged && p.fighters.length >= 2, p => `Tu joues ${p.fighters.length} combattants ou assassins, dont ${p.who}.`],
+  [["CelestialBlessingII", "CelestialBlessingI"], 1.6, p => !p.ranged, p => `${p.who} se bat au contact : se soigner en frappant l'aide à survivre.`],
+  [["TheTraitTree", "TheTraitTreePlus"], 0.3, () => 1, () => "3 emblèmes : de bonnes chances de renforcer un trait que tu joues."],
+  [["BuriedTreasuresIII", "PortableForge", "SalvageBin", "ItemGrabBag"], 0.2, () => 1, () => "Des objets en plus, utiles à toutes les compos."],
+  [["GoldenGamble", "VIPAccessII", "TheTower"], 0, () => 1, () => "Fort dans toutes les compos."],
+  [["WorldTour"], 0, () => 1, () => "Un objet complet tous les 7 combats, quelle que soit ta compo."],
+  [["AllThatShimmers"], 0, () => 1, () => "Fort dans toutes les compos : prends-le tôt pour profiter de l'or."],
+];
+// Augments attachés à un trait que la compo joue vraiment. Les augments de champion changent un rôle : ils restent sur la fiche du champion.
+function traitAugs(p) {
+  return G.augments.flatMap(a => {
+    if (/_HeroAugment$/.test(a.id)) return [];
+    const t = a.traits.filter(x => by.trait[x] && (p.nb[x] || 0) >= Math.max(3, by.trait[x].steps[0]?.n || 0)).sort((x, y) => p.nb[y] - p.nb[x])[0]; if (!t) return [];
+    const n = p.nb[t], nx = by.trait[t].steps.find(s => s.n > n)?.n, name = esc(by.trait[t].name);
+    return [{a, w: Math.min(2.6, 1.1 + n * .25), why: /Crown|Circlet/.test(a.id) ? `L'emblème ajoute un ${n + 1}<sup>e</sup> ${name}${nx === n + 1 ? ` et débloque le palier (${nx})` : ""}.` : `Renforce ${name}, que tu joues avec ${n} champions.`}];
+  });
+}
+function augFits(c) {
+  if (AUGS.set !== G.set || !by.champion[c.carry]) return {};
+  const p = augProfile(c), out = {Silver: [], Gold: [], Prismatic: []}, seen = new Set();
+  const all = [...traitAugs(p).map(x => ({...x, line: "t"})), ...AUG_RULES.flatMap(([ids, w, when, why], line) => when(p) ? ids.map(i => by.augment["DA_" + i]).filter(Boolean).map(a => ({a, w, why: why(p), line})) : [])];
+  all.map(x => ({...x, v: x.w + (FORCE[force(x.a.id)] ?? -1), fit: x.w >= 1})).filter(x => (FORCE[force(x.a.id)] ?? -1) >= 1).sort((x, y) => y.v - x.v || x.a.name.localeCompare(y.a.name, "fr"))
+    .forEach(x => { const k = x.line + x.a.tier, l = out[x.a.tier]; if (l.length < 3 && !seen.has(k) && !l.some(y => y.a.id === x.a.id)) { l.push(x); seen.add(k); } });
+  return out;
+}
+const AUG_NOTE = () => `<p class="small muted">Force générale (S, A ou B) relevée le ${esc(AUGS.date)} sur <a href="${esc(AUGS.source.url)}" rel="noreferrer">${esc(AUGS.source.name)}</a>, patch ${esc(AUGS.patch)} : c'est leur avis, pas une statistique. L'accord avec la compo est déduit de l'effet de l'augment. Riot ne transmet pas les augments, donc aucun winrate fiable n'existe.</p>`;
+function augBlock(c, short) {
+  const f = augFits(c), ks = Object.keys(f).filter(k => f[k].length); if (!ks.length) return "";
+  return `<h2 id="augs">Augments à prendre</h2>${short ? "" : `<p class="muted">Dans l'ordre, pour chaque palier proposé en jeu. Si aucun n'apparaît, prends celui qui donne de l'or ou des objets.</p>`}
+  <div class="picks">${ks.map(k => `<section class="a${k}"><h3>${TIER[k]}</h3><ol>${f[k].map(x => `<li><a href="${link("augment", x.a.id)}"><span class="gem">${img(x.a)}</span><span><b>${esc(x.a.name)}</b> ${forceTag(x.a.id)}<small>${x.why}</small></span></a></li>`).join("")}</ol></section>`).join("")}</div>${short ? "" : AUG_NOTE()}`;
+}
+const augComps = a => COMPS.comps.flatMap(c => { const x = (augFits(c)[a.tier] || []).find(x => x.a.id === a.id && x.fit); return x ? [{c, why: x.why}] : []; });
 
 /* ---------- Trouver ma compo ---------- */
 // Compare ce que le joueur possède aux champions et objets de chaque compo. Ce n'est pas un winrate.
@@ -307,6 +390,7 @@ function live(c) {
   ${next.length ? `<p class="nextup"><b>Au niveau ${now + 1} :</b> fais entrer ${names(next)}${out.length ? ` à la place de ${names(out)}` : ""}.</p>` : `<p class="nextup"><b>Plateau final atteint.</b> Cherche les étoiles qui te manquent.</p>`}</div>
   <div><h2>À acheter</h2><p class="small muted">Touche un champion à chaque copie achetée. Le plateau s'allume au fur et à mesure.</p><ul class="buys">${buy.map(row).join("")}</ul></div></div>
   <h2>Objets à fabriquer</h2>${kits(items)}
+  ${augBlock(c, true)}
   <div class="cta"><a class="btn" href="${link("compo", c.id)}">Fiche complète</a><button class="btn" data-live="new">Nouvelle partie</button><a class="btn" href="#/trouver">Changer de compo</a></div>`;
 }
 
@@ -418,7 +502,7 @@ function stale() {
 // Famille d'un augment, d'après les étiquettes du jeu.
 const FAMILY = {Économie: /Economic|GrantsXP|Reroll/, Objets: /GrantsItems|Artifact|Emblem/, Traits: /Trait/, Champion: /Hero/};
 const family = a => (/Hero/.test(a.tags.join()) && "Champion") || Object.keys(FAMILY).find(k => FAMILY[k].test(a.tags.join())) || "Autres";
-const augCard = a => `<a class="aug a${a.tier}" href="${link("augment", a.id)}"><span class="gem">${img(a)}</span><b>${esc(a.name)}</b><span class="d">${esc(a.desc.replace(/\n+[^\n]*\b20\d\d$/, ""))}</span>${family(a) === "Autres" ? "" : `<small>${family(a)}</small>`}</a>`;
+const augCard = a => `<a class="aug a${a.tier}" href="${link("augment", a.id)}"><span class="gem">${img(a)}</span><b>${esc(a.name)} ${forceTag(a.id)}</b><span class="d">${esc(a.desc.replace(/\n+[^\n]*\b20\d\d$/, ""))}</span>${family(a) === "Autres" ? "" : `<small>${family(a)}</small>`}</a>`;
 const card = o => `<a class="card k${o.cost}" href="${link("champion", o.id)}">${art(o)}<span class="tr">${o.traits.map(t => img(by.trait[t], "s")).join("")}</span><span class="cap"><b>${esc(o.name)}</b><span class="po">${o.cost} PO</span></span><span class="sr">${esc(o.traits.map(t => by.trait[t].name).join(", "))}</span></a>`;
 const poster = c => { const s = compStats(c), o = by.champion[c.carry]; return `<a class="slice k${o.cost}" href="${link("compo", c.id)}">${art(o, "", false)}<span class="cap"><span class="tier">${esc(c.tier)}</span><b>${esc(c.name)}</b><span class="n">${pct(s.top4)} <small>top 4</small></span></span></a>`; };
 const tile = (t, o) => t === "champion" ? card(o) : t === "augment" ? augCard(o) : `<a class="tile" href="${link(t, o.id)}">${img(o)}<div><b>${esc(o.name)}</b><small>${esc(sub(t, o))}</small></div></a>`;
@@ -459,6 +543,7 @@ const VIEWS = {
     ${starBlock(c)}
     <h2>Objets</h2>${kits(items)}
     ${guess ? `<p class="small muted">Objets suggérés d'après le rôle des champions, non issus de statistiques.</p>` : ""}
+    ${augBlock(c)}
     <h2>Plan de jeu</h2><ol class="phases">${c.plan.map(phase).join("")}</ol>
     <div class="cols"><section><h2>Win conditions</h2>${list(c.win, "win")}</section><section><h2>Évite-la si</h2>${list(c.avoid, "lose")}</section></div>
     <p class="small muted">${c.auto ? "Compo repérée automatiquement dans les parties : les champions, les objets et les étoiles sont ceux des plateaux observés. La montée par niveau, le plan et les conditions en sont déduits, ce ne sont pas des statistiques." : `Plan et conditions rédigés pour cette app à partir des compétences et des traits du jeu.${c.deduced ? " Le style de jeu et la difficulté sont estimés d'après le coût du champion principal." : ""}`}</p>${srcNote(s.src)}`;
@@ -488,8 +573,8 @@ const VIEWS = {
   },
   augment(a) {
     const hero = HEROES.find(h => h.augment === a.id);
-    return `${banner(a, `<p class="kick">Augment ${esc((TIER[a.tier] || "").toLowerCase())}</p><h1>${esc(a.name)}</h1>`, false)}<p class="desc">${esc(a.desc)}</p>
-    ${hero ? heroBlock(hero, true) : ""}${entityStats("augments", a.id, "augment")}${hero ? "" : winBlock(winAugment(a))}${!hero && (a.champs || []).length ? `<h2>Champions liés</h2><div class="chips">${a.champs.map(x => chip("champion", x)).join("")}</div>` : ""}${a.traits.some(t => by.trait[t]) ? `<h2>Traits associés</h2><div class="chips">${a.traits.map(t => chip("trait", t)).join("")}</div>` : ""}`;
+    return `${banner(a, `<p class="kick">Augment ${esc((TIER[a.tier] || "").toLowerCase())} ${forceTag(a.id)}</p><h1>${esc(a.name)}</h1>`, false)}<p class="desc">${esc(a.desc)}</p>
+    ${hero ? heroBlock(hero, true) : ""}${entityStats("augments", a.id, "augment")}${augComps(a).length ? `<h2>Compos qui en profitent le plus</h2><div class="comps">${augComps(a).slice(0, 6).map(x => compRow(x.c, x.why)).join("")}</div>` : ""}${force(a.id) ? AUG_NOTE() : ""}${hero ? "" : winBlock(winAugment(a))}${!hero && (a.champs || []).length ? `<h2>Champions liés</h2><div class="chips">${a.champs.map(x => chip("champion", x)).join("")}</div>` : ""}${a.traits.some(t => by.trait[t]) ? `<h2>Traits associés</h2><div class="chips">${a.traits.map(t => chip("trait", t)).join("")}</div>` : ""}`;
   },
   patch() {
     const g = w => PATCH.changes.filter(c => c.way === w), find = id => ["champion", "trait", "objet"].find(t => by[t][id]);
@@ -524,9 +609,9 @@ const SRC = {champions: "champions", traits: "traits", objets: "items", augments
 function browse(k, f = state.browse[k] || 0) {
   const [t, title, filters] = BROWSE[k];
   const pool = G[SRC[k]].filter(filters[f][1]), fam = t === "augment" && pool.some(o => family(o) === state.family) ? state.family : "Toutes";
-  const rows = pool.filter(o => fam === "Toutes" || family(o) === fam).sort((a, b) => (a.cost || 0) - (b.cost || 0) || a.name.localeCompare(b.name, "fr"));
+  const rows = pool.filter(o => fam === "Toutes" || family(o) === fam).sort((a, b) => (a.cost || 0) - (b.cost || 0) || (t === "augment" ? (FORCE[force(b.id)] ?? -2) - (FORCE[force(a.id)] ?? -2) : 0) || a.name.localeCompare(b.name, "fr"));
   const fams = t === "augment" ? `<div class="filters" role="group" aria-label="Famille"><span class="flabel">Famille</span>${["Toutes", ...Object.keys(FAMILY), "Autres"].filter(x => x === "Toutes" || pool.some(o => family(o) === x)).map(x => `<button class="btn" data-fam="${x}" aria-pressed="${x === fam}">${x} <span class="n">${x === "Toutes" ? pool.length : pool.filter(o => family(o) === x).length}</span></button>`).join("")}</div>` : "";
-  return `<h1>${title}</h1><div class="filters" role="group" aria-label="${t === "augment" ? "Palier" : "Filtrer"}" data-browse="${k}">${t === "augment" ? `<span class="flabel">Palier</span>` : ""}${filters.map((x, i) => `<button class="btn" data-i="${i}" aria-pressed="${i === f}">${x[0]}</button>`).join("")}</div>${fams}<p class="muted small" role="status">${rows.length} résultat${rows.length > 1 ? "s" : ""}</p><div class="grid ${t === "champion" ? "cards" : t === "augment" ? "augcards" : ""}">${rows.map(o => tile(t, o)).join("")}</div>`;
+  return `<h1>${title}</h1><div class="filters" role="group" aria-label="${t === "augment" ? "Palier" : "Filtrer"}" data-browse="${k}">${t === "augment" ? `<span class="flabel">Palier</span>` : ""}${filters.map((x, i) => `<button class="btn" data-i="${i}" aria-pressed="${i === f}">${x[0]}</button>`).join("")}</div>${fams}<p class="muted small" role="status">${rows.length} résultat${rows.length > 1 ? "s" : ""}${t === "augment" ? ", du plus fort au moins fort" : ""}</p>${t === "augment" && AUGS.patch ? `<p class="small muted">Lettres : force générale au patch ${esc(AUGS.patch)}, selon <a href="${esc(AUGS.source.url)}" rel="noreferrer">${esc(AUGS.source.name)}</a>. C'est leur avis, pas un winrate.</p>` : ""}<div class="grid ${t === "champion" ? "cards" : t === "augment" ? "augcards" : ""}">${rows.map(o => tile(t, o)).join("")}</div>`;
 }
 
 // Chemin parcouru, attaché à chaque étape de l'historique du navigateur : il reste juste après un retour, une avance ou un rechargement.
@@ -604,7 +689,8 @@ function build() {
 }
 async function load() {
   const get = async (u, fallback) => { try { const r = await fetch(u); if (!r.ok) throw Error(r.status); return await r.json(); } catch (e) { if (fallback === undefined) throw e; return fallback; } };
-  [G, COMPS, PATCH, S, STATUS, HEROES, ARTS, TRAIN] = await Promise.all([get("data/game.json"), get("content/comps.json"), get("content/patch.json"), get("data/stats.json", {}), get("api/status", {}), get("content/heroes.json", []), get("content/artifacts.json", {}), get("content/training.json", null)]);
+  [G, COMPS, PATCH, S, STATUS, HEROES, ARTS, TRAIN, AUGS] = await Promise.all([get("data/game.json"), get("content/comps.json"), get("content/patch.json"), get("data/stats.json", {}), get("api/status", {}), get("content/heroes.json", []), get("content/artifacts.json", {}), get("content/training.json", null), get("content/augments.json", {})]);
+  AUGS.rank = AUGS.set === G.set ? Object.fromEntries(Object.entries(AUGS.tiers || {}).flatMap(([k, l]) => l.map(i => [i, k]))) : {};
   build();
 }
 function playClick(b) {
