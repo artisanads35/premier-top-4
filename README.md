@@ -1,6 +1,6 @@
 # Premier Top 4
 
-Application web pour débuter sur Teamfight Tactics : compos, exercices, copilote de partie et recherche.
+Application web pour débuter sur Teamfight Tactics : compos, guides par niveau, exercices et recherche.
 
 - **En local** : `python3 serve.py`, puis http://localhost:8019 (Python 3.9 ou plus, aucune dépendance).
 - **En ligne** : GitHub met le site à jour toutes les 3 heures (`.github/workflows/site.yml`).
@@ -9,4 +9,6 @@ Application web pour débuter sur Teamfight Tactics : compos, exercices, copilot
 
 Aucun identifiant de joueur n'est enregistré : seuls les plateaux et les placements le sont.
 
-Projet de fan, non approuvé par Riot Games et ne reflétant pas ses opinions. Teamfight Tactics et Riot Games sont des marques de Riot Games, Inc. Données et images du jeu : CommunityDragon.
+Premier Top 4 isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+
+Données et images du jeu : CommunityDragon.
