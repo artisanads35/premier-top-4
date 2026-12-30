@@ -1,0 +1,16 @@
+{
+  "name": "Premier Top 4 : débuter sur TFT",
+  "short_name": "Premier Top 4",
+  "description": "Compos, exercices et copilote de partie pour débuter sur Teamfight Tactics.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0d24",
+  "theme_color": "#07081a",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

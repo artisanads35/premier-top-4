@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07081a">
+<title>Premier Top 4 : débuter sur TFT</title>
+<meta name="description" content="Compos, exercices et copilote de partie pour débuter sur Teamfight Tactics.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Premier Top 4 : débuter sur TFT">
+<meta property="og:description" content="Dis ce que tu as ramassé, on te dit quoi jouer. Compos, exercices et copilote de partie.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Premier Top 4">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<svg class="defs" width="0" height="0" aria-hidden="true"><filter id="t-Silver" color-interpolation-filters="sRGB"><feColorMatrix values="0.573 0 0 0 0.427 0.475 0 0 0 0.525 0.259 0 0 0 0.741 1 0 1 0 0"/></filter><filter id="t-Gold" color-interpolation-filters="sRGB"><feColorMatrix values="0.122 0 0 0 0.878 0.376 0 0 0 0.565 0.620 0 0 0 0.102 1 0 1 0 0"/></filter><filter id="t-Prismatic" color-interpolation-filters="sRGB"><feColorMatrix values="0.231 0 0 0 0.769 0.580 0 0 0 0.420 0.000 0 0 0 1.000 1 0 1 0 0"/></filter></svg>
+<div class="top">
+<header>
+  <a class="brand" href="#/"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 1 38 11.5v21L20 43 2 32.5v-21z"/><path class="n" d="M23.5 11h-5L10 25.5V29h10v5h4.500v-5H28v-4h-3.500V19H20v6h-5.200z"/></svg>Premier Top&nbsp;4</a>
+  <div class="searchbox">
+    <label for="q" class="sr">Rechercher un champion, un trait, un objet, un augment ou une compo</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Rechercher…" aria-keyshortcuts="/" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+    <div id="results" role="listbox" aria-label="Résultats" hidden></div>
+  </div>
+  <div class="play">
+    <a class="btn" href="#/trouver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 21 6.75v10.5L12 22.5l-9-5.25V6.75z M16 8l-5.5 2.5L8 16l5.5-2.5z" fill-rule="evenodd"/></svg>Trouver ma compo</a>
+    <a class="btn main" href="#/partie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Mode partie</a>
+  </div>
+</header>
+  <nav aria-label="Principal">
+    <a href="#/apprendre">Apprendre</a><a href="#/compos">Compos</a><a href="#/champions">Champions</a><a href="#/traits">Traits</a><a href="#/objets">Objets</a><a href="#/augments">Augments</a><a href="#/patch">Patch</a>
+  </nav>
+  <div class="backbar" id="back" hidden><a href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4 6.5 12l8 8" /></svg><span></span></a></div>
+</div>
+<main id="main" tabindex="-1"><p class="muted">Chargement…</p></main>
+<footer>
+  <p id="fresh"></p>
+  <p>Données et images du jeu : <a href="https://communitydragon.org" rel="noreferrer">CommunityDragon</a>. Projet de fan, non approuvé par Riot Games et ne reflétant pas ses opinions. Teamfight Tactics et Riot Games sont des marques de Riot Games, Inc.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
