@@ -100,6 +100,16 @@ class Texte(unittest.TestCase):
         self.assertFalse(better({"matches": 50}, {**old, "updated": now - 4 * 86400}, now))
         self.assertTrue(better({"matches": 10}, {}, now))
 
+    def test_clean_key(self):
+        from stats import KeyProblem, clean_key
+        k = "RGAPI-" + "0" * 8 + "-0000" * 3 + "-" + "0" * 12
+        for raw in (k, k + "\n", '"%s"' % k, "RIOT_API_KEY=" + k, "  %s " % k):
+            self.assertEqual(clean_key(raw), k)
+        self.assertEqual(clean_key(" "), "")
+        with self.assertRaises(KeyProblem) as c:
+            clean_key("mot-de-passe-secret")
+        self.assertNotIn("secret", str(c.exception))
+
 
 if __name__ == "__main__":
     unittest.main()

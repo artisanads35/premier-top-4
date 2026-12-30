@@ -32,6 +32,17 @@ class KeyProblem(Exception):
     pass
 
 
+def clean_key(raw):
+    """Retrouve la clé même collée avec des guillemets, des espaces ou « RIOT_API_KEY= » devant."""
+    if not raw.strip():
+        return ""
+    m = re.search(r"RGAPI-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", raw, re.I)
+    if not m:   # on décrit le problème sans montrer la valeur
+        raise KeyProblem("La valeur enregistrée n'est pas une clé Riot complète (%d caractères, 42 attendus, %s par RGAPI-)" % (
+            len(raw.strip()), "commence" if raw.strip().startswith("RGAPI-") else "ne commence pas"))
+    return m.group(0)
+
+
 def config():
     env = {}
     try:
@@ -43,7 +54,7 @@ def config():
     except OSError:
         pass
     env = {**{k: v for k, v in os.environ.items() if k.startswith("RIOT_")}, **{k: v for k, v in env.items() if v}}
-    cfg = {"key": env.get("RIOT_API_KEY", ""), "platform": env.get("RIOT_PLATFORM") or "euw1",
+    cfg = {"key": clean_key(env.get("RIOT_API_KEY", "")), "platform": env.get("RIOT_PLATFORM") or "euw1",
            "region": env.get("RIOT_REGION") or "europe"}
     for k in ("platform", "region"):
         if not re.match(r"^[a-z0-9]+$", cfg[k]):
@@ -60,10 +71,12 @@ def call(cfg, host, path, tries=4):
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
-            if e.code == 403 and b"error code: 10" in e.read(300):
-                raise KeyProblem("Accès bloqué par le pare-feu de Riot (la clé n'est pas en cause)")
             if e.code in (401, 403):
-                raise KeyProblem("Clé Riot refusée ou expirée")
+                body = e.read(300)
+                if b"error code: 10" in body:
+                    raise KeyProblem("Accès bloqué par le pare-feu de Riot (la clé n'est pas en cause)")
+                said = re.search(rb'"message"\s*:\s*"([\w .,-]{1,60})"', body)
+                raise KeyProblem("Clé Riot refusée ou expirée (réponse %d%s)" % (e.code, " : " + said.group(1).decode() if said else ""))
             if e.code == 404:
                 return None
             if e.code == 429:
