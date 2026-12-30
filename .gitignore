@@ -1,0 +1,7 @@
+.env
+.claude/
+/data/
+/site/
+/keep/
+__pycache__/
+.DS_Store
