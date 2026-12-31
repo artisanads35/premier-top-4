@@ -1,5 +1,6 @@
 """Vérifie le calcul des statistiques sur des parties fictives : python3 -m unittest"""
 import os
+import re
 import unittest
 
 import time
@@ -109,6 +110,46 @@ class Texte(unittest.TestCase):
         with self.assertRaises(KeyProblem) as c:
             clean_key("mot-de-passe-secret")
         self.assertNotIn("secret", str(c.exception))
+
+    def test_lessons(self):
+        """Chaque chapitre renvoie à des éléments qui existent, et chaque quiz a une bonne réponse."""
+        g = read_json(os.path.join(ROOT, "app", "data", "game.json"))
+        d = read_json(os.path.join(ROOT, "app", "content", "lessons.json"))
+        train = read_json(os.path.join(ROOT, "app", "content", "training.json"))
+        comps = {c["id"]: c for c in read_json(os.path.join(ROOT, "app", "content", "comps.json"))["comps"]}
+        ids = {k: {o["id"] for o in g[s]} for k, s in (("champion", "champions"), ("trait", "traits"), ("objet", "items"))}
+        kinds = {e["kind"] for e in train["exercises"]} | {"tout"}
+        names = [x["id"] for x in d["lessons"]]
+        self.assertEqual(len(names), len(set(names)))
+        for x in d["lessons"]:
+            self.assertIn(x["face"], ids["champion"], x["id"])
+            self.assertLess(x["step"], len(d["steps"]))
+            self.assertIn(x.get("train", "tout"), kinds)
+            self.assertTrue(set(x["sources"]) <= set(d["sources"]), x["id"])
+            for q in x["quiz"]:
+                self.assertLess(q["ok"], len(q["a"]))
+            for kind, i in re.findall(r"\[\[(\w+):(\w+)\]\]", str(x["blocks"])):
+                self.assertIn(i, ids[kind], x["id"])
+            for b in x["blocks"]:
+                if b.get("w") == "board":
+                    self.assertTrue(set(b["at"].values()) <= ids["champion"] and all(0 <= int(k) < 28 for k in b["at"]))
+                if b.get("w") == "comp":
+                    self.assertIn(str(b["level"]), comps[b["id"]]["levels"])
+        self.assertTrue(all(w.get("l", names[0]) in names for w in d["glossary"]))
+        for n, odds in d["rules"]["odds"].items():
+            self.assertEqual(sum(odds), 100, n)
+
+    def test_exercises(self):
+        g = read_json(os.path.join(ROOT, "app", "data", "game.json"))
+        d = read_json(os.path.join(ROOT, "app", "content", "training.json"))
+        champs, items = {c["id"] for c in g["champions"]}, {i["id"] for i in g["items"]}
+        for e in d["exercises"]:
+            self.assertIn(e["source"], d["sources"], e["id"])
+            self.assertTrue({u[0] for u in e["board"] + e["bench"]} <= champs, e["id"])
+            self.assertTrue(set(e["components"]) | {i for u in e["board"] for i in u[2]} <= items, e["id"])
+            self.assertLessEqual(len(e["board"]), e["level"], e["id"])
+            if e["kind"] != "boutique":
+                self.assertEqual(sum(o["verdict"] == "buy" for o in e["options"]), 1, e["id"])
 
 
 if __name__ == "__main__":

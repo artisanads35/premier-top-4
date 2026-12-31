@@ -5,7 +5,7 @@ const fold = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "
 const fr = (n, d = 1) => Number(n).toLocaleString("fr-FR", {minimumFractionDigits: d, maximumFractionDigits: d});
 const day = t => new Date(t * 1000).toLocaleDateString("fr-FR", {day: "numeric", month: "long"});
 const pct = n => fr(n) + " %";
-let HEROES = [], ARTS = {}, TRAIN = null, AUGS = {}, G, COMPS, PATCH, S = {}, STATUS = {}, by = {}, INDEX = [];
+let HEROES = [], ARTS = {}, TRAIN = null, AUGS = {}, LEARN = null, G, COMPS, PATCH, S = {}, STATUS = {}, by = {}, INDEX = [];
 const RARE = 100; // en dessous, une compo est marquée « peu de parties »
 const TIERS = ["S+", "S", "A", "B", "C"];
 const tierOf = s => { const t = [58, 54, 51, 48].findIndex(x => s.top4 >= x); return TIERS[Math.max(t < 0 ? 4 : t, s.games < RARE ? 2 : 0)]; };
@@ -35,8 +35,8 @@ function bestItems(c) {
   return [defaults(c), `Suggestion pour un ${(ROLES[c.role] || "champion").toLowerCase()} ${isRanged(c) ? "à distance" : "au contact"}, non issue de statistiques.`];
 }
 
-const PATHS = {champion: "champions", trait: "traits", objet: "objets", augment: "augments", compo: "compos"};
-const LABEL = {champion: "Champion", trait: "Trait", objet: "Objet", augment: "Augment", compo: "Compo"};
+const PATHS = {champion: "champions", trait: "traits", objet: "objets", augment: "augments", compo: "compos", lecon: "apprendre", mot: "apprendre"};
+const LABEL = {champion: "Champion", trait: "Trait", objet: "Objet", augment: "Augment", compo: "Compo", lecon: "Chapitre", mot: "Lexique"};
 const link = (t, id) => `#/${PATHS[t]}/${encodeURIComponent(id)}`;
 const img = (o, cls = "") => o ? `<img class="ico ${cls} ${o.cost ? "c" + o.cost : ""} ${TIER[o.tier] ? "tint t-" + o.tier : ""}" src="${esc(o.icon)}" alt="" loading="lazy">` : "";
 const art = (o, cls = "", lazy = true) => o ? `<img class="art ${cls} ${TIER[o.tier] ? "tint t-" + o.tier : ""}" src="${esc(o.icon)}" alt="" ${lazy ? 'loading="lazy"' : ""}>` : "";
@@ -185,8 +185,7 @@ function placeUnits(units, carry) {
   list.filter(u => isRanged(o(u)) && u !== carry).forEach(u => put(u, [3, 2], [1, 2, 4, 5, 6, 3]));
   return spot;
 }
-function hexBoard(units, carry, items = {}, fresh = [], stars = {}) {
-  const spot = placeUnits(units, carry);
+function hexBoard(units, carry, items = {}, fresh = [], stars = {}, spot = placeUnits(units, carry)) {
   const cell = i => {
     const u = spot[i], o = u && by.champion[u];
     if (!o) return `<div class="hex"><i></i></div>`;
@@ -400,7 +399,7 @@ function levelBlock(c, items) {
 }
 
 /* ---------- Entraînement ---------- */
-const KINDS = {boutique: "Boutique", augment: "Augments", or: "Or et niveaux", objet: "Objets", placement: "Placement"};
+const KINDS = {boutique: "Boutique", augment: "Augments", or: "Or et niveaux", objet: "Objets", placement: "Placement", lecture: "Adversaires"};
 const store = {get() { try { return JSON.parse(localStorage.getItem("tft-train") || "{}"); } catch { return {}; } }, set(v) { try { localStorage.setItem("tft-train", JSON.stringify(v)); } catch { /* navigation privée */ } }};
 const usable = () => TRAIN && TRAIN.set === G.set ? TRAIN.exercises.filter(e => [...e.board, ...e.bench].every(u => by.champion[u[0]]) && e.options.every(o => (!o.unit || by.champion[o.unit]) && (!o.augment || by.augment[o.augment]))) : [];
 function startTraining(kind) {
@@ -457,6 +456,110 @@ function trainClick(b) {
   route(top); if (focus) { scrollTo(0, y); $(focus)?.focus({preventScroll: true}); if (focus === "#result") $("#ask").scrollIntoView(); }
 }
 
+/* ---------- Apprendre : chapitres, quiz et lexique ---------- */
+const read = {get() { try { return JSON.parse(localStorage.getItem("tft-lessons") || "{}"); } catch { return {}; } }, set(v) { try { localStorage.setItem("tft-lessons", JSON.stringify(v)); } catch { /* navigation privée */ } }};
+// Texte des chapitres : **gras**, [[champion:ID]] (nom et icône pris dans les données du jeu) et [lien](#/page).
+const rich = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[\[(\w+):(\w+)\]\]/g, (_, k, id) => by[k]?.[id] ? `<a class="ref" href="${link(k, id)}">${img(by[k][id], "s")}${esc(by[k][id].name)}</a>` : "").replace(/\[([^\]]+)\]\((#\/\w*)\)/g, '<a href="$2">$1</a>');
+const bar = (v, max) => `<svg class="gauge" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="t" width="100" height="6"/><rect class="v" width="${v / max * 100}" height="6"/></svg>`;
+const costs = [1, 2, 3, 4, 5];
+const ROLE_INFO = [
+  ["Tank", "Tank", "Encaisse les coups. Devant, avec des objets défensifs."], ["Carry", "Tireur", "Attaque sans arrêt. Au fond, avec 3 objets offensifs."],
+  ["Caster", "Lanceur de sorts", "Compte sur sa compétence. Au fond, aime le mana."], ["Fighter", "Combattant", "Frappe au contact. Veut des dégâts et de quoi survivre."],
+  ["Reaper", "Assassin", "Gros dégâts, mais fragile. À protéger au début du combat."], ["Specialist", "Spécialiste", "Fonctionne à sa façon : lis bien sa compétence."]];
+const WIDGETS = {
+  rounds() {
+    const row = (name, a) => `<div class="stage"><h3>${name}</h3><ol class="rounds">${a.map(([n, k, t]) => `<li class="r-${k}"><b>${n}</b><span>${t}</span></li>`).join("")}</ol></div>`;
+    const F = "Combat", A = "Augment, puis combat", C = "Carrousel", M = "Monstres";
+    return row("Étape 1", [["1-1", "car", C], ["1-2", "pve", M], ["1-3", "pve", M], ["1-4", "pve", M]])
+      + [[2, 1], [3, 2], [4, 2]].map(([e, aug]) => row(`Étape ${e}`, [1, 2, 3, 4, 5, 6, 7].map(n => [`${e}-${n}`, ...(n === 4 ? ["car", C] : n === 7 ? ["pve", M] : n === aug ? ["aug", A] : ["pvp", F])]))).join("")
+      + `<p class="small muted">Les étapes suivantes gardent le même rythme, sans nouvel augment.</p>`;
+  },
+  damage: () => `<div class="scroll"><table class="bars"><tr><th>Étape</th><th>Perte de base</th><th></th></tr>${LEARN.rules.damage.map(([e, v]) => `<tr><td>${e}</td><td><b>${v} PV</b></td><td>${bar(v, 17)}</td></tr>`).join("")}</table></div><p class="small muted">À ajouter : 1 PV par champion ennemi encore debout. À partir de l'étape 8, une seule défaite élimine.</p>`,
+  stars: () => `<div class="trio">${[[1, 1, "Force de départ"], [2, 3, "PV × 1,8 et attaque × 1,5"], [3, 9, "PV × 3,2 et attaque × 2,25"]].map(([n, k, t]) => `<div class="box">${starTxt(n)}<b class="num1">${k}</b><span>copie${k > 1 ? "s" : ""}</span><small>${t}</small></div>`).join("")}</div><p class="small muted">Ces valeurs concernent les PV et les dégâts d'attaque. Les compétences progressent aussi, selon le champion.</p>`,
+  odds: () => `<div class="scroll"><table class="heat"><caption class="sr">Chances de voir un champion de chaque coût, par case de boutique et par niveau</caption><tr><th>Niveau</th>${costs.map(c => `<th class="k${c}">${c} PO</th>`).join("")}</tr>${Object.entries(LEARN.rules.odds).map(([n, a]) => `<tr><th>${n}</th>${a.map((v, i) => `<td class="k${i + 1} ${v ? "h" + Math.min(4, Math.ceil(v / 12)) : "h0"}">${v ? v + " %" : "–"}</td>`).join("")}</tr>`).join("")}</table></div><p class="small muted">Pour chaque case de la boutique, au set ${LEARN.set}. Plus la couleur est vive, plus c'est probable.</p>`,
+  pool: () => `<div class="five">${LEARN.rules.pool.map((v, i) => `<div class="box k${i + 1}"><span class="po">${i + 1} PO</span><b class="num1">${v}</b><small>copies par champion</small></div>`).join("")}</div>`,
+  interest: () => `<div class="six">${[0, 1, 2, 3, 4, 5].map(n => `<div class="box ${n === 5 ? "best" : ""}"><small>${n === 5 ? "50 PO et plus" : `${n * 10} à ${n * 10 + 9} PO`}</small><b class="num1">+${n}</b></div>`).join("")}</div>`,
+  xp: () => `<div class="scroll"><table class="bars"><tr><th>Pour atteindre</th><th>XP</th><th></th></tr>${LEARN.rules.xp.filter(x => x[0] > 2).map(([n, v]) => `<tr><td>Niveau ${n}</td><td><b>${v}</b></td><td>${bar(v, 68)}</td></tr>`).join("")}</table></div><p class="small muted">1 PO achète 1 XP, par paquets de 4.</p>`,
+  tiers: () => `<div class="trio">${Object.entries(LEARN.rules.tiers).map(([k, v]) => `<div class="box a${k}"><b class="tname">${TIER[k]}</b><b class="num1">${v} %</b><small>au premier choix</small></div>`).join("")}</div>`,
+  unlock: () => `<h3>Combien sont à débloquer ?</h3><div class="five">${LEARN.rules.unlock.map((v, i) => `<div class="box k${i + 1}"><span class="po">${i + 1} PO</span><b class="num1">${v}</b><small>champion${v > 1 ? "s" : ""}</small></div>`).join("")}</div><p class="small muted">S'y ajoutent 4 champions spéciaux à 7 PO.</p>`,
+  roles: () => `<div class="roles">${ROLE_INFO.map(([k, n, t]) => { const l = G.champions.filter(c => c.role.endsWith(k)).sort((a, b) => a.cost - b.cost).slice(0, 4); return `<div class="box"><h3>${n}</h3><p>${t}</p><div class="row">${l.map(c => `<a href="${link("champion", c.id)}" aria-label="${esc(c.name)}" title="${esc(c.name)}">${img(c)}</a>`).join("")}</div></div>`; }).join("")}</div>`,
+  trait(x) {
+    const t = by.trait[x.id]; if (!t) return "";
+    return `<div class="box traitbox"><h3><a href="${link("trait", t.id)}">${img(t, "s")}${esc(t.name)}</a></h3><p>${esc(t.desc)}</p><ul>${t.rows.map(r => `<li>${esc(r)}</li>`).join("")}</ul><div class="row">${G.champions.filter(c => c.traits.includes(t.id)).map(c => `<a href="${link("champion", c.id)}" aria-label="${esc(c.name)}" title="${esc(c.name)}">${img(c)}</a>`).join("")}</div></div>`;
+  },
+  comp(x) {
+    const c = by.compo[x.id], u = c?.levels?.[x.level]; if (!u) return "";
+    return `${hexBoard(u, c.carry, compItems(c).items)}${traitBar(u)}<p><a href="${link("compo", c.id)}">Voir la fiche ${esc(c.name)}</a></p>`;
+  },
+  board(x) { const u = Object.values(x.at); return u.every(i => by.champion[i]) ? `<figure>${hexBoard(u, x.carry, {}, [], {}, x.at)}<figcaption>${esc(x.note)}</figcaption></figure>` : ""; },
+  craft() {
+    const all = COMPONENTS(), me = by.objet[state.craft] || all[0]; if (!me) return "";
+    const made = G.items.filter(i => i.from?.length === 2 && i.from.includes(me.id)).map(i => ({i, w: by.objet[i.from[0] === me.id ? i.from[1] : i.from[0]]})).filter(x => x.w).sort((a, b) => all.indexOf(a.w) - all.indexOf(b.w));
+    return `<div class="craft"><div class="pick" role="group" aria-label="Composant de départ">${all.map(i => `<button data-craft="${esc(i.id)}" aria-pressed="${i === me}" title="${esc(i.name)}" aria-label="${esc(i.name)}">${img(i)}</button>`).join("")}</div><p role="status"><b>${esc(me.name)}</b> avec :</p><ul class="made">${made.map(({i, w}) => `<li><span class="with">${img(w, "s")}<small>${esc(w.name)}</small></span><a href="${link("objet", i.id)}">${img(i)}<b>${esc(i.name)}</b></a></li>`).join("")}</ul></div>`;
+  },
+};
+function block(b) {
+  if (b.w) return WIDGETS[b.w](b);
+  if (b.h) return `<h2>${esc(b.h)}</h2>`;
+  if (b.p) return `<p>${rich(b.p)}</p>`;
+  if (b.tip) return `<div class="note tipbox"><p>${rich(b.tip)}</p></div>`;
+  if (b.l) return `<ul>${b.l.map(x => `<li>${rich(x)}</li>`).join("")}</ul>`;
+  if (b.ol) return `<ol>${b.ol.map(x => `<li>${rich(x)}</li>`).join("")}</ol>`;
+  if (b.do) return `<div class="cols dodont"><section><h3 class="buff">À faire</h3><ul class="win">${b.do.map(x => `<li>${rich(x)}</li>`).join("")}</ul></section><section><h3 class="nerf">À éviter</h3><ul class="lose">${b.dont.map(x => `<li>${rich(x)}</li>`).join("")}</ul></section></div>`;
+  if (b.phases) return `<ul class="phases">${b.phases.map(x => { const [k, ...t] = x.split(/\s:\s/); return `<li><h3>${esc(k)}</h3><p>${rich(t.join(" : "))}</p></li>`; }).join("")}</ul>`;
+  if (b.table) return `<div class="scroll"><table class="cards3"><thead><tr>${b.table.head.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${b.table.rows.map(r => `<tr>${r.map((x, i) => `<td data-h="${esc(b.table.head[i])}">${rich(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return "";
+}
+function quiz(l) {
+  const p = state.quiz?.id === l.id ? state.quiz.picks : {}, n = Object.keys(p).length, ok = l.quiz.filter((x, i) => p[i] === x.ok).length;
+  return `<section class="quiz"><h2>Vérifie que c'est clair</h2>${l.quiz.map((x, i) => {
+    const done = i in p, win = p[i] === x.ok;
+    return `<div class="qz" role="group" aria-labelledby="qz${i}"><h3 id="qz${i}">${esc(x.q)}</h3><div class="opts">${x.a.map((t, j) => `<div class="opt ${done ? j === x.ok ? "v-buy" : j === p[i] ? "v-bad" : "v-skip" : ""}"><button data-quiz="${i}" data-answer="${j}" ${done ? "disabled" : ""}><span><b>${esc(t)}</b></span></button></div>`).join("")}</div>${done ? `<p id="why${i}" tabindex="-1"><b class="${win ? "buff" : "nerf"}">${win ? "Exact." : "Pas tout à fait."}</b> ${esc(x.why)}</p>` : ""}</div>`;
+  }).join("")}${n === l.quiz.length ? `<p class="score" role="status"><b>${ok} sur ${l.quiz.length}.</b> Chapitre terminé. <button class="btn" data-quizreset>Refaire le quiz</button></p>` : `<p class="small muted">Réponds aux ${l.quiz.length} questions pour terminer le chapitre.</p>`}</section>`;
+}
+const oldLessons = () => LEARN.set !== G.set ? `<div class="note warn"><b>Un nouveau set est sorti.</b> Ces chapitres datent du set ${LEARN.set} (patch ${esc(LEARN.patch)}) : les chiffres peuvent avoir changé.</div>` : "";
+function lesson(l) {
+  const all = LEARN.lessons, i = all.indexOf(l), next = all[i + 1], prev = all[i - 1];
+  const src = l.sources.map(k => LEARN.sources[k]).map(x => x.url ? `<a href="${esc(x.url)}" rel="noreferrer">${esc(x.name)}</a>` : esc(x.name)).join(", ");
+  const n = l.train && (l.train === "tout" ? usable().length : usable().filter(e => e.kind === l.train).length);
+  return `<div class="livehead"><a class="face" href="${link("champion", l.face)}" aria-hidden="true" tabindex="-1">${art(by.champion[l.face], "", false)}</a><div><p class="kick">Chapitre ${i + 1} sur ${all.length}</p><h1>${esc(l.name)}</h1></div></div>
+  <article class="lesson"><p class="goal">${esc(l.goal)}</p>${oldLessons()}${l.blocks.map(block).join("")}
+  <section class="recapbox"><h2>À retenir</h2>${list(l.recap, "win")}</section>${quiz(l)}
+  ${n ? `<div class="note train"><b>Passe à la pratique</b><p>${n} situations t'attendent${l.train === "tout" ? "" : ` sur le thème «\u00a0${KINDS[l.train]}\u00a0»`}.</p><button class="btn" data-train="${l.train}">M'entraîner</button></div>` : ""}
+  <div class="cta">${next ? `<a class="btn main" href="${link("lecon", next.id)}">Suivant : ${esc(next.name)}</a>` : `<a class="btn main" href="#/compos">Choisir ma compo</a>`}${prev ? `<a class="btn" href="${link("lecon", prev.id)}">Précédent</a>` : ""}<a class="btn" href="#/apprendre">Tous les chapitres</a></div>
+  <p class="small muted">Sources : ${src}. Relevé du ${esc(LEARN.date)}, patch ${esc(LEARN.patch)}. En cas d'écart, fie-toi aux valeurs affichées en jeu.</p></article>`;
+}
+function learnHome() {
+  if (!LEARN) return `<h1>Apprendre</h1>${trainMenu()}`;
+  const all = LEARN.lessons, done = read.get(), n = all.filter(l => done[l.id]).length, next = all.find(l => !done[l.id]);
+  const row = l => `<li><a class="chap ${done[l.id] ? "ok" : ""}" href="${link("lecon", l.id)}">${art(by.champion[l.face])}<span><small>Chapitre ${all.indexOf(l) + 1}${done[l.id] ? ", terminé" : ""}</small><b>${esc(l.name)}</b><span>${esc(l.goal)}</span></span></a></li>`;
+  return `<div class="hero"><h1>Apprendre</h1><p>${all.length} chapitres courts, du premier combat jusqu'au top 4. Chacun finit par un petit quiz. Commence par le premier, ou va droit à ce qui te manque.</p></div>${oldLessons()}
+  <div class="progress"><p><b>${n}</b> chapitre${n > 1 ? "s" : ""} terminé${n > 1 ? "s" : ""} sur ${all.length}</p>${bar(n, all.length)}<div class="cta">${next ? `<a class="btn main" href="${link("lecon", next.id)}">${n ? "Continuer" : "Commencer"} : ${esc(next.name)}</a>` : ""}<a class="btn" href="#/apprendre/lexique">Lexique et raccourcis</a></div></div>
+  ${LEARN.steps.map((s, i) => `<h2>${esc(s.name)}</h2><p>${esc(s.text)}</p><ol class="chaps">${all.filter(l => l.step === i).map(row).join("")}</ol>`).join("")}
+  ${trainMenu()}`;
+}
+// Mot choisi dans la recherche : on ouvre le lexique à la bonne ligne.
+function jumpWord() { const w = state.word; state.word = ""; if (w) requestAnimationFrame(() => { const x = document.getElementById(w); x?.scrollIntoView({block: "center"}); x?.classList.add("hit1"); }); }
+// Espaces insécables du français : « ? », « : » ou « % » ne passent jamais seuls à la ligne.
+const nbsp = x => typeof x === "string" ? x.replace(/ ([?!:;»%])/g, "\u00a0$1").replace(/« /g, "«\u00a0") : Array.isArray(x) ? x.map(nbsp) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, nbsp(v)])) : x;
+const wordId = w => "mot-" + fold(w).replace(/ /g, "-");
+function glossary() {
+  return `<h1>Lexique</h1><p>Les ${LEARN.glossary.length} mots que tu croiseras en jeu, dans les vidéos et sur les sites.</p>
+  <dl class="words">${LEARN.glossary.map(x => `<div id="${wordId(x.w)}"><dt>${esc(x.w)}</dt><dd>${esc(x.d)}${x.l && by.lecon[x.l] ? ` <a href="${link("lecon", x.l)}">${esc(by.lecon[x.l].name)}</a>` : ""}</dd></div>`).join("")}</dl>
+  <h2>Raccourcis sur ordinateur</h2><dl class="words keys">${LEARN.keys.map(x => `<div><dt><kbd>${esc(x.k)}</kbd></dt><dd>${esc(x.d)}</dd></div>`).join("")}</dl>
+  <p class="small muted">Touches par défaut, d'après le <a href="${esc(LEARN.sources.touches.url)}" rel="noreferrer">wiki officiel</a>. Vérifie-les dans les options du jeu, surtout avec un clavier AZERTY.</p>`;
+}
+function learnClick(b) {
+  const d = b.dataset;
+  if (d.craft) { state.craft = d.craft; return redraw(`[data-craft="${d.craft}"]`); }
+  const l = by.lecon[decodeURIComponent(location.hash.split("/")[2] || "")]; if (!l) return;
+  if ("quizreset" in d) { state.quiz = null; redraw(); $("#qz0")?.scrollIntoView(); return $('[data-quiz="0"]')?.focus({preventScroll: true}); }
+  if (state.quiz?.id !== l.id) state.quiz = {id: l.id, picks: {}};
+  state.quiz.picks[d.quiz] = +d.answer;
+  if (Object.keys(state.quiz.picks).length === l.quiz.length) read.set({...read.get(), [l.id]: 1});
+  redraw(`#why${d.quiz}`);
+}
+
 /* ---------- Vues ---------- */
 const rareTag = c => { const s = compStats(c); return s.src !== "releve" && s.games < RARE ? ` <span class="rare">Peu de parties</span>` : ""; };
 function compRow(c, note) {
@@ -475,7 +578,7 @@ const card = o => `<a class="card k${o.cost}" href="${link("champion", o.id)}">$
 const poster = c => { const s = compStats(c), o = by.champion[c.carry]; return `<a class="slice k${o.cost}" href="${link("compo", c.id)}">${art(o, "", false)}<span class="cap"><span class="tier">${esc(c.tier)}</span><b>${esc(c.name)}</b><span class="n">${pct(s.top4)} <small>top 4</small></span></span></a>`; };
 const tile = (t, o) => t === "champion" ? card(o) : t === "augment" ? augCard(o) : `<a class="tile" href="${link(t, o.id)}">${img(o)}<div><b>${esc(o.name)}</b><small>${esc(sub(t, o))}</small></div></a>`;
 
-const state = {compos: {sort: "tier", level: "Toutes", style: "Tous"}, browse: {}, level: 9, train: null, family: "Toutes"};
+const state = {compos: {sort: "tier", level: "Toutes", style: "Tous"}, browse: {}, level: 9, train: null, family: "Toutes", craft: "", quiz: null};
 const VIEWS = {
   home() {
         const solid = COMPS.comps.filter(c => !rareTag(c)), top = (solid.length < 5 ? COMPS.comps : solid).slice(0, 5), demo = usable().find(e => e.kind === "boutique");
@@ -484,7 +587,7 @@ const VIEWS = {
     const face = (n, i) => G.champions.find(x => x.en === n) || by.champion[top[i].carry];
     const panel = (href, o, kick, title, text, cta, main) => `<a class="panel ${main ? "hotp" : ""}" href="${href}">${art(o, "", false)}<span><small>${kick}</small><b>${title}</b><span>${text}</span><i class="btn ${main ? "main" : ""}">${cta}</i></span></a>`;
     return `<div class="hero"><h1>Vise ton premier top 4</h1><p>Finir dans les 4 premiers sur 8, c'est déjà gagner. Choisis ta compo avant de jouer, puis entraîne-toi entre deux parties.</p></div>
-    <div class="launch">${panel("#/departs", face("Twisted Fate", 0), "Avant la partie", "Bien démarrer", "Où mènent les premiers composants et champions.", "Voir les pistes")}${panel("#/guide", face("Draven", 4), "Avant la partie", "Guides par niveau", "Le plan de chaque compo, étape par étape.", "Choisir", true)}${panel("#/apprendre", face("Sona", 2), "Entre deux parties", "Apprendre", "Des situations à résoudre, toutes expliquées.", "M'entraîner")}</div>${stale()}
+    <div class="launch">${panel("#/departs", face("Twisted Fate", 0), "Avant la partie", "Bien démarrer", "Où mènent les premiers composants et champions.", "Voir les pistes")}${panel("#/guide", face("Draven", 4), "Avant la partie", "Guides par niveau", "Le plan de chaque compo, étape par étape.", "Choisir", true)}${panel("#/apprendre", face("Sona", 2), "Entre deux parties", "Apprendre", "Des chapitres courts, un lexique et des situations à résoudre.", "M'entraîner")}</div>${stale()}
     <h2 class="sr">Compos les plus fortes, patch ${esc(COMPS.patch)}</h2><div class="bleed lineup">${top.map(poster).join("")}</div>
     <div class="under"><p>Les 5 têtes d'affiche du patch ${esc(COMPS.patch)}</p><a class="btn" href="#/compos">Voir les ${COMPS.comps.length} compos</a></div>
     ${demo ? `<section class="bleed hot"><div class="wrap"><div><h2>Que prends-tu dans cette boutique ?</h2><p>Un plateau, ton or, tes PV : tu décides, puis on t'explique la logique de chaque choix.</p><button class="btn main" data-train="boutique">Jouer cette situation</button></div><div class="minishop" aria-hidden="true">${demo.options.map(o => { const c = by.champion[o.unit]; return `<span class="card k${c.cost}">${art(c)}<span class="cap"><b>${esc(c.name)}</b><span class="po">${c.cost} PO</span></span></span>`; }).join("")}</div></div></section>` : ""}
@@ -549,18 +652,9 @@ const VIEWS = {
   },
   apprendre() {
     if (state.train) return trainView();
-    return `<h1>Apprendre</h1>${trainMenu()}<h2 class="big">Les bases en 5 minutes</h2><p>8 joueurs, des combats automatiques, et tu perds des PV à chaque défaite. Le dernier en vie gagne, mais un top 4 est déjà un bon résultat.</p>
-    <h2>Ton tour, dans l'ordre</h2><ol><li>Regarde la boutique et achète les paires : 3 copies identiques donnent 2 étoiles, 9 copies donnent 3 étoiles.</li><li>Pose ton plateau le plus fort, même s'il ne ressemble pas encore à ta compo.</li><li>Mets les tanks devant et les champions à distance au fond.</li><li>Assemble tes objets sur ton champion principal et ton tank.</li><li>Décide quoi faire de ton or : garder, monter de niveau ou relancer.</li></ol>
-    <h2>L'or</h2><ul><li>Tu reçois 5 PO par manche après le tout début de partie.</li><li>Chaque tranche de 10 PO en réserve rapporte 1 PO d'intérêt, jusqu'à 5 PO par manche. À 50 PO, tu es au maximum.</li><li>Les séries de victoires ou de défaites rapportent aussi de l'or.</li><li>Relancer la boutique coûte 2 PO. Acheter 4 XP coûte 4 PO.</li></ul>
-    <p><b>Règle simple :</b> vise 50 PO, puis dépense seulement ce qui dépasse. Casse cette règle si tu risques d'être éliminé.</p>
-    <h2>Les niveaux</h2><p>Ton niveau fixe le nombre de champions sur le plateau. Plus il est haut, plus la boutique propose des champions chers. Tu gagnes 2 XP gratuits par manche.</p>
-    <div class="scroll"><table><tr><th>Pour atteindre le niveau</th>${[3,4,5,6,7,8,9,10].map(n => `<th>${n}</th>`).join("")}</tr><tr><td>XP nécessaire</td>${[2,6,10,20,36,60,68,68].map(n => `<td>${n}</td>`).join("")}</tr></table></div>
-    <div class="cols"><section><h2>Relances lentes</h2><p>Tu restes à un niveau moyen et tu dépenses ton surplus pour monter un champion peu cher à 3 étoiles. C'est le style le plus simple à apprendre.</p></section><section><h2>Niveau 8 rapide</h2><p>Tu économises pour atteindre le niveau 8, puis tu relances pour des champions à 4 PO. Plus fort en fin de partie, mais tu dois survivre jusque-là.</p></section></div>
-    <h2>Particularité du set ${COMPS.set}</h2><p>Certains champions doivent être débloqués avant d'apparaître en boutique, par exemple en équipant un champion ou en montant des étoiles. Le jeu indique la condition de chacun. Une fois débloqué, le champion apparaît dans l'emplacement de droite à ta prochaine boutique.</p>
-    <h2>Erreurs fréquentes</h2>${list(["Relancer à chaque manche et ne jamais toucher d'intérêts.", "Garder des composants sans les assembler.", "Changer de compo à chaque partie.", "Forcer une compo que deux autres joueurs jouent déjà.", "Oublier de regarder le plateau des adversaires avant la fin."], "lose")}
-    <div class="cta"><a class="btn main" href="#/compos">Choisir ma première compo</a></div>
-    <p class="small muted">Sources : <a href="https://wiki.leagueoflegends.com/en-us/TFT:Experience" rel="noreferrer">wiki, expérience</a>, <a href="https://wiki.leagueoflegends.com/en-us/TFT:Gold" rel="noreferrer">wiki, or</a> et <a href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/" rel="noreferrer">patch 19.1 de Riot</a>. Le wiki ne précise pas le set concerné ; en cas d'écart, fie-toi aux valeurs affichées en jeu.</p>`;
+    return learnHome();
   },
+  lecon(l) { return l.id === "lexique" ? glossary() : lesson(l); },
 };
 const change = id => { const c = PATCH.changes.filter(x => x.id === id); return c.length ? `<p>Patch ${esc(PATCH.patch)} : ${c.map(x => `<b class="${x.way}">${{buff: "renforcé", nerf: "affaibli"}[x.way] || "ajusté"}</b>. ${esc(x.note)}.`).join(" ")}</p>` : ""; };
 const relBlock = r => r.length ? `<h2>Compos méta liées</h2><div class="comps">${r.map(c => compRow(c)).join("")}</div>${listNote(r)}` : "";
@@ -582,7 +676,7 @@ function browse(k, f = state.browse[k] || 0) {
 
 // Chemin parcouru, attaché à chaque étape de l'historique du navigateur : il reste juste après un retour, une avance ou un rechargement.
 let trail = history.state?.trail || [];
-const LISTS = {champions: "tous les champions", traits: "tous les traits", objets: "tous les objets", augments: "tous les augments", compos: "toutes les compos", guide: "Guides par niveau"};
+const LISTS = {champions: "tous les champions", traits: "tous les traits", objets: "tous les objets", augments: "tous les augments", compos: "toutes les compos", guide: "Guides par niveau", apprendre: "Apprendre"};
 function backBar(k, id) {
   const box = $("#back"), a = box.querySelector("a"), last = trail.at(-1);
   box.hidden = !(id && LISTS[k]); if (box.hidden) return;
@@ -614,6 +708,7 @@ function route(focus) {
   document.title = (m.querySelector("h1")?.textContent || "TFT") + " | Premier Top 4";
   m.classList.toggle("enter", !!focus || focus === undefined && !m.dataset.seen); m.dataset.seen = 1;
   if (focus) { scrollTo(0, 0); m.focus({preventScroll: true}); }
+  jumpWord();
 }
 
 /* ---------- Recherche ---------- */
@@ -631,7 +726,7 @@ function show() {
   const q = $("#q").value, box = $("#results");
   hits = search(q); sel = hits.length ? 0 : -1;
   box.hidden = !fold(q); $("#q").setAttribute("aria-expanded", String(!box.hidden));
-  box.innerHTML = hits.length ? hits.map((h, i) => `<a role="option" id="r${i}" aria-selected="${i === sel}" tabindex="-1" href="${link(h.t, h.o.id)}">${img(h.t === "compo" ? by.champion[h.o.carry] : h.o, "s")}<span>${esc(h.o.name)}</span><span>${LABEL[h.t]}${h.t === "champion" ? ", " + h.o.cost + " PO" : h.t === "augment" ? ", " + (TIER[h.o.tier] || "").toLowerCase() : ""}</span></a>`).join("") : `<p>Aucun résultat pour « ${esc(q)} ». Essaie un nom plus court, en français ou en anglais.</p>`;
+  box.innerHTML = hits.length ? hits.map((h, i) => `<a role="option" id="r${i}" aria-selected="${i === sel}" tabindex="-1" ${h.o.mot ? `data-word="${h.o.mot}"` : ""} href="${link(h.t, h.o.id)}">${img(h.t === "compo" ? by.champion[h.o.carry] : h.t === "lecon" ? by.champion[h.o.face] : h.t === "mot" ? null : h.o, "s")}<span>${esc(h.o.name)}</span><span>${LABEL[h.t]}${h.t === "champion" ? ", " + h.o.cost + " PO" : h.t === "augment" ? ", " + (TIER[h.o.tier] || "").toLowerCase() : ""}</span></a>`).join("") : `<p>Aucun résultat pour « ${esc(q)} ». Essaie un nom plus court, en français ou en anglais.</p>`;
   mark();
 }
 function mark() {
@@ -647,17 +742,18 @@ function build() {
   COMPS.comps.push(...(S.found || []).filter(c => !have.has(c.id) && c.units.every(u => known.has(u))));
   COMPS.comps.forEach(c => { const s = S.comps && S.comps[c.id]; if (s && s.games >= RARE / 2) c.tier = tierOf(s); });
   COMPS.comps.sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || compStats(b).top4 - compStats(a).top4);
-  by = {champion: idx(G.champions), trait: idx(G.traits), objet: idx(G.items), augment: idx(G.augments), compo: idx(COMPS.comps)};
+  by = {champion: idx(G.champions), trait: idx(G.traits), objet: idx(G.items), augment: idx(G.augments), compo: idx(COMPS.comps), lecon: LEARN ? idx([...LEARN.lessons, {id: "lexique", name: "Lexique"}]) : {}};
   COMPS.comps.forEach(c => c.units = c.units.filter(u => by.champion[u] || COMPS.set !== G.set));
   if (COMPS.set !== G.set) COMPS.comps = COMPS.comps.filter(c => c.units.every(u => by.champion[u]));
   const add = (t, a, rank) => a.map(o => ({t, o, rank, n: fold(o.name), en: fold(o.en), key: [o.name, o.en].map(x => fold(x) + " " + fold(x).replace(/ /g, "")).join(" ")}));
-  INDEX = [...add("champion", G.champions, 0), ...add("compo", COMPS.comps, 2), ...add("trait", G.traits, 1), ...add("objet", G.items, 3), ...add("augment", G.augments, 4)];
+  INDEX = [...add("champion", G.champions, 0), ...add("compo", COMPS.comps, 2), ...add("trait", G.traits, 1), ...add("objet", G.items, 3), ...add("augment", G.augments, 4), ...(LEARN ? [...add("lecon", LEARN.lessons, 5), ...add("mot", LEARN.glossary.map(x => ({id: "lexique", name: x.w, mot: wordId(x.w)})), 6)] : [])];
   const d = t => new Date(t * 1000).toLocaleString("fr-FR", {dateStyle: "long", timeStyle: "short"});
   $("#fresh").textContent = `Set ${G.set}, données du jeu en version ${G.version.split("+")[0]}, installées le ${d(G.updated)}. ` + (STATUS.checked ? `Dernière vérification : ${d(STATUS.checked)}. ` : "") + (S.matches ? `Statistiques Riot du ${d(S.updated)}.` : `Statistiques Riot : ${(STATUS.stats || "indisponibles").toLowerCase()}.`);
 }
 async function load() {
   const get = async (u, fallback) => { try { const r = await fetch(u); if (!r.ok) throw Error(r.status); return await r.json(); } catch (e) { if (fallback === undefined) throw e; return fallback; } };
-  [G, COMPS, PATCH, S, STATUS, HEROES, ARTS, TRAIN, AUGS] = await Promise.all([get("data/game.json"), get("content/comps.json"), get("content/patch.json"), get("data/stats.json", {}), get("api/status", {}), get("content/heroes.json", []), get("content/artifacts.json", {}), get("content/training.json", null), get("content/augments.json", {})]);
+  [G, COMPS, PATCH, S, STATUS, HEROES, ARTS, TRAIN, AUGS, LEARN] = await Promise.all([get("data/game.json"), get("content/comps.json"), get("content/patch.json"), get("data/stats.json", {}), get("api/status", {}), get("content/heroes.json", []), get("content/artifacts.json", {}), get("content/training.json", null), get("content/augments.json", {}), get("content/lessons.json", null)]);
+  LEARN = nbsp(LEARN);
   AUGS.rank = AUGS.set === G.set ? Object.fromEntries(Object.entries(AUGS.tiers || {}).flatMap(([k, l]) => l.map(i => [i, k]))) : {};
   build();
 }
@@ -684,15 +780,17 @@ $("#q").addEventListener("keydown", e => {
   if (e.key === "Escape") return close();
   if ($("#results").hidden || !hits.length) return;
   if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length; mark(); }
-  if (e.key === "Enter") { e.preventDefault(); const h = hits[sel], to = link(h.t, h.o.id); $("#q").blur(); if (location.hash === to) { close(); $("#q").value = ""; } else { state.click = true; location.hash = to; } }
+  if (e.key === "Enter") { e.preventDefault(); const h = hits[sel], to = link(h.t, h.o.id); state.word = h.o.mot || ""; $("#q").blur(); if (location.hash === to) { close(); $("#q").value = ""; jumpWord(); } else { state.click = true; location.hash = to; } }
 });
 $(".skip").addEventListener("click", e => { e.preventDefault(); $("#main").focus(); });
 document.addEventListener("click", e => {
   if (e.target.closest("#back a") && trail.length && !e.metaKey && !e.ctrlKey) { e.preventDefault(); close(); return history.back(); }
   const nav = e.target.closest('a[href^="#/"]'); if (nav && !e.metaKey && !e.ctrlKey) { state.click = true; state.face = nav.querySelector(".art"); if (nav.getAttribute("href") === location.hash) state.click = false; }
+  const wd = e.target.closest("[data-word]"); if (wd && !e.metaKey && !e.ctrlKey) { state.word = wd.dataset.word; if (wd.getAttribute("href") === location.hash) jumpWord(); }
   if (!e.target.closest(".searchbox")) close();
   else if (e.target.closest("#results a")) close();
   const tb = e.target.closest("[data-train],[data-pick],[data-check],[data-next],[data-quit]"); if (tb) return trainClick(tb);
+  const le = e.target.closest("[data-craft],[data-quiz],[data-quizreset]"); if (le) return learnClick(le);
   const lb = e.target.closest("[data-level]"); if (lb) { state.level = +lb.dataset.level; return redraw(`[data-level="${state.level}"]`); }
   const tr = e.target.closest("[data-tr]"); if (tr) return showTrait(tr);
   const fb = e.target.closest("[data-fam]"); if (fb) { state.family = fb.dataset.fam; return redraw(`[data-fam="${state.family}"]`); }

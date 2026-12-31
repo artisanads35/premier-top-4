@@ -21,6 +21,14 @@
   "jeu": {
    "name": "Descriptions officielles des traits, objets et compétences du set",
    "url": ""
+  },
+  "place": {
+   "name": "Guide du placement de Mobalytics (set 19)",
+   "url": "https://mobalytics.gg/tft/guides/positioning"
+  },
+  "reserve": {
+   "name": "Taille de la réserve, TFT Academy (set 19)",
+   "url": "https://tftacademy.com/tools/tables"
   }
  },
  "exercises": [
@@ -1322,6 +1330,506 @@
     }
    ],
    "rule": "Avant de placer un champion, relis son trait et sa compétence. Certains bonus dépendent uniquement de la position.",
+   "source": "jeu"
+  },
+  {
+   "id": "or-niveau6",
+   "kind": "or",
+   "title": "Un niveau presque gratuit",
+   "stage": "3-2",
+   "level": 5,
+   "gold": 34,
+   "hp": 80,
+   "board": [
+    [
+     "DA_Ashe19",
+     2,
+     []
+    ],
+    [
+     "DA_Taric19",
+     2,
+     []
+    ],
+    [
+     "DA_Annie19",
+     1,
+     []
+    ],
+    [
+     "DA_Ziggs19",
+     1,
+     []
+    ],
+    [
+     "DA_Lulu19",
+     1,
+     []
+    ]
+   ],
+   "bench": [
+    [
+     "DA_Syndra19",
+     1,
+     []
+    ]
+   ],
+   "components": [],
+   "note": "Ta barre d'expérience affiche 16 sur 20.",
+   "ask": "Que fais-tu de ton or ?",
+   "options": [
+    {
+     "text": "J'achète 4 XP pour passer niveau 6",
+     "verdict": "buy",
+     "why": "Pour 4 PO, tu ajoutes Syndra au plateau. Tu tombes à 30 PO : tu gardes exactement les mêmes intérêts."
+    },
+    {
+     "text": "J'attends l'XP gratuite",
+     "verdict": "skip",
+     "why": "Avec 2 XP par manche, il faut deux manches. Tu les joues avec un champion de moins, pour économiser 4 PO qui ne rapportent rien."
+    },
+    {
+     "text": "Je relance 5 fois",
+     "verdict": "skip",
+     "why": "Tu passes à 24 PO, tu perds un palier d'intérêts et Syndra reste sur le banc."
+    }
+   ],
+   "rule": "Avant chaque manche, regarde ta barre d'XP. Un niveau à 4 PO qui te fait poser un champion de plus est presque toujours un bon achat.",
+   "source": "leveling"
+  },
+  {
+   "id": "obj-tank",
+   "kind": "objet",
+   "title": "Que faire de deux composants défensifs ?",
+   "stage": "4-1",
+   "level": 7,
+   "gold": 36,
+   "hp": 62,
+   "board": [
+    [
+     "DA_Jhin19",
+     1,
+     [
+      "DA_InfinityEdge",
+      "DA_LastWhisper"
+     ]
+    ],
+    [
+     "DA_Thresh19",
+     1,
+     [
+      "DA_SpiritVisage"
+     ]
+    ],
+    [
+     "DA_Nasus19",
+     2,
+     []
+    ],
+    [
+     "DA_Lucian19",
+     2,
+     []
+    ],
+    [
+     "DA_Galio19",
+     2,
+     []
+    ],
+    [
+     "DA_KSante19",
+     1,
+     []
+    ],
+    [
+     "DA_Samira19",
+     2,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [
+    "DA_Component_ChainVest",
+    "DA_Component_NegatronCloak"
+   ],
+   "note": "",
+   "ask": "Que fais-tu de ces composants ?",
+   "options": [
+    {
+     "text": "Un Lithoplastron de gargouille pour Thresh",
+     "verdict": "buy",
+     "why": "Cet objet donne des résistances pour chaque ennemi qui cible son porteur : idéal pour un tank principal, frappé par tout le monde."
+    },
+    {
+     "text": "Le même objet pour Jhin",
+     "verdict": "skip",
+     "why": "Jhin reste au fond et doit être peu ciblé. L'effet serait presque perdu, et il occuperait sa dernière place d'objet."
+    },
+    {
+     "text": "Un composant sur Nasus, un sur Galio",
+     "verdict": "skip",
+     "why": "Deux petits bonus séparés valent moins qu'un objet complet et son effet."
+    }
+   ],
+   "rule": "Après ton champion principal, équipe ton tank principal. Un seul tank très solide protège mieux que trois tanks moyens.",
+   "source": "jeu"
+  },
+  {
+   "id": "obj-soins",
+   "kind": "objet",
+   "title": "Des adversaires qui se soignent",
+   "stage": "4-3",
+   "level": 7,
+   "gold": 28,
+   "hp": 58,
+   "board": [
+    [
+     "DA_Ashe19",
+     2,
+     [
+      "DA_InfinityEdge"
+     ]
+    ],
+    [
+     "DA_Taric19",
+     2,
+     []
+    ],
+    [
+     "DA_Annie19",
+     2,
+     []
+    ],
+    [
+     "DA_Zac19",
+     1,
+     []
+    ],
+    [
+     "DA_Lulu19",
+     2,
+     []
+    ],
+    [
+     "DA_Syndra19",
+     1,
+     []
+    ],
+    [
+     "DA_Ziggs19",
+     2,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [
+    "DA_Component_RecurveBow",
+    "DA_Component_RecurveBow"
+   ],
+   "note": "Tu perds contre des équipes qui récupèrent beaucoup de PV pendant le combat.",
+   "ask": "Que fais-tu de tes deux Arcs courbes ?",
+   "options": [
+    {
+     "text": "Un Buff rouge pour Ashe",
+     "verdict": "buy",
+     "why": "Il applique brûlure et hémorragie, qui réduit les soins de 33 %. Ashe attaque de loin et souvent : elle le propage vite."
+    },
+    {
+     "text": "Un Buff rouge pour Taric",
+     "verdict": "ok",
+     "why": "L'hémorragie est bien là, mais Taric ne touche que ce qui est à côté de lui. Mieux vaut un porteur à distance."
+    },
+    {
+     "text": "Je les garde pour un meilleur objet",
+     "verdict": "skip",
+     "why": "Tu as une réponse directe à ton problème dans les mains. À l'étape 4, chaque combat perdu coûte cher."
+    }
+   ],
+   "rule": "Regarde pourquoi tu perds avant de fabriquer un objet. Un seul porteur d'hémorragie suffit contre les équipes qui se soignent.",
+   "source": "jeu"
+  },
+  {
+   "id": "place-zone",
+   "kind": "placement",
+   "title": "Toute l'équipe touchée d'un coup",
+   "stage": "4-5",
+   "level": 7,
+   "gold": 24,
+   "hp": 52,
+   "board": [
+    [
+     "DA_Ashe19",
+     2,
+     []
+    ],
+    [
+     "DA_Taric19",
+     2,
+     []
+    ],
+    [
+     "DA_Annie19",
+     2,
+     []
+    ],
+    [
+     "DA_Zac19",
+     1,
+     []
+    ],
+    [
+     "DA_Lulu19",
+     2,
+     []
+    ],
+    [
+     "DA_Syndra19",
+     1,
+     []
+    ],
+    [
+     "DA_Ziggs19",
+     2,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [],
+   "note": "Au dernier combat, une seule compétence adverse a touché Ashe, Lulu, Ziggs et Syndra en même temps.",
+   "ask": "Que changes-tu ?",
+   "options": [
+    {
+     "text": "Je laisse des cases vides entre mes champions à distance",
+     "verdict": "buy",
+     "why": "La même compétence n'en touchera plus qu'un ou deux. Perdre un champion vaut mieux qu'en perdre quatre."
+    },
+    {
+     "text": "Je les colle tous derrière Zac",
+     "verdict": "skip",
+     "why": "Zac bloque le passage, pas les effets de zone. En les regroupant, tu rends la compétence adverse encore meilleure."
+    },
+    {
+     "text": "Je les avance d'une rangée",
+     "verdict": "skip",
+     "why": "Ils seraient atteints plus tôt, et toujours groupés."
+    }
+   ],
+   "rule": "Contre les gros effets de zone, espace tes champions. Contre un ennemi qui frappe une seule cible, tu peux les garder groupés.",
+   "source": "place"
+  },
+  {
+   "id": "place-tank",
+   "kind": "placement",
+   "title": "La place du tank principal",
+   "stage": "4-2",
+   "level": 7,
+   "gold": 30,
+   "hp": 64,
+   "board": [
+    [
+     "DA_Jhin19",
+     1,
+     [
+      "DA_InfinityEdge",
+      "DA_LastWhisper"
+     ]
+    ],
+    [
+     "DA_Thresh19",
+     1,
+     [
+      "DA_SpiritVisage",
+      "DA_GargoyleStoneplate"
+     ]
+    ],
+    [
+     "DA_Nasus19",
+     2,
+     []
+    ],
+    [
+     "DA_Lucian19",
+     2,
+     []
+    ],
+    [
+     "DA_Galio19",
+     2,
+     []
+    ],
+    [
+     "DA_KSante19",
+     1,
+     []
+    ],
+    [
+     "DA_Samira19",
+     2,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [],
+   "note": "Thresh porte tes objets défensifs.",
+   "ask": "Où places-tu Thresh ?",
+   "options": [
+    {
+     "text": "En première ligne, au centre",
+     "verdict": "buy",
+     "why": "Les ennemis attaquent d'abord ce qui est proche. Au centre, il attire un maximum de coups et ses objets servent à plein."
+    },
+    {
+     "text": "Au fond, à côté de Jhin",
+     "verdict": "skip",
+     "why": "Ses objets défensifs ne servent pas s'il n'est pas frappé. Tes autres tanks, moins solides, tombent plus vite."
+    },
+    {
+     "text": "En première ligne, dans un angle, loin de tout",
+     "verdict": "ok",
+     "why": "Il encaisse un peu, mais une partie des ennemis passera par le centre sans le voir."
+    }
+   ],
+   "rule": "Tes objets défensifs ne valent que si leur porteur est frappé. Mets ton meilleur tank là où arrivent le plus d'ennemis.",
+   "source": "mobalytics"
+  },
+  {
+   "id": "lec-conteste",
+   "kind": "lecture",
+   "title": "Trois joueurs, une seule Ashe",
+   "stage": "3-5",
+   "level": 6,
+   "gold": 46,
+   "hp": 70,
+   "board": [
+    [
+     "DA_Ashe19",
+     1,
+     [
+      "DA_InfinityEdge"
+     ]
+    ],
+    [
+     "DA_Taric19",
+     2,
+     []
+    ],
+    [
+     "DA_Annie19",
+     1,
+     []
+    ],
+    [
+     "DA_Ziggs19",
+     1,
+     []
+    ],
+    [
+     "DA_Lulu19",
+     1,
+     []
+    ],
+    [
+     "DA_Kaisa19",
+     2,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [],
+   "note": "Tu visais Ashe à 3 étoiles. En regardant les autres plateaux, tu vois que deux joueurs en ont déjà 7 copies chacun.",
+   "ask": "Que fais-tu ?",
+   "options": [
+    {
+     "text": "Je passe à un autre tireur physique et je garde mes objets",
+     "verdict": "buy",
+     "why": "Il reste 10 copies d'Ashe et il t'en faudrait 8, pendant que deux joueurs cherchent les mêmes. La Lame d'infini ira très bien à Kai'Sa, déjà à 2 étoiles."
+    },
+    {
+     "text": "Je relance tout mon or pour Ashe",
+     "verdict": "skip",
+     "why": "Tu paierais le prix fort pour une réserve presque vide. Tu risques de finir sans or et sans 3 étoiles."
+    },
+    {
+     "text": "Je vends tout et je recommence",
+     "verdict": "skip",
+     "why": "Tes tanks à 2 étoiles et ton objet restent bons. Change une seule pièce, pas toute l'équipe."
+    }
+   ],
+   "rule": "Avant de relancer beaucoup, compte les copies chez les autres. Si ton champion est très demandé, change de champion principal et garde tes objets.",
+   "source": "reserve"
+  },
+  {
+   "id": "lec-magie",
+   "kind": "lecture",
+   "title": "Choisir sa défense",
+   "stage": "4-2",
+   "level": 7,
+   "gold": 32,
+   "hp": 60,
+   "board": [
+    [
+     "DA_Ashe19",
+     2,
+     []
+    ],
+    [
+     "DA_Taric19",
+     2,
+     []
+    ],
+    [
+     "DA_Annie19",
+     2,
+     []
+    ],
+    [
+     "DA_Zac19",
+     1,
+     []
+    ],
+    [
+     "DA_Lulu19",
+     2,
+     []
+    ],
+    [
+     "DA_Syndra19",
+     1,
+     []
+    ],
+    [
+     "DA_Ziggs19",
+     2,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [
+    "DA_Component_NegatronCloak",
+    "DA_Component_NegatronCloak",
+    "DA_Component_ChainVest",
+    "DA_Component_ChainVest"
+   ],
+   "note": "Tu as regardé les trois équipes les plus fortes : elles infligent surtout des dégâts magiques. Tu veux équiper Zac.",
+   "ask": "Quel objet fabriques-tu en premier ?",
+   "options": [
+    {
+     "text": "Une Griffe de dragon",
+     "verdict": "buy",
+     "why": "Deux Manteaux de Négatron : c'est l'objet qui protège le mieux contre la magie, et il rend des PV."
+    },
+    {
+     "text": "Un Lithoplastron de gargouille",
+     "verdict": "ok",
+     "why": "Un peu d'armure, un peu de résistance magique. Solide partout, mais moins efficace contre ces équipes-là."
+    },
+    {
+     "text": "Une Armure roncière",
+     "verdict": "skip",
+     "why": "Elle protège surtout contre les attaques. Face à des compétences magiques, tu perds l'essentiel de son intérêt."
+    }
+   ],
+   "rule": "Regarde quels dégâts tu vas subir avant de fabriquer un objet de tank : armure contre le physique, résistance magique contre la magie.",
    "source": "jeu"
   }
  ]

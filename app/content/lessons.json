@@ -1,0 +1,1791 @@
+{
+ "set": 19,
+ "patch": "19.2",
+ "date": "31 décembre 2026",
+ "sources": {
+  "tables": {
+   "name": "TFT Academy, tables du set 19",
+   "url": "https://tftacademy.com/tools/tables"
+  },
+  "or": {
+   "name": "Wiki officiel, or",
+   "url": "https://wiki.leagueoflegends.com/en-us/TFT:Gold"
+  },
+  "xp": {
+   "name": "Wiki officiel, expérience",
+   "url": "https://wiki.leagueoflegends.com/en-us/TFT:Experience"
+  },
+  "champion": {
+   "name": "Wiki officiel, champions",
+   "url": "https://wiki.leagueoflegends.com/en-us/TFT:Champion"
+  },
+  "objet": {
+   "name": "Wiki officiel, objets",
+   "url": "https://wiki.leagueoflegends.com/en-us/TFT:Item"
+  },
+  "augment": {
+   "name": "Wiki officiel, augments",
+   "url": "https://wiki.leagueoflegends.com/en-us/TFT:Augment"
+  },
+  "touches": {
+   "name": "Wiki officiel, commandes",
+   "url": "https://wiki.leagueoflegends.com/en-us/TFT:Tactician"
+  },
+  "p191": {
+   "name": "Riot, patch 19.1",
+   "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/"
+  },
+  "degats": {
+   "name": "TFT Boost, dégâts par étape (19.2b)",
+   "url": "https://tft-boost.net/tierlist/player-damage"
+  },
+  "manches": {
+   "name": "TFTraits, manches du set 19",
+   "url": "https://tftraits.com/rounds/"
+  },
+  "niveaux": {
+   "name": "BunnyMuffins, guide des niveaux du set 19",
+   "url": "https://bunnymuffins.lol/tft-leveling-guide/"
+  },
+  "place": {
+   "name": "Mobalytics, placement",
+   "url": "https://mobalytics.gg/tft/guides/positioning"
+  },
+  "jeu": {
+   "name": "Descriptions officielles du jeu",
+   "url": ""
+  }
+ },
+ "steps": [
+  {
+   "name": "Comprendre le jeu",
+   "text": "À lire avant ta première partie."
+  },
+  {
+   "name": "Construire son équipe",
+   "text": "Pour savoir qui acheter, équiper et placer."
+  },
+  {
+   "name": "Viser le top 4",
+   "text": "Pour prendre de meilleures décisions que les autres."
+  }
+ ],
+ "rules": {
+  "xp": [
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    6,
+    20
+   ],
+   [
+    7,
+    36
+   ],
+   [
+    8,
+    60
+   ],
+   [
+    9,
+    68
+   ],
+   [
+    10,
+    68
+   ]
+  ],
+  "odds": {
+   "3": [
+    75,
+    25,
+    0,
+    0,
+    0
+   ],
+   "4": [
+    55,
+    30,
+    15,
+    0,
+    0
+   ],
+   "5": [
+    45,
+    33,
+    20,
+    2,
+    0
+   ],
+   "6": [
+    30,
+    40,
+    25,
+    5,
+    0
+   ],
+   "7": [
+    16,
+    30,
+    43,
+    10,
+    1
+   ],
+   "8": [
+    15,
+    20,
+    32,
+    30,
+    3
+   ],
+   "9": [
+    10,
+    17,
+    25,
+    33,
+    15
+   ],
+   "10": [
+    5,
+    10,
+    20,
+    40,
+    25
+   ]
+  },
+  "pool": [
+   30,
+   25,
+   18,
+   10,
+   9
+  ],
+  "damage": [
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    6,
+    12
+   ],
+   [
+    7,
+    17
+   ]
+  ],
+  "tiers": {
+   "Silver": 26,
+   "Gold": 65,
+   "Prismatic": 9
+  },
+  "unlock": [
+   1,
+   5,
+   2,
+   9,
+   11
+  ]
+ },
+ "lessons": [
+  {
+   "id": "partie",
+   "step": 0,
+   "name": "Comment se déroule une partie",
+   "face": "DA_TwistedFate19",
+   "goal": "Savoir ce qui t'attend à chaque manche, et ce que coûte une défaite.",
+   "blocks": [
+    {
+     "p": "Vous êtes 8 joueurs, chacun avec 100 PV. Tu achètes des champions, tu les places, puis ils se battent tout seuls contre l'équipe d'un autre joueur. Si tu perds, tu perds des PV. À 0, tu es éliminé."
+    },
+    {
+     "p": "**Finir dans les 4 premiers est une bonne partie.** Tu n'as pas besoin de gagner tous tes combats : tu dois surtout tenir plus longtemps que quatre autres joueurs."
+    },
+    {
+     "h": "Les manches"
+    },
+    {
+     "p": "Une partie est découpée en étapes. La manche 3-2 est la 2e manche de l'étape 3. Après l'étape 1, chaque étape suit le même rythme."
+    },
+    {
+     "w": "rounds"
+    },
+    {
+     "l": [
+      "**Combat** : tu affrontes l'équipe d'un autre joueur.",
+      "**Monstres** : des combats plus simples qui donnent des composants, de l'or ou des champions.",
+      "**Carrousel** : chacun prend un champion qui porte un objet. Les joueurs qui ont le moins de PV partent en premier.",
+      "**Augment** : tu choisis un bonus parmi trois, valable jusqu'à la fin de la partie."
+     ]
+    },
+    {
+     "p": "Avant la première manche, une **rencontre** annonce une règle spéciale pour tout le monde, par exemple des augments tous prismatiques. Lis-la : elle peut changer ton plan."
+    },
+    {
+     "h": "Ce que coûte une défaite"
+    },
+    {
+     "p": "Tu perds une valeur fixe, qui augmente à chaque étape, plus 1 PV par champion ennemi encore debout."
+    },
+    {
+     "w": "damage"
+    },
+    {
+     "tip": "Exemple : tu perds à l'étape 4 et il reste 3 champions ennemis. Tu perds 7 + 3 = 10 PV. Même en perdant, éliminer des champions adverses te fait donc garder des PV."
+    },
+    {
+     "h": "Ton tour, dans l'ordre"
+    },
+    {
+     "ol": [
+      "Regarde la boutique : achète ce qui améliore ton plateau ou complète une paire.",
+      "Pose ton équipe la plus forte, même si elle ne ressemble pas encore à ta compo.",
+      "Place les tanks devant et les champions à distance au fond.",
+      "Assemble les objets utiles maintenant.",
+      "Décide quoi faire de ton or : garder, monter de niveau ou relancer."
+     ]
+    }
+   ],
+   "recap": [
+    "Un top 4 est un bon résultat.",
+    "Augments aux manches 2-1, 3-2 et 4-2. Carrousel à la 4e manche, monstres à la 7e.",
+    "Les défaites coûtent de plus en plus cher : 2 PV de base à l'étape 2, 10 à l'étape 5."
+   ],
+   "quiz": [
+    {
+     "q": "Que se passe-t-il à la manche 3-4 ?",
+     "a": [
+      "Un carrousel",
+      "Un choix d'augment",
+      "Un combat contre des monstres"
+     ],
+     "ok": 0,
+     "why": "La 4e manche de chaque étape est un carrousel, à partir de l'étape 2."
+    },
+    {
+     "q": "Tu perds à l'étape 3 et 4 champions ennemis sont encore debout. Combien de PV perds-tu ?",
+     "a": [
+      "4",
+      "6",
+      "10"
+     ],
+     "ok": 2,
+     "why": "6 PV de base à l'étape 3, plus 1 par champion ennemi restant : 10 PV."
+    },
+    {
+     "q": "Au carrousel, qui choisit en premier ?",
+     "a": [
+      "Ceux qui ont le plus de PV",
+      "Ceux qui ont le moins de PV",
+      "Tout le monde en même temps, à chaque fois"
+     ],
+     "ok": 1,
+     "why": "Les joueurs en difficulté passent d'abord. Seul le tout premier carrousel ouvre pour tout le monde en même temps."
+    }
+   ],
+   "sources": [
+    "manches",
+    "degats",
+    "p191",
+    "augment"
+   ]
+  },
+  {
+   "id": "boutique",
+   "step": 0,
+   "name": "La boutique et les étoiles",
+   "face": "DA_19_Ahri",
+   "goal": "Comprendre pourquoi un champion apparaît, ou n'apparaît jamais.",
+   "blocks": [
+    {
+     "p": "La boutique propose 5 champions. Elle se renouvelle gratuitement à chaque manche. Tu peux aussi la relancer pour 2 PO, ou la verrouiller pour garder les mêmes champions à la manche suivante."
+    },
+    {
+     "h": "Les étoiles"
+    },
+    {
+     "p": "Trois copies identiques fusionnent en un champion 2 étoiles. Trois champions 2 étoiles en donnent un de 3 étoiles, soit 9 copies."
+    },
+    {
+     "w": "stars"
+    },
+    {
+     "p": "Un champion 2 étoiles a presque deux fois plus de PV. C'est pour cela que compléter une paire vaut souvent mieux qu'acheter un nouveau champion."
+    },
+    {
+     "h": "Tes chances selon ton niveau"
+    },
+    {
+     "p": "Chaque case de la boutique est tirée au sort. Ton niveau change le coût des champions proposés."
+    },
+    {
+     "w": "odds"
+    },
+    {
+     "l": [
+      "**Champion principal à 1 ou 2 PO** : reste bas en niveau, autour de 5 ou 6.",
+      "**Champion principal à 3 PO** : le niveau 7 est le meilleur, avec 43 %.",
+      "**Champion principal à 4 PO** : attends le niveau 8. Tu passes de 10 % à 30 %.",
+      "**Champion principal à 5 PO** : il faut le niveau 9, avec 15 %."
+     ]
+    },
+    {
+     "h": "La réserve est commune"
+    },
+    {
+     "p": "Tous les joueurs piochent dans la même réserve. Si un adversaire a pris 6 copies d'un champion, il en reste 6 de moins pour toi. Quand il vend ou qu'il est éliminé, les copies y retournent."
+    },
+    {
+     "w": "pool"
+    },
+    {
+     "tip": "Avec seulement 10 copies par champion à 4 PO, monter Jhin ou Kayle à 3 étoiles est presque impossible. À ce coût, vise 2 étoiles."
+    },
+    {
+     "h": "Vendre"
+    },
+    {
+     "p": "Un champion 1 étoile se revend à son prix d'achat : tu peux donc en garder un sur le banc sans perdre d'or. À partir de 2 étoiles, tu perds 1 PO à la revente, sauf pour les champions à 1 PO."
+    }
+   ],
+   "recap": [
+    "3 copies pour 2 étoiles, 9 copies pour 3 étoiles.",
+    "Relance au niveau où ton champion principal a le plus de chances d'apparaître.",
+    "La réserve est partagée : regarde ce que les autres achètent."
+   ],
+   "quiz": [
+    {
+     "q": "Ton champion principal coûte 4 PO. À partir de quel niveau relances-tu vraiment ?",
+     "a": [
+      "Niveau 6",
+      "Niveau 7",
+      "Niveau 8"
+     ],
+     "ok": 2,
+     "why": "Au niveau 7, chaque case a 10 % de chances d'afficher un champion à 4 PO. Au niveau 8, c'est 30 %."
+    },
+    {
+     "q": "Combien de copies faut-il pour un champion 3 étoiles ?",
+     "a": [
+      "3",
+      "6",
+      "9"
+     ],
+     "ok": 2,
+     "why": "Trois champions 2 étoiles, qui demandent chacun 3 copies : 9 au total."
+    },
+    {
+     "q": "Tu vends un champion 1 étoile à 3 PO. Combien récupères-tu ?",
+     "a": [
+      "1 PO",
+      "2 PO",
+      "3 PO"
+     ],
+     "ok": 2,
+     "why": "Un champion 1 étoile se revend au prix d'achat. Le garder un moment ne coûte donc rien, sauf un palier d'intérêts."
+    }
+   ],
+   "sources": [
+    "tables",
+    "champion"
+   ],
+   "train": "boutique"
+  },
+  {
+   "id": "or",
+   "step": 0,
+   "name": "L'or et les intérêts",
+   "face": "DA_DrMundo19",
+   "goal": "Avoir plus d'or que les autres sans perdre trop de PV.",
+   "blocks": [
+    {
+     "p": "À chaque manche, ton revenu additionne quatre choses."
+    },
+    {
+     "table": {
+      "head": [
+       "Source",
+       "Montant"
+      ],
+      "rows": [
+       [
+        "Revenu de base",
+        "5 PO par manche, un peu moins jusqu'à la manche 2-1"
+       ],
+       [
+        "Intérêts",
+        "1 PO par tranche de 10 PO gardée, 5 PO au maximum"
+       ],
+       [
+        "Victoire",
+        "1 PO par combat gagné contre un joueur"
+       ],
+       [
+        "Série",
+        "1 PO pour une petite série, 2 PO à 5 de suite, 3 PO à partir de 6"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Les intérêts"
+    },
+    {
+     "p": "C'est l'or que tu as **avant** de recevoir ton revenu qui compte. Au-delà de 50 PO, tu ne gagnes rien de plus."
+    },
+    {
+     "w": "interest"
+    },
+    {
+     "tip": "Avant chaque achat, regarde le chiffre des dizaines. Passer de 31 à 29 PO pour un champion inutile coûte son prix, plus 1 PO d'intérêt."
+    },
+    {
+     "h": "Les séries"
+    },
+    {
+     "p": "Gagner **ou** perdre plusieurs combats de suite rapporte de l'or. Une série de défaites n'est utile que si tu perds de peu et que tu gardes assez de PV pour en profiter. Le pire est d'alterner : tu perds des PV et tu n'as pas de bonus."
+    },
+    {
+     "h": "Quand dépenser"
+    },
+    {
+     "do": [
+      "Pour gagner un niveau qui te fait ajouter un bon champion.",
+      "Pour obtenir une 3e copie importante.",
+      "Quand tu dépasses 50 PO : le surplus ne rapporte rien.",
+      "Quand tes PV sont bas : l'or ne sert plus à rien une fois éliminé."
+     ],
+     "dont": [
+      "Relancer 2 ou 3 fois à chaque manche, sans plan.",
+      "Acheter tout ce qui brille en boutique.",
+      "Rester à 50 PO alors que tu perds de gros combats."
+     ]
+    }
+   ],
+   "recap": [
+    "Vise 50 PO, puis dépense le surplus.",
+    "Pense en dizaines : 10, 20, 30, 40, 50.",
+    "Tes PV sont aussi une ressource : casse tes économies si tu es en danger."
+   ],
+   "quiz": [
+    {
+     "q": "Tu gardes 34 PO. Combien d'intérêts reçois-tu ?",
+     "a": [
+      "2 PO",
+      "3 PO",
+      "4 PO"
+     ],
+     "ok": 1,
+     "why": "Seules les dizaines complètes comptent : 30 PO donnent 3 PO."
+    },
+    {
+     "q": "Tu as 63 PO et tes PV sont bons. Que fais-tu ?",
+     "a": [
+      "Je garde tout",
+      "Je dépense 13 PO",
+      "Je dépense tout"
+     ],
+     "ok": 1,
+     "why": "Au-dessus de 50 PO, l'or ne rapporte plus d'intérêts. Tu peux utiliser 13 PO sans perdre de revenu."
+    },
+    {
+     "q": "Quand une série de défaites est-elle intéressante ?",
+     "a": [
+      "Quand tu perds de peu et que tu as beaucoup de PV",
+      "Quand tu as 20 PV",
+      "Jamais, elle ne rapporte rien"
+     ],
+     "ok": 0,
+     "why": "Les séries de défaites paient comme les victoires, mais elles se payent en PV. Il faut en avoir assez."
+    }
+   ],
+   "sources": [
+    "or"
+   ],
+   "train": "or"
+  },
+  {
+   "id": "niveaux",
+   "step": 0,
+   "name": "Monter de niveau ou relancer",
+   "face": "DA_Kayle19",
+   "goal": "Choisir où va ton or, selon le type de compo que tu joues.",
+   "blocks": [
+    {
+     "p": "Ton niveau fixe deux choses : le nombre de champions sur ton plateau et le coût de ceux que tu trouves en boutique. Tu reçois 2 XP gratuits par manche, et tu peux acheter 4 XP pour 4 PO."
+    },
+    {
+     "w": "xp"
+    },
+    {
+     "p": "Les niveaux 8 et 9 coûtent très cher : 60 puis 68 XP. On ne les atteint pas par hasard, on économise pour eux."
+    },
+    {
+     "h": "Les trois façons de jouer"
+    },
+    {
+     "phases": [
+      "Relances lentes : Tu restes au niveau 5, 6 ou 7. Tu gardes 50 PO et tu relances avec le surplus pour monter un champion peu cher à 3 étoiles. C'est le plus simple pour débuter.",
+      "Niveau 8 rapide : Tu économises jusqu'au niveau 8, puis tu dépenses beaucoup d'un coup pour trouver un champion à 4 PO à 2 étoiles.",
+      "Niveau 9 rapide : Tu cherches les champions à 5 PO. C'est fort, mais il faut beaucoup d'or et de PV. Garde-le pour plus tard."
+     ]
+    },
+    {
+     "h": "Les repères classiques"
+    },
+    {
+     "p": "Ce sont des moments habituels, pas des obligations. Si tu ne peux pas ajouter un bon champion, attends."
+    },
+    {
+     "table": {
+      "head": [
+       "Manche",
+       "Niveau",
+       "Condition"
+      ],
+      "rows": [
+       [
+        "2-1",
+        "4",
+        "Si ton plateau peut gagner les premiers combats"
+       ],
+       [
+        "2-5",
+        "5",
+        "Si tu es déjà passé niveau 4 à la manche 2-1"
+       ],
+       [
+        "3-2",
+        "6",
+        "Juste après ton 2e augment"
+       ],
+       [
+        "3-5",
+        "7",
+        "S'il te reste 30 à 40 PO après, sinon à la 3-7"
+       ],
+       [
+        "4-1 ou 4-2",
+        "8",
+        "S'il te reste de l'or pour relancer, sinon à la 4-5"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Avec une compo à relances lentes, tu t'arrêtes plus tôt : reste au niveau conseillé sur la fiche de ta compo jusqu'à ce que tes 3 étoiles soient prêtes."
+    },
+    {
+     "tip": "Regarde ta barre d'XP avant d'acheter. S'il manque 4 XP ou moins, le niveau suivant ne coûte que 4 PO."
+    }
+   ],
+   "recap": [
+    "Compo peu chère : relance. Compo chère : monte de niveau.",
+    "Le niveau 8 fait passer les champions à 4 PO de 10 % à 30 %.",
+    "N'arrive pas au niveau 8 sans or pour relancer."
+   ],
+   "quiz": [
+    {
+     "q": "Ta compo repose sur Ashe à 3 étoiles (2 PO). Quel style joues-tu ?",
+     "a": [
+      "Relances lentes",
+      "Niveau 8 rapide",
+      "Niveau 9 rapide"
+     ],
+     "ok": 0,
+     "why": "Un champion à 2 PO se trouve bien au niveau 6. Plus haut, il devient plus rare en boutique."
+    },
+    {
+     "q": "Tu es niveau 7 à la manche 4-2. Passer niveau 8 te laisserait 2 PO. Que fais-tu ?",
+     "a": [
+      "Je monte quand même",
+      "J'attends d'avoir de quoi relancer",
+      "Je vends mon équipe"
+     ],
+     "ok": 1,
+     "why": "Le niveau 8 est utile si tu peux y relancer. Sans or, tu gagnes une place mais aucune chance de trouver ton champion."
+    },
+    {
+     "q": "Combien coûtent 4 XP ?",
+     "a": [
+      "2 PO",
+      "4 PO",
+      "8 PO"
+     ],
+     "ok": 1,
+     "why": "4 PO pour 4 XP. Et tu reçois 2 XP gratuits à chaque manche."
+    }
+   ],
+   "sources": [
+    "xp",
+    "tables",
+    "niveaux"
+   ],
+   "train": "or"
+  },
+  {
+   "id": "traits",
+   "step": 1,
+   "name": "Les traits et les rôles",
+   "face": "DA_Mordekaiser19",
+   "goal": "Assembler une équipe où chaque champion a une raison d'être là.",
+   "blocks": [
+    {
+     "p": "Une équipe solide a trois rôles : quelqu'un qui **encaisse**, quelqu'un qui **inflige les dégâts**, et des champions qui les **aident**. Les traits viennent ensuite."
+    },
+    {
+     "h": "Les rôles"
+    },
+    {
+     "w": "roles"
+    },
+    {
+     "p": "Le rôle de chaque champion est écrit sur sa fiche. Il t'indique où le placer et quels objets lui donner."
+    },
+    {
+     "h": "Les traits"
+    },
+    {
+     "p": "Chaque champion a un ou plusieurs traits. Avec assez de champions **différents** qui partagent un trait, tu atteins un palier et tu gagnes un bonus. Deux copies du même champion ne comptent qu'une fois."
+    },
+    {
+     "w": "trait",
+     "id": "DA_Juggernaut19"
+    },
+    {
+     "p": "Ici, 2 Colosses suffisent pour le premier bonus. En ajouter un 3e ne change rien : il faut en avoir 4 pour le palier suivant."
+    },
+    {
+     "h": "Un exemple d'équipe"
+    },
+    {
+     "p": "Voici la compo Colosse Ashe au niveau 6. [[champion:DA_Ashe19]] inflige les dégâts, [[champion:DA_Taric19]] et [[champion:DA_Annie19]] encaissent, les autres complètent les traits."
+    },
+    {
+     "w": "comp",
+     "id": "colosse-ashe",
+     "level": 6
+    },
+    {
+     "h": "Faut-il viser le plus grand palier ?"
+    },
+    {
+     "do": [
+      "Compléter un petit palier avec un champion déjà utile.",
+      "Monter un grand palier si ton champion principal en profite directement.",
+      "Comparer : que perds-tu en sortant ce champion ?"
+     ],
+     "dont": [
+      "Garder un champion faible seulement pour allumer un trait.",
+      "Remplir le plateau de champions de dégâts sans tank.",
+      "Compter deux fois le même champion."
+     ]
+    }
+   ],
+   "recap": [
+    "D'abord un tank et une source de dégâts, ensuite les traits.",
+    "Seuls les champions différents comptent dans un trait.",
+    "Entre deux paliers, un champion de plus n'apporte rien au trait."
+   ],
+   "quiz": [
+    {
+     "q": "Tu as 3 Colosses. Le trait a des paliers à 2, 4 et 6. Quel bonus as-tu ?",
+     "a": [
+      "Celui de 2",
+      "Un bonus entre 2 et 4",
+      "Celui de 4"
+     ],
+     "ok": 0,
+     "why": "Tu gardes le bonus du dernier palier atteint. Le 3e Colosse ne compte que s'il est bon tout seul ou si tu vas vers 4."
+    },
+    {
+     "q": "Tu as deux copies d'Ashe sur le plateau. Combien comptent pour Attaquant ?",
+     "a": [
+      "Une",
+      "Deux",
+      "Aucune"
+     ],
+     "ok": 0,
+     "why": "Un trait compte les champions différents. La deuxième copie serait plus utile pour faire 2 étoiles."
+    },
+    {
+     "q": "Ton équipe a 4 champions de dégâts et aucun tank. Quel est le problème ?",
+     "a": [
+      "Aucun, elle tapera plus fort",
+      "Rien ne protège tes champions de dégâts",
+      "Il manque un trait"
+     ],
+     "ok": 1,
+     "why": "Sans première ligne, tes champions fragiles sont frappés tout de suite et n'ont pas le temps d'agir."
+    }
+   ],
+   "sources": [
+    "jeu",
+    "champion"
+   ]
+  },
+  {
+   "id": "objets",
+   "step": 1,
+   "name": "Les objets",
+   "face": "DA_Garen19",
+   "goal": "Savoir quoi fabriquer, pour qui, et à quel moment.",
+   "blocks": [
+    {
+     "p": "Deux composants donnent un objet complet. Un champion porte 3 objets au maximum. **Une fois posé, un objet ne se retire pas librement** : il faut vendre le champion ou utiliser un consommable prévu pour ça."
+    },
+    {
+     "h": "Que peut-on fabriquer ?"
+    },
+    {
+     "p": "Choisis un composant pour voir tous les objets qu'il permet de faire."
+    },
+    {
+     "w": "craft"
+    },
+    {
+     "h": "À qui le donner"
+    },
+    {
+     "table": {
+      "head": [
+       "Porteur",
+       "Ce qu'il cherche",
+       "Exemples"
+      ],
+      "rows": [
+       [
+        "Dégâts physiques",
+        "Dégâts d'attaque, critiques, vitesse",
+        "[[objet:DA_InfinityEdge]] [[objet:DA_LastWhisper]] [[objet:DA_Deathblade]]"
+       ],
+       [
+        "Dégâts magiques",
+        "Puissance, critiques, mana",
+        "[[objet:DA_JeweledGauntlet]] [[objet:DA_RabadonsDeathcap]] [[objet:DA_SpearOfShojin]]"
+       ],
+       [
+        "Tank",
+        "PV, armure, résistance magique",
+        "[[objet:DA_WarmogsArmor]] [[objet:DA_GargoyleStoneplate]] [[objet:DA_SunfireCape]]"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "**La règle des 3 et 3 :** 3 objets sur ton champion principal, puis 3 sur ton tank principal. Les autres se contentent de ce qui reste."
+    },
+    {
+     "h": "Les effets à connaître"
+    },
+    {
+     "l": [
+      "**Scission** : réduit l'armure ennemie. [[objet:DA_LastWhisper]] aide toute ton équipe physique. La scission magique fait pareil contre la résistance magique, avec [[objet:DA_VoidStaff]].",
+      "**Hémorragie** : réduit les soins de 33 %. Un seul porteur suffit, par exemple [[objet:DA_Morellonomicon]], [[objet:DA_SunfireCape]] ou [[objet:DA_RedBuff]].",
+      "**Précision** : permet aux compétences de faire des coups critiques, avec [[objet:DA_InfinityEdge]] ou [[objet:DA_JeweledGauntlet]]."
+     ]
+    },
+    {
+     "h": "Un porteur en attendant"
+    },
+    {
+     "p": "Tu n'as pas encore ton champion principal ? Donne ses objets à un champion du même type, peu cher. Quand le bon arrive, vends l'ancien : ses objets reviennent dans ton inventaire."
+    },
+    {
+     "h": "Les autres objets"
+    },
+    {
+     "l": [
+      "**Emblème** : Spatule ou Poêle à frire avec un composant. Il donne un trait à son porteur.",
+      "**Artefact** : effet rare, à donner à un champion précis. Chaque fiche te propose des porteurs.",
+      "**Radieux** : version beaucoup plus forte d'un objet normal.",
+      "**Deux ustensiles** (Spatule ou Poêle) : un objet qui te donne une place de plus sur le plateau."
+     ]
+    }
+   ],
+   "recap": [
+    "Un objet moyen maintenant vaut mieux qu'un objet parfait trop tard.",
+    "3 objets sur le champion principal, puis 3 sur le tank principal.",
+    "Pour déplacer des objets, vends leur porteur."
+   ],
+   "quiz": [
+    {
+     "q": "Tu perds tes combats et tu as deux composants défensifs. Que fais-tu ?",
+     "a": [
+      "Je fabrique un objet pour mon tank",
+      "Je les garde pour la fin",
+      "Je les donne à mon tireur"
+     ],
+     "ok": 0,
+     "why": "Des composants sur le banc ne protègent personne. Un bon objet de tank sert dans presque toutes les compos."
+    },
+    {
+     "q": "Comment récupérer les objets d'un champion ?",
+     "a": [
+      "En le mettant sur le banc",
+      "En le vendant",
+      "En cliquant dessus"
+     ],
+     "ok": 1,
+     "why": "Quand tu vends un champion, ses objets reviennent dans ton inventaire."
+    },
+    {
+     "q": "Les adversaires se soignent beaucoup. Quel effet cherches-tu ?",
+     "a": [
+      "La scission",
+      "La précision",
+      "L'hémorragie"
+     ],
+     "ok": 2,
+     "why": "L'hémorragie réduit les soins de 33 %. Un seul porteur suffit pour toute l'équipe."
+    }
+   ],
+   "sources": [
+    "objet",
+    "jeu"
+   ],
+   "train": "objet"
+  },
+  {
+   "id": "placement",
+   "step": 1,
+   "name": "Le placement",
+   "face": "DA_Vayne19",
+   "goal": "Gagner des combats sans dépenser une seule pièce d'or.",
+   "blocks": [
+    {
+     "p": "Ton plateau a 4 rangées de 7 cases. La plupart des champions attaquent l'ennemi le plus proche. Placer, c'est donc décider **qui sera frappé en premier**."
+    },
+    {
+     "h": "Le placement de base"
+    },
+    {
+     "w": "board",
+     "carry": "DA_Ashe19",
+     "note": "Les tanks au centre de la première ligne. Ashe dans un coin du fond, ses alliés à côté.",
+     "at": {
+      "3": "DA_Zac19",
+      "2": "DA_Annie19",
+      "4": "DA_Taric19",
+      "21": "DA_Ashe19",
+      "22": "DA_Lulu19",
+      "23": "DA_Ziggs19",
+      "25": "DA_Syndra19"
+     }
+    },
+    {
+     "p": "Avec une portée de 4 ou 5 cases, un tireur peut attaquer depuis la dernière ligne. Il n'a aucune raison d'être devant."
+    },
+    {
+     "h": "Contre les gros effets de zone"
+    },
+    {
+     "w": "board",
+     "carry": "DA_Ashe19",
+     "note": "Des cases vides entre les champions : une seule compétence ne touche plus toute ton équipe.",
+     "at": {
+      "1": "DA_Annie19",
+      "3": "DA_Zac19",
+      "5": "DA_Taric19",
+      "21": "DA_Ashe19",
+      "23": "DA_Lulu19",
+      "25": "DA_Ziggs19",
+      "27": "DA_Syndra19"
+     }
+    },
+    {
+     "h": "Changer de côté"
+    },
+    {
+     "w": "board",
+     "carry": "DA_Ashe19",
+     "note": "La même équipe, en miroir. Utile si le danger adverse arrive du côté de ton champion principal.",
+     "at": {
+      "3": "DA_Zac19",
+      "4": "DA_Annie19",
+      "2": "DA_Taric19",
+      "27": "DA_Ashe19",
+      "26": "DA_Lulu19",
+      "25": "DA_Ziggs19",
+      "23": "DA_Syndra19"
+     }
+    },
+    {
+     "h": "Les champions qui dépendent de leur place"
+    },
+    {
+     "l": [
+      "[[champion:DA_Amumu19]] veut être **seul** : il gagne des résistances sans allié adjacent.",
+      "Le trait [[trait:DA_Choreographer19]] protège les deux premières rangées et augmente les dégâts des autres.",
+      "Le trait [[trait:DA_OceanSong19]] pose des instruments qui renforcent les alliés **adjacents**."
+     ]
+    },
+    {
+     "h": "Ce que tu dois regarder pendant le combat"
+    },
+    {
+     "ol": [
+      "Qui meurt en premier ? Si c'est ton champion principal, déplace-le.",
+      "A-t-il lancé sa compétence au moins une fois ?",
+      "Ton tank a-t-il attiré les coups, ou l'ennemi est-il passé à côté ?"
+     ]
+    }
+   ],
+   "recap": [
+    "Tanks devant, champions à distance au fond.",
+    "Champion principal dans un coin, avec des alliés autour.",
+    "Si tu perds deux fois de la même façon, change quelque chose."
+   ],
+   "quiz": [
+    {
+     "q": "Ton champion principal attaque à 5 cases. Où le places-tu ?",
+     "a": [
+      "Première ligne",
+      "Deuxième ligne",
+      "Dernière ligne"
+     ],
+     "ok": 2,
+     "why": "Il peut frapper de loin. Plus il est loin, plus l'ennemi met de temps à l'atteindre."
+    },
+    {
+     "q": "Une compétence adverse touche toute ton équipe d'un coup. Que changes-tu ?",
+     "a": [
+      "J'espace mes champions",
+      "Je regroupe tout le monde",
+      "Rien, c'est du hasard"
+     ],
+     "ok": 0,
+     "why": "Des cases vides limitent le nombre de champions touchés. Perdre un champion vaut mieux qu'en perdre trois."
+    },
+    {
+     "q": "Pourquoi isoler Amumu ?",
+     "a": [
+      "Il fait plus de dégâts",
+      "Son trait lui donne des résistances s'il n'a pas de voisin",
+      "Il gêne ses alliés"
+     ],
+     "ok": 1,
+     "why": "C'est son trait Emo. Lis toujours les traits uniques : certains dépendent de la position."
+    }
+   ],
+   "sources": [
+    "place",
+    "jeu"
+   ],
+   "train": "placement"
+  },
+  {
+   "id": "augments",
+   "step": 1,
+   "name": "Les augments",
+   "face": "DA_Seraphine19_Indie",
+   "goal": "Choisir le bonus qui sert ta partie, pas celui qui a le plus beau nom.",
+   "blocks": [
+    {
+     "p": "Aux manches **2-1, 3-2 et 4-2**, tu choisis un augment parmi trois. Il reste actif jusqu'à la fin. Ils existent en trois niveaux de puissance : argent, or et prismatique. Tous les joueurs reçoivent le même niveau au même moment."
+    },
+    {
+     "w": "tiers"
+    },
+    {
+     "h": "Quatre familles"
+    },
+    {
+     "phases": [
+      "Économie : De l'or, de l'XP ou des relances. À prendre tôt, quand tu as beaucoup de PV et le temps d'en profiter.",
+      "Combat : Ton équipe devient plus forte tout de suite. À prendre quand tu es en danger, ou au dernier choix.",
+      "Objets : Des composants ou des objets. Utile dans presque toutes les parties.",
+      "Traits et champions : Très fort si tu joues déjà ce trait ou ce champion. Faible sinon."
+     ]
+    },
+    {
+     "h": "Trois questions pour choisir"
+    },
+    {
+     "ol": [
+      "Est-ce que je suis en danger ? Si oui, prends de la force maintenant.",
+      "Est-ce que ça aide la compo que je joue **déjà** ?",
+      "Combien de manches reste-t-il pour en profiter ?"
+     ]
+    },
+    {
+     "h": "Selon le moment"
+    },
+    {
+     "table": {
+      "head": [
+       "Choix",
+       "Ce qui marche bien"
+      ],
+      "rows": [
+       [
+        "2-1",
+        "Économie, objets, ou un trait que tu as déjà commencé"
+       ],
+       [
+        "3-2",
+        "Ce qui confirme ta direction"
+       ],
+       [
+        "4-2",
+        "De la force immédiate : il reste peu de temps"
+       ]
+      ]
+     }
+    },
+    {
+     "tip": "Chaque compo de l'app a ses augments conseillés, tout en bas de sa fiche. Repères-en deux ou trois avant de jouer."
+    }
+   ],
+   "recap": [
+    "Tôt : l'économie. Tard : la force.",
+    "Un augment de trait ne vaut rien si tu ne joues pas ce trait.",
+    "Trois augments par partie : 2-1, 3-2, 4-2."
+   ],
+   "quiz": [
+    {
+     "q": "Manche 4-2, il te reste 28 PV. Quel type d'augment prends-tu ?",
+     "a": [
+      "Un augment d'économie",
+      "Un augment de combat",
+      "Un augment pour un trait que tu ne joues pas"
+     ],
+     "ok": 1,
+     "why": "Tu dois survivre aux prochains combats. L'or gagné plus tard ne servira à rien si tu es éliminé."
+    },
+    {
+     "q": "Manche 2-1, 100 PV, aucune direction claire. Quel choix est solide ?",
+     "a": [
+      "De l'économie",
+      "Un augment réservé à un trait précis",
+      "Peu importe"
+     ],
+     "ok": 0,
+     "why": "Tu as du temps et des PV. L'or et l'XP restent utiles quelle que soit ta compo."
+    },
+    {
+     "q": "Ton adversaire peut-il avoir un prismatique pendant que tu as un argent, au même choix ?",
+     "a": [
+      "Oui, c'est tiré au sort par joueur",
+      "Non, le niveau est le même pour tous"
+     ],
+     "ok": 1,
+     "why": "Le niveau est commun à tous les joueurs. Seules les trois propositions changent."
+    }
+   ],
+   "sources": [
+    "augment",
+    "tables"
+   ],
+   "train": "augment"
+  },
+  {
+   "id": "deblocage",
+   "step": 2,
+   "name": "Les champions à débloquer",
+   "face": "DA_BaronNashor19",
+   "goal": "Profiter de la mécanique propre au set 19.",
+   "blocks": [
+    {
+     "p": "Dans ce set, une partie des champions n'apparaît pas en boutique au départ. Il faut remplir une condition pendant la partie pour les débloquer."
+    },
+    {
+     "h": "Comment ça marche"
+    },
+    {
+     "ol": [
+      "Le jeu affiche la condition de chaque champion verrouillé.",
+      "Tu la remplis : équiper un champion, monter des étoiles dans un trait, atteindre un niveau.",
+      "Il apparaît dans la case **la plus à droite** de ta prochaine boutique.",
+      "Ensuite, tu peux le retrouver en relançant, comme les autres."
+     ]
+    },
+    {
+     "w": "unlock"
+    },
+    {
+     "h": "Ce que les règles cachent"
+    },
+    {
+     "l": [
+      "La réserve reste commune : si un autre joueur débloque le même champion, vous piochez dans les mêmes copies.",
+      "Si tu n'en gardes aucune copie, il apparaît de moins en moins souvent, jusqu'à 20 % de sa fréquence normale. En acheter une le ramène à la normale.",
+      "À 4 et 5 PO, si peu de joueurs l'ont débloqué, il devient plus rare après ta 3e copie. Viser 3 étoiles reste donc très difficile."
+     ]
+    },
+    {
+     "h": "Faut-il courir après un déblocage ?"
+    },
+    {
+     "do": [
+      "Quand la condition arrive naturellement avec ta compo.",
+      "Quand ce champion est dans ton plateau final."
+     ],
+     "dont": [
+      "Affaiblir ton équipe plusieurs manches pour un champion que tu ne joueras pas.",
+      "Garder un objet sur le mauvais porteur trop longtemps."
+     ]
+    },
+    {
+     "tip": "Les conditions changent parfois d'un patch à l'autre, et les sites ne sont pas tous d'accord. Fie-toi à celle qui s'affiche en jeu."
+    }
+   ],
+   "recap": [
+    "Condition remplie : le champion arrive dans la case de droite de la prochaine boutique.",
+    "Achète une copie si tu veux continuer à le voir.",
+    "Ne casse pas ton équipe pour un déblocage."
+   ],
+   "quiz": [
+    {
+     "q": "Tu viens de débloquer un champion. Où apparaît-il ?",
+     "a": [
+      "Sur ton banc",
+      "Dans la case de droite de ta prochaine boutique",
+      "Au prochain carrousel"
+     ],
+     "ok": 1,
+     "why": "Il occupe la case la plus à droite de la prochaine boutique, gratuite ou relancée."
+    },
+    {
+     "q": "Tu l'ignores plusieurs fois. Que se passe-t-il ?",
+     "a": [
+      "Il se verrouille à nouveau",
+      "Il apparaît moins souvent",
+      "Rien"
+     ],
+     "ok": 1,
+     "why": "Le jeu évite d'encombrer ta boutique. Sa fréquence peut descendre à 20 % de la normale, jusqu'à ce que tu en achètes un."
+    }
+   ],
+   "sources": [
+    "p191",
+    "tables"
+   ]
+  },
+  {
+   "id": "plan",
+   "step": 2,
+   "name": "Le plan d'une partie entière",
+   "face": "DA_Jhin19",
+   "goal": "Avoir un objectif clair au début, au milieu et à la fin.",
+   "blocks": [
+    {
+     "p": "Tu n'as pas besoin de tout calculer. À chaque étape, une seule question compte vraiment."
+    },
+    {
+     "phases": [
+      "Étape 2 : Suis-je solide ? Joue tes champions à 2 étoiles, même hors compo. Assemble un premier objet. Garde tes dizaines d'or.",
+      "Étape 3 : Où vais-je ? Tes objets et tes paires pointent vers une ou deux compos. Choisis, et arrête d'acheter le reste.",
+      "Étape 4 : Suis-je assez fort ? C'est le moment où tu dépenses, au niveau 8 ou sur tes 3 étoiles. Beaucoup de parties se jouent ici.",
+      "Étape 5 et après : Que puis-je améliorer ? Ajoute des champions à 5 PO, remplace les plus faibles, et place ton équipe selon tes adversaires."
+     ]
+    },
+    {
+     "h": "Choisir sa direction"
+    },
+    {
+     "p": "À l'étape 3, regarde ce que tu as **déjà**, pas ce dont tu rêves."
+    },
+    {
+     "ol": [
+      "Tes objets : plutôt physiques ou magiques ?",
+      "Tes champions à 2 étoiles et tes paires.",
+      "Ton augment.",
+      "Les compos que les autres joueurs jouent déjà."
+     ]
+    },
+    {
+     "p": "Avant de lancer une partie, lis [Bien démarrer](#/departs) pour repérer deux ou trois pistes, puis le [guide par niveau](#/guide) de la compo choisie."
+    },
+    {
+     "h": "Lire tes PV"
+    },
+    {
+     "table": {
+      "head": [
+       "PV",
+       "Ce que ça veut dire",
+       "Quoi faire"
+      ],
+      "rows": [
+       [
+        "70 et plus",
+        "Tu es à l'aise",
+        "Économise, vise le palier suivant"
+       ],
+       [
+        "40 à 69",
+        "Situation normale",
+        "Suis ton plan, évite deux grosses défaites de suite"
+       ],
+       [
+        "20 à 39",
+        "Danger",
+        "Dépense pour gagner le prochain combat"
+       ],
+       [
+        "Moins de 20",
+        "Une défaite peut suffire",
+        "Tout l'or doit devenir de la force maintenant"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Ces seuils sont des repères de l'app, pas une règle du jeu. À l'étape 5, une défaite avec 6 champions ennemis debout coûte 16 PV."
+    },
+    {
+     "h": "Avec peu de PV, vise la place suivante"
+    },
+    {
+     "p": "Si la victoire est hors de portée, chaque place compte. Regarde qui est plus faible que toi et essaie simplement de tenir une manche de plus."
+    }
+   ],
+   "recap": [
+    "Étape 2 : solide. Étape 3 : une direction. Étape 4 : dépenser.",
+    "Choisis selon tes objets et tes paires.",
+    "Sous 40 PV, la force passe avant l'économie."
+   ],
+   "quiz": [
+    {
+     "q": "Étape 3 : tu as surtout des composants magiques et une compo physique en tête. Que fais-tu ?",
+     "a": [
+      "Je garde la compo physique",
+      "Je regarde les compos magiques possibles",
+      "J'attends d'autres composants"
+     ],
+     "ok": 1,
+     "why": "Ce sont tes objets qui guident ta compo. Les forcer sur le mauvais champion les rend presque inutiles."
+    },
+    {
+     "q": "Étape 4, 32 PV, 54 PO. Quelle est la priorité ?",
+     "a": [
+      "Rester à 50 PO",
+      "Renforcer l'équipe maintenant",
+      "Monter au niveau 9"
+     ],
+     "ok": 1,
+     "why": "À ce niveau de PV, deux ou trois défaites suffisent. Transforme ton or en force."
+    },
+    {
+     "q": "Étape 2 : tu as un champion à 2 étoiles hors de ta compo prévue. Tu le joues ?",
+     "a": [
+      "Oui",
+      "Non"
+     ],
+     "ok": 0,
+     "why": "Au début, joue ce que tu as de plus fort. Tu le vendras plus tard, sans grande perte."
+    }
+   ],
+   "sources": [
+    "niveaux",
+    "degats"
+   ],
+   "train": "or"
+  },
+  {
+   "id": "adversaires",
+   "step": 2,
+   "name": "Regarder les adversaires",
+   "face": "DA_Evelynn19",
+   "goal": "Utiliser les informations que le jeu te donne gratuitement.",
+   "blocks": [
+    {
+     "p": "Tu peux visiter le plateau des autres joueurs à tout moment, en cliquant sur leur portrait. Quelques secondes suffisent si tu sais quoi chercher."
+    },
+    {
+     "h": "Quand regarder"
+    },
+    {
+     "l": [
+      "**Fin de l'étape 2** : qui joue la même compo que toi ?",
+      "**Avant de relancer beaucoup** : les copies dont tu as besoin sont-elles encore dans la réserve ?",
+      "**À partir de l'étape 4** : où sont leurs champions dangereux ?"
+     ]
+    },
+    {
+     "h": "Compter les copies"
+    },
+    {
+     "p": "Un champion à 2 PO existe en 25 copies. Si deux joueurs en ont déjà 7 chacun, il en reste 11, et ils les cherchent aussi. À l'inverse, si tu es seul sur une compo, tu trouveras tes champions plus facilement."
+    },
+    {
+     "w": "pool"
+    },
+    {
+     "do": [
+      "Changer de champion principal si deux joueurs ont pris de l'avance sur le tien.",
+      "Garder tes objets : ils servent souvent à un autre champion du même type."
+     ],
+     "dont": [
+      "Abandonner dès qu'un seul autre joueur a une copie.",
+      "Changer de compo à l'étape 5, quand il est trop tard."
+     ]
+    },
+    {
+     "h": "Adapter ses objets et sa place"
+    },
+    {
+     "l": [
+      "Beaucoup de dégâts magiques : [[objet:DA_DragonsClaw]] sur ton tank.",
+      "Beaucoup de dégâts physiques : [[objet:DA_BrambleVest]] sur ton tank.",
+      "Beaucoup de soins : un porteur d'hémorragie.",
+      "Un ennemi dangereux d'un côté du plateau : place ton champion principal de l'autre côté."
+     ]
+    },
+    {
+     "tip": "Le plateau adverse est affiché en face du tien. Pendant un combat, ce qui est à gauche chez lui arrive donc à droite chez toi. Vérifie toujours en regardant un combat."
+    }
+   ],
+   "recap": [
+    "Regarde les autres avant de relancer beaucoup.",
+    "Deux joueurs sur ton champion : pense à changer.",
+    "Adapte un objet défensif aux dégâts que tu subis."
+   ],
+   "quiz": [
+    {
+     "q": "Deux joueurs ont chacun 7 copies de ton champion à 2 PO, et tu en as 1. Combien en reste-t-il ?",
+     "a": [
+      "18",
+      "10",
+      "4"
+     ],
+     "ok": 1,
+     "why": "25 copies au total, moins 7, moins 7, moins la tienne : 10. Il t'en faut 8 pour 3 étoiles, c'est peu réaliste."
+    },
+    {
+     "q": "Les plateaux les plus forts font surtout des dégâts magiques. Quel objet pour ton tank ?",
+     "a": [
+      "Griffe de dragon",
+      "Armure roncière",
+      "Lame d'infini"
+     ],
+     "ok": 0,
+     "why": "Elle est faite de deux Manteaux de Négatron, donc de résistance magique. L'Armure roncière protège des attaques physiques."
+    }
+   ],
+   "sources": [
+    "champion",
+    "tables",
+    "jeu"
+   ],
+   "train": "lecture"
+  },
+  {
+   "id": "progresser",
+   "step": 2,
+   "name": "Progresser après chaque partie",
+   "face": "DA_Sona19",
+   "goal": "Transformer une défaite en leçon, en deux minutes.",
+   "blocks": [
+    {
+     "p": "On ne progresse pas en jouant plus de compos, mais en répétant les mêmes décisions. Choisis **une ou deux compos** et joue-les plusieurs fois de suite."
+    },
+    {
+     "h": "Les erreurs les plus fréquentes"
+    },
+    {
+     "table": {
+      "head": [
+       "Erreur",
+       "Pourquoi elle coûte cher",
+       "À la place"
+      ],
+      "rows": [
+       [
+        "Relancer à chaque manche",
+        "Tu ne touches jamais tes intérêts",
+        "Garde 50 PO, relance avec le surplus"
+       ],
+       [
+        "Garder ses composants",
+        "Tu perds des PV pendant ce temps",
+        "Assemble un objet correct dès l'étape 2"
+       ],
+       [
+        "Jouer sa compo finale trop tôt",
+        "Des champions 1 étoile perdent tous les combats",
+        "Joue tes 2 étoiles, change plus tard"
+       ],
+       [
+        "Changer de compo sans cesse",
+        "Rien n'arrive à 2 étoiles",
+        "Décide à l'étape 3 et tiens-toi à ton choix"
+       ],
+       [
+        "Mourir avec 40 PO",
+        "Cet or n'a servi à rien",
+        "Dépense tout sous 30 PV"
+       ],
+       [
+        "Oublier un champion sur le banc",
+        "Une place vide sur le plateau",
+        "Vérifie ton nombre de champions à chaque niveau"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Le bilan en 4 questions"
+    },
+    {
+     "ol": [
+      "Où ai-je perdu le plus de PV : étape 2, 3, 4 ou 5 ?",
+      "Mon champion principal avait-il ses 3 objets ?",
+      "Combien d'or avais-je quand j'ai été éliminé ?",
+      "Quelle seule chose je change à la prochaine partie ?"
+     ]
+    },
+    {
+     "h": "Un programme simple"
+    },
+    {
+     "phases": [
+      "Parties 1 à 5 : Un seul objectif, garder ses intérêts et ne jamais laisser de place vide.",
+      "Parties 6 à 10 : Joue toujours la même compo facile, en suivant son guide par niveau.",
+      "Parties 11 à 20 : Ajoute le placement, puis regarde deux adversaires par étape.",
+      "Ensuite : Apprends une deuxième compo, avec un autre type de dégâts."
+     ]
+    },
+    {
+     "p": "Entre deux parties, fais [5 situations d'entraînement](#/apprendre) : elles reprennent exactement ces décisions."
+    }
+   ],
+   "recap": [
+    "Une ou deux compos, jouées souvent.",
+    "Un seul point à corriger par partie.",
+    "Ne termine jamais une partie avec de l'or inutilisé."
+   ],
+   "quiz": [
+    {
+     "q": "Tu veux progresser vite. Que choisis-tu ?",
+     "a": [
+      "Une compo différente à chaque partie",
+      "La même compo plusieurs fois de suite",
+      "Toujours la compo la plus forte du moment"
+     ],
+     "ok": 1,
+     "why": "En gardant la même compo, tu libères ton attention pour l'or, le placement et les objets."
+    },
+    {
+     "q": "Tu as été éliminé avec 45 PO. Qu'en retiens-tu ?",
+     "a": [
+      "Je n'ai pas eu de chance",
+      "J'aurais dû dépenser plus tôt",
+      "Il fallait économiser encore"
+     ],
+     "ok": 1,
+     "why": "L'or ne vaut rien après l'élimination. Quand tes PV baissent, transforme-le en force."
+    }
+   ],
+   "sources": [
+    "niveaux"
+   ],
+   "train": "tout"
+  }
+ ],
+ "glossary": [
+  {
+   "w": "Aggro",
+   "d": "Fait d'attirer les attaques ennemies. C'est le travail des tanks.",
+   "l": "placement"
+  },
+  {
+   "w": "Amplification des dégâts",
+   "d": "Augmente tous les dégâts infligés."
+  },
+  {
+   "w": "Artefact",
+   "d": "Objet rare à effet puissant, qui ne se fabrique pas avec des composants.",
+   "l": "objets"
+  },
+  {
+   "w": "Augment",
+   "d": "Bonus permanent, à choisir parmi trois aux manches 2-1, 3-2 et 4-2.",
+   "l": "augments"
+  },
+  {
+   "w": "Banc",
+   "d": "Les places sous ton plateau. Les champions du banc ne combattent pas.",
+   "l": "boutique"
+  },
+  {
+   "w": "Bouclier",
+   "d": "PV temporaires, perdus avant les vrais PV."
+  },
+  {
+   "w": "Brûlure",
+   "d": "Dégâts réguliers calculés sur les PV max de la cible.",
+   "l": "objets"
+  },
+  {
+   "w": "Carrousel",
+   "d": "Manche commune où chacun prend un champion et l'objet qu'il porte.",
+   "l": "partie"
+  },
+  {
+   "w": "Carry",
+   "d": "Ton champion principal, celui qui inflige l'essentiel des dégâts.",
+   "l": "traits"
+  },
+  {
+   "w": "Classe et origine",
+   "d": "Les deux grandes familles de traits.",
+   "l": "traits"
+  },
+  {
+   "w": "Compo",
+   "d": "Équipe complète, avec ses champions, ses objets et son plan de jeu.",
+   "l": "plan"
+  },
+  {
+   "w": "Composant",
+   "d": "Objet de base. Deux composants donnent un objet complet.",
+   "l": "objets"
+  },
+  {
+   "w": "Contesté",
+   "d": "Se dit d'un champion ou d'une compo que plusieurs joueurs veulent en même temps.",
+   "l": "adversaires"
+  },
+  {
+   "w": "Durabilité",
+   "d": "Réduit tous les dégâts reçus, physiques comme magiques."
+  },
+  {
+   "w": "Emblème",
+   "d": "Objet qui donne un trait à son porteur.",
+   "l": "objets"
+  },
+  {
+   "w": "Fast 8, fast 9",
+   "d": "Économiser pour atteindre le niveau 8 ou 9 le plus tôt possible.",
+   "l": "niveaux"
+  },
+  {
+   "w": "Flex",
+   "d": "Choisir sa compo selon ce qu'on trouve, sans la décider avant.",
+   "l": "plan"
+  },
+  {
+   "w": "Forcer",
+   "d": "Décider de sa compo avant la partie, quoi qu'on trouve.",
+   "l": "plan"
+  },
+  {
+   "w": "Frontline, backline",
+   "d": "La première ligne et l'arrière de ton équipe.",
+   "l": "placement"
+  },
+  {
+   "w": "Hémorragie",
+   "d": "Réduit les soins reçus par la cible. En anglais : wound, ou anti-heal.",
+   "l": "objets"
+  },
+  {
+   "w": "High roll, low roll",
+   "d": "Avoir beaucoup de chance, ou très peu."
+  },
+  {
+   "w": "Holder",
+   "d": "Champion qui porte des objets en attendant leur vrai propriétaire.",
+   "l": "objets"
+  },
+  {
+   "w": "Inarrêtable",
+   "d": "Immunisé contre les étourdissements et autres contrôles."
+  },
+  {
+   "w": "Intérêts",
+   "d": "1 PO par tranche de 10 PO gardée, 5 au maximum.",
+   "l": "or"
+  },
+  {
+   "w": "Lobby",
+   "d": "L'ensemble des 8 joueurs de la partie.",
+   "l": "adversaires"
+  },
+  {
+   "w": "Mana",
+   "d": "Se remplit pendant le combat. Une fois plein, le champion lance sa compétence."
+  },
+  {
+   "w": "Méta",
+   "d": "Les compos les plus fortes et les plus jouées du moment."
+  },
+  {
+   "w": "Omnivampirisme",
+   "d": "Rend des PV selon tous les dégâts infligés."
+  },
+  {
+   "w": "Open fort",
+   "d": "Une première équipe solide, qui gagne ses combats dès l'étape 2.",
+   "l": "plan"
+  },
+  {
+   "w": "Paire",
+   "d": "Deux copies du même champion. Il en manque une pour 2 étoiles.",
+   "l": "boutique"
+  },
+  {
+   "w": "Palier",
+   "d": "Nombre de champions à réunir pour activer un bonus de trait.",
+   "l": "traits"
+  },
+  {
+   "w": "Pivoter",
+   "d": "Changer de compo en cours de partie.",
+   "l": "adversaires"
+  },
+  {
+   "w": "PO",
+   "d": "Pièces d'or.",
+   "l": "or"
+  },
+  {
+   "w": "Portée",
+   "d": "Distance d'attaque, en cases.",
+   "l": "placement"
+  },
+  {
+   "w": "Précision",
+   "d": "Permet aux compétences de faire des coups critiques.",
+   "l": "objets"
+  },
+  {
+   "w": "Puissance",
+   "d": "Renforce les compétences. En anglais : AP."
+  },
+  {
+   "w": "Radieux",
+   "d": "Version beaucoup plus forte d'un objet complet.",
+   "l": "objets"
+  },
+  {
+   "w": "Relancer, reroll",
+   "d": "Payer 2 PO pour renouveler la boutique.",
+   "l": "boutique"
+  },
+  {
+   "w": "Relances lentes, slow roll",
+   "d": "Garder 50 PO et relancer seulement avec le surplus.",
+   "l": "niveaux"
+  },
+  {
+   "w": "Rencontre",
+   "d": "Règle spéciale annoncée au début de la partie, commune à tous.",
+   "l": "partie"
+  },
+  {
+   "w": "Réserve, pool",
+   "d": "L'ensemble des copies disponibles, partagé entre les joueurs.",
+   "l": "boutique"
+  },
+  {
+   "w": "Roll down",
+   "d": "Dépenser presque tout son or en relances, d'un seul coup.",
+   "l": "niveaux"
+  },
+  {
+   "w": "Scission",
+   "d": "Réduit l'armure ou la résistance magique. En anglais : sunder et shred.",
+   "l": "objets"
+  },
+  {
+   "w": "Scouter",
+   "d": "Regarder le plateau des adversaires.",
+   "l": "adversaires"
+  },
+  {
+   "w": "Série, streak",
+   "d": "Victoires ou défaites de suite, qui rapportent de l'or.",
+   "l": "or"
+  },
+  {
+   "w": "Spike",
+   "d": "Moment où ton équipe devient nettement plus forte.",
+   "l": "plan"
+  },
+  {
+   "w": "Stabiliser",
+   "d": "Devenir assez fort pour arrêter de perdre des PV.",
+   "l": "plan"
+  },
+  {
+   "w": "Tank",
+   "d": "Champion solide, placé devant pour encaisser.",
+   "l": "traits"
+  },
+  {
+   "w": "Tempo",
+   "d": "Dépenser tôt pour prendre l'avantage, plutôt qu'économiser.",
+   "l": "or"
+  },
+  {
+   "w": "Top 4",
+   "d": "Finir parmi les quatre premiers. L'objectif de cette app.",
+   "l": "partie"
+  },
+  {
+   "w": "Trait unique",
+   "d": "Trait porté par un seul champion, actif dès qu'il est sur le plateau.",
+   "l": "traits"
+  }
+ ],
+ "keys": [
+  {
+   "k": "D",
+   "d": "Relancer la boutique"
+  },
+  {
+   "k": "F",
+   "d": "Acheter de l'XP"
+  },
+  {
+   "k": "E",
+   "d": "Vendre le champion sous la souris"
+  },
+  {
+   "k": "W",
+   "d": "Poser ou retirer le champion sous la souris"
+  },
+  {
+   "k": "1 et 3",
+   "d": "Passer d'un plateau adverse à l'autre"
+  },
+  {
+   "k": "2 ou Espace",
+   "d": "Revenir sur ton plateau"
+  },
+  {
+   "k": "Tab",
+   "d": "Afficher les dégâts du combat"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 // Version en ligne : toujours la dernière version si le réseau répond, sinon la copie gardée sur le téléphone.
 const CACHE = "top4";
-const FILES = ["./", "style.css", "app.js", "manifest.webmanifest", "icons/icon-192.png", "data/game.json", "data/stats.json", "content/comps.json", "content/patch.json", "content/heroes.json", "content/artifacts.json", "content/training.json", "content/augments.json", "api/status"];
+const FILES = ["./", "style.css", "app.js", "manifest.webmanifest", "icons/icon-192.png", "data/game.json", "data/stats.json", "content/comps.json", "content/patch.json", "content/heroes.json", "content/artifacts.json", "content/training.json", "content/lessons.json", "content/augments.json", "api/status"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
