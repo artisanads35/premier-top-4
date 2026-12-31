@@ -136,6 +136,17 @@ class Texte(unittest.TestCase):
                 if b.get("w") == "comp":
                     self.assertIn(str(b["level"]), comps[b["id"]]["levels"])
         self.assertTrue(all(w.get("l", names[0]) in names for w in d["glossary"]))
+        # Rangs, diagnostic et carnet : chaque renvoi existe, et la répartition fait bien 100 %.
+        self.assertEqual({x["step"] for x in d["lessons"]}, set(range(len(d["steps"]))))
+        self.assertEqual([x["step"] for x in d["lessons"]], sorted(x["step"] for x in d["lessons"]))
+        for r in d["ranks"]["list"]:
+            self.assertTrue(set(r["lessons"]) <= set(names) and r["train"] in kinds and r["tier"] < len(d["steps"]), r["id"])
+        for k in ("share", "euw"):
+            self.assertAlmostEqual(sum(r[k] for r in d["ranks"]["list"]), 100, delta=1, msg=k)
+        self.assertTrue(all(set(x["l"]) <= set(names) for x in d["ranks"]["diag"]))
+        self.assertTrue(set(d["ranks"]["sources"]) <= set(d["sources"]))
+        self.assertTrue(all(x["l"] in names and x["k"] in d["notebook"]["kinds"] for x in d["notebook"]["tips"]))
+        self.assertEqual(len({x["t"] for x in d["notebook"]["tips"]}), len(d["notebook"]["tips"]))
         for n, odds in d["rules"]["odds"].items():
             self.assertEqual(sum(odds), 100, n)
 

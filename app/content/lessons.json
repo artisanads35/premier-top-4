@@ -54,22 +54,436 @@
   "jeu": {
    "name": "Descriptions officielles du jeu",
    "url": ""
+  },
+  "ninja-eco": {
+   "name": "TFT Ninja, économie",
+   "url": "https://tft.ninja/guides/game-mechanics/economy"
+  },
+  "ninja-boucle": {
+   "name": "TFT Ninja, la boucle économique (d'après dpei)",
+   "url": "https://tft.ninja/guides/creators/dpei/econ-loop-explained"
+  },
+  "ninja-serie": {
+   "name": "TFT Ninja, séries de défaites",
+   "url": "https://tft.ninja/guides/strategy/loss-streaking"
+  },
+  "ninja-victoires": {
+   "name": "TFT Ninja, séries de victoires",
+   "url": "https://tft.ninja/guides/strategy/win-streaking"
+  },
+  "ninja-degats": {
+   "name": "TFT Ninja, dégâts par étape (19.2b)",
+   "url": "https://tft.ninja/guides/game-mechanics/player-damage-calculation"
+  },
+  "ninja-reserve": {
+   "name": "TFT Ninja, calculs sur la réserve",
+   "url": "https://tft.ninja/guides/advanced/pool-math"
+  },
+  "ninja-niveau8": {
+   "name": "TFT Ninja, plan des compos à 4 PO",
+   "url": "https://tft.ninja/guides/strategy/4-cost-econ-and-gameplan"
+  },
+  "ninja-niveaux": {
+   "name": "TFT Ninja, monter ou relancer",
+   "url": "https://tft.ninja/guides/strategy/when-to-level"
+  },
+  "ninja-tempo": {
+   "name": "TFT Ninja, tempo",
+   "url": "https://tft.ninja/guides/advanced/tempo"
+  },
+  "ninja-place": {
+   "name": "TFT Ninja, contre-placement",
+   "url": "https://tft.ninja/guides/positioning/anti-positioning"
+  },
+  "ninja-carry": {
+   "name": "TFT Ninja, placer son champion principal",
+   "url": "https://tft.ninja/guides/positioning/carry-positioning"
+  },
+  "ninja-tank": {
+   "name": "TFT Ninja, solidité d'un tank (d'après dpei)",
+   "url": "https://tft.ninja/guides/creators/dpei/tanking-formula-explained"
+  },
+  "ninja-utile": {
+   "name": "TFT Ninja, scission et hémorragie (d'après dpei)",
+   "url": "https://tft.ninja/guides/creators/dpei/shred-sunder-anti-heal"
+  },
+  "ninja-fin": {
+   "name": "TFT Ninja, décisions de fin de partie",
+   "url": "https://tft.ninja/guides/advanced/endgame-decisions"
+  },
+  "ninja-carrousel": {
+   "name": "TFT Ninja, carrousel",
+   "url": "https://tft.ninja/guides/game-mechanics/carousel"
+  },
+  "climb": {
+   "name": "TFTClimb, guide des relances",
+   "url": "https://www.tftclimb.com/en/guides/tft-rolldown-guide"
+  },
+  "metabot": {
+   "name": "MetaBot, réserve de champions (set 19)",
+   "url": "https://metabot.gg/en/TFT/guides/tft-star-levels-champion-pool-explained"
+  },
+  "elbroc": {
+   "name": "ElbroC, regarder comme un Challenger",
+   "url": "https://elbroc.substack.com/p/how-to-scout-like-a-top-player-in-tft-65b63b93b273"
+  },
+  "tftips": {
+   "name": "TFTips, prochains adversaires (set 19)",
+   "url": "https://tftips.app/en/guides/scout-next-opponent"
+  },
+  "carrousel": {
+   "name": "Wiki officiel, carrousel",
+   "url": "https://wiki.leagueoflegends.com/en-us/TFT:Carousel"
+  },
+  "calcul": {
+   "name": "calculs de l'app avec les chances et la réserve du set 19",
+   "url": ""
+  },
+  "repartition": {
+   "name": "MetaBot, répartition des joueurs classés (comptage du 27 décembre 2026)",
+   "url": "https://metabot.gg/en/TFT/rank-distribution"
+  },
+  "mesures": {
+   "name": "MetaBot, mesures par rang (11,2 millions de parties classées, set 19)",
+   "url": "https://metabot.gg/en/TFT/rank-benchmarks"
+  },
+  "grimper": {
+   "name": "TFT Ninja, conseils pour grimper",
+   "url": "https://tft.ninja/guides/ranked/climbing-tips"
+  },
+  "lum": {
+   "name": "LUM, grimper en classé",
+   "url": "https://lum.gg/tft/guides/how-to-climb"
+  },
+  "erreurs": {
+   "name": "MetaBot, erreurs fréquentes",
+   "url": "https://metabot.gg/en/TFT/guides/common-tft-mistakes-to-avoid"
   }
  },
  "steps": [
   {
-   "name": "Comprendre le jeu",
-   "text": "À lire avant ta première partie."
+   "name": "Débutant",
+   "range": "De Fer à Or",
+   "text": "Apprendre les règles, construire une équipe solide et gérer son or."
   },
   {
-   "name": "Construire son équipe",
-   "text": "Pour savoir qui acheter, équiper et placer."
+   "name": "Intermédiaire",
+   "range": "De Platine à Diamant",
+   "text": "Regarder les autres, s'adapter et ne plus gaspiller."
   },
   {
-   "name": "Viser le top 4",
-   "text": "Pour prendre de meilleures décisions que les autres."
+   "name": "Expérimenté",
+   "range": "Maître et au-delà",
+   "text": "Lire le rythme de la partie et gêner les autres."
   }
  ],
+ "ranks": {
+  "date": "27 décembre 2026",
+  "players": 4059464,
+  "games": 11212791,
+  "list": [
+   {
+    "id": "fer",
+    "name": "Fer",
+    "tier": 0,
+    "share": 1.3,
+    "euw": 1.4,
+    "top": 100,
+    "stats": [
+     8.2,
+     16.3,
+     3.2,
+     1.12
+    ],
+    "aim": "Poser une équipe qui se bat vraiment.",
+    "stuck": "Tu découvres encore les règles. Les parties se perdent avec des objets jamais fabriqués, des places vides et des champions qui n'ont rien à voir entre eux.",
+    "todo": [
+     "Remplis toujours toutes tes places : ton niveau est ton nombre de champions.",
+     "Fabrique tes objets dès que tu as deux composants utiles, et donne-les à un seul champion de dégâts.",
+     "Garde les paires : deux copies identiques valent mieux que deux champions différents."
+    ],
+    "lessons": [
+     "partie",
+     "boutique",
+     "objets"
+    ],
+    "ready": [
+     "Tu ne finis plus un combat avec un composant inutilisé.",
+     "Tu as au moins deux champions à 2 étoiles à la fin de l'étape 2."
+    ],
+    "train": "objet"
+   },
+   {
+    "id": "bronze",
+    "name": "Bronze",
+    "tier": 0,
+    "share": 13.2,
+    "euw": 15.1,
+    "top": 98.7,
+    "stats": [
+     8.21,
+     15.9,
+     3.24,
+     1.14
+    ],
+    "aim": "Savoir ce que tu construis.",
+    "stuck": "Ton équipe se bat, mais elle change à chaque boutique. Tu achètes ce qui brille, et rien n'est jamais terminé.",
+    "todo": [
+     "Apprends **une seule** compo et rejoue-la. À ce rang, peu de joueurs te la disputeront.",
+     "Mets les tanks devant, les tireurs au fond.",
+     "N'achète plus un champion sans savoir s'il sert maintenant ou plus tard."
+    ],
+    "lessons": [
+     "traits",
+     "placement",
+     "boutique"
+    ],
+    "ready": [
+     "Tu sais dès l'étape 3 vers quelle compo tu vas.",
+     "Ton champion principal a trois objets avant l'étape 5."
+    ],
+    "train": "boutique"
+   },
+   {
+    "id": "argent",
+    "name": "Argent",
+    "tier": 0,
+    "share": 32.7,
+    "euw": 35.2,
+    "top": 85.4,
+    "stats": [
+     8.23,
+     15.2,
+     3.34,
+     1.19
+    ],
+    "aim": "Faire travailler ton or.",
+    "stuck": "Tu connais une compo, mais ton or part trop tôt, en deux relances par manche. Ou l'inverse : tu le gardes trop longtemps et tu es éliminé avec.",
+    "todo": [
+     "Atteins 50 PO, puis ne dépense que le surplus.",
+     "Ne relance jamais sans pouvoir dire ce que tu cherches.",
+     "Sous 40 PV, dépense : l'or ne sert plus à rien une fois éliminé."
+    ],
+    "lessons": [
+     "or",
+     "niveaux",
+     "plan"
+    ],
+    "ready": [
+     "Tu atteins 50 PO dans la plupart de tes parties.",
+     "Tu es niveau 8 pendant l'étape 4 quand tu joues une compo à champions de 4 PO."
+    ],
+    "train": "or"
+   },
+   {
+    "id": "or",
+    "name": "Or",
+    "tier": 0,
+    "share": 31.5,
+    "euw": 30.6,
+    "top": 52.7,
+    "stats": [
+     8.27,
+     13.7,
+     3.56,
+     1.22
+    ],
+    "aim": "Dépenser au bon moment.",
+    "stuck": "C'est le rang où l'écart avec le suivant est le plus grand sur l'or non dépensé : 13,7 PO en fin de partie en Or, 11,7 en Platine. Tu sais économiser, mais tu dépenses souvent une manche trop tard.",
+    "todo": [
+     "Prépare tes deux grands moments de dépense **avant** la partie : à quelle manche, à quel niveau.",
+     "Monte de niveau d'abord, relance ensuite.",
+     "Vise la 4e place quand la partie est mauvaise : éviter les 7e et 8e places fait plus progresser que quelques victoires."
+    ],
+    "lessons": [
+     "plan",
+     "niveaux",
+     "adversaires"
+    ],
+    "ready": [
+     "Tu finis rarement avec plus de 10 PO.",
+     "Tu peux dire à quelle manche tu as perdu tes trois dernières mauvaises parties."
+    ],
+    "train": "or"
+   },
+   {
+    "id": "platine",
+    "name": "Platine",
+    "tier": 1,
+    "share": 14.8,
+    "euw": 12.8,
+    "top": 21.2,
+    "stats": [
+     8.33,
+     11.7,
+     3.83,
+     1.15
+    ],
+    "aim": "Ne plus jouer dans ta bulle.",
+    "stuck": "Rejouer une seule compo ne suffit plus : à partir d'ici, d'autres joueurs veulent les mêmes champions que toi. Beaucoup restent bloqués parce qu'ils ne regardent que leur plateau.",
+    "todo": [
+     "Passe à deux ou trois compos, avec des objets différents.",
+     "Regarde les autres équipes à chaque étape, et toujours avant une grosse relance.",
+     "Si deux joueurs ont pris de l'avance sur ton champion, change de cible tôt."
+    ],
+    "lessons": [
+     "adversaires",
+     "x-relance",
+     "deblocage"
+    ],
+    "ready": [
+     "Tu sais, à l'étape 3, qui joue la même chose que toi.",
+     "Tu as fini dans les quatre premiers avec trois compos différentes."
+    ],
+    "train": "lecture"
+   },
+   {
+    "id": "emeraude",
+    "name": "Émeraude",
+    "tier": 1,
+    "share": 4.8,
+    "euw": 3.7,
+    "top": 6.3,
+    "stats": [
+     8.41,
+     10.6,
+     4.07,
+     1.04
+    ],
+    "aim": "Jouer ta partie, pas une fiche.",
+    "stuck": "Tu appliques bien les guides, mais tu suis le plan même quand la partie dit autre chose. Le meilleur augment en moyenne n'est pas toujours le meilleur pour **ton** équipe.",
+    "todo": [
+     "Choisis tes augments selon ton équipe, tes PV et tes objets, pas seulement selon leur classement.",
+     "Rends chaque PO utile : paliers d'intérêt, porteurs d'objets, séries.",
+     "Arrête la relance dès que l'équipe est stable."
+    ],
+    "lessons": [
+     "augments",
+     "x-or",
+     "x-objets"
+    ],
+    "ready": [
+     "Tu peux expliquer chaque augment choisi sans parler de sa moyenne.",
+     "Tu descends rarement sous 10 PO sans être en danger."
+    ],
+    "train": "augment"
+   },
+   {
+    "id": "diamant",
+    "name": "Diamant",
+    "tier": 1,
+    "share": 1.2,
+    "euw": 0.86,
+    "top": 1.6,
+    "stats": [
+     8.43,
+     9.9,
+     4.17,
+     0.97
+    ],
+    "aim": "Gagner les combats serrés.",
+    "stuck": "Tout le monde ici connaît les compos et les bons moments. La différence se fait sur les détails répétés à chaque manche, et entre Diamant IV et Diamant I le nombre de joueurs est encore divisé par neuf.",
+    "todo": [
+     "Place-toi contre les adversaires que tu peux affronter, dans les dernières secondes.",
+     "Compte tes vies et choisis ta sortie avant de commencer une série de défaites.",
+     "Relis une mauvaise partie par session, et corrige **une** erreur à la fois."
+    ],
+    "lessons": [
+     "x-series",
+     "progresser",
+     "x-placement"
+    ],
+    "ready": [
+     "Tu changes ton placement à presque chaque manche.",
+     "Tu repères la décision qui a coûté la partie, sans accuser la chance."
+    ],
+    "train": "placement"
+   },
+   {
+    "id": "maitre",
+    "name": "Maître et plus",
+    "tier": 2,
+    "share": 0.36,
+    "euw": 0.28,
+    "top": 0.36,
+    "stats": null,
+    "aim": "Accumuler les petits avantages.",
+    "stuck": "Ici, plus personne ne fait de grosse erreur. Tu gagnes des places en lisant le rythme de la partie, en gênant le joueur le plus fort et en ne gaspillant rien. Tu joues aussi souvent contre des joueurs que tu connais.",
+    "todo": [
+     "Adapte ta vitesse à celle des autres joueurs, à chaque étape.",
+     "Retire une copie ou un objet clé au joueur le plus dangereux quand cela ne te coûte presque rien.",
+     "Élargis ton jeu : objets, augments et compos libres décident, pas tes habitudes."
+    ],
+    "lessons": [
+     "x-tempo",
+     "x-bloquer",
+     "x-fin"
+    ],
+    "ready": [
+     "Tu sais pourquoi tu as fini 3e plutôt que 2e.",
+     "Tu coches presque tout le carnet d'optimisations."
+    ],
+    "train": "expert"
+   }
+  ],
+  "diag": [
+   {
+    "q": "Je finis souvent 7e ou 8e",
+    "a": "Ton début de partie est trop faible, ou tu dépenses trop tard.",
+    "l": [
+     "plan",
+     "x-series"
+    ]
+   },
+   {
+    "q": "Je finis souvent 5e ou 6e",
+    "a": "Il te manque une manche de survie. Regarde quand tu fais ta grosse relance.",
+    "l": [
+     "niveaux",
+     "x-relance"
+    ]
+   },
+   {
+    "q": "Je finis 4e, mais jamais 1er",
+    "a": "Ton équipe finale manque de puissance. Pense aux champions à 5 PO et aux derniers réglages.",
+    "l": [
+     "x-fin",
+     "x-objets"
+    ]
+   },
+   {
+    "q": "Je suis éliminé avec de l'or",
+    "a": "Tu comptes en PO au lieu de compter en vies.",
+    "l": [
+     "x-series",
+     "or"
+    ]
+   },
+   {
+    "q": "Je ne trouve jamais mes champions",
+    "a": "Tu cherches au mauvais niveau, ou d'autres les tiennent déjà.",
+    "l": [
+     "x-relance",
+     "adversaires"
+    ]
+   },
+   {
+    "q": "Je perds contre des équipes égales",
+    "a": "C'est souvent une question de placement.",
+    "l": [
+     "placement",
+     "x-placement"
+    ]
+   }
+  ],
+  "sources": [
+   "repartition",
+   "mesures",
+   "grimper",
+   "lum",
+   "erreurs"
+  ]
+ },
  "rules": {
   "xp": [
    [
@@ -211,7 +625,52 @@
    2,
    9,
    11
-  ]
+  ],
+  "rolldown": {
+   "gold": [
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "left": [
+    8,
+    6,
+    4,
+    2
+   ],
+   "rows": [
+    [
+     38,
+     61,
+     76,
+     85,
+     91
+    ],
+    [
+     30,
+     51,
+     66,
+     76,
+     83
+    ],
+    [
+     22,
+     39,
+     52,
+     62,
+     70
+    ],
+    [
+     12,
+     22,
+     31,
+     39,
+     46
+    ]
+   ]
+  }
  },
  "lessons": [
   {
@@ -448,7 +907,7 @@
        ],
        [
         "Série",
-        "1 PO pour une petite série, 2 PO à 5 de suite, 3 PO à partir de 6"
+        "1 PO à 3 ou 4 de suite, 2 PO à 5, 3 PO à partir de 6"
        ]
       ]
      }
@@ -457,7 +916,7 @@
      "h": "Les intérêts"
     },
     {
-     "p": "C'est l'or que tu as **avant** de recevoir ton revenu qui compte. Au-delà de 50 PO, tu ne gagnes rien de plus."
+     "p": "C'est l'or que tu as à la fin du combat, **avant** de recevoir ton revenu, qui compte. Au-delà de 50 PO, tu ne gagnes rien de plus."
     },
     {
      "w": "interest"
@@ -651,7 +1110,7 @@
   },
   {
    "id": "traits",
-   "step": 1,
+   "step": 0,
    "name": "Les traits et les rôles",
    "face": "DA_Mordekaiser19",
    "goal": "Assembler une équipe où chaque champion a une raison d'être là.",
@@ -752,7 +1211,7 @@
   },
   {
    "id": "objets",
-   "step": 1,
+   "step": 0,
    "name": "Les objets",
    "face": "DA_Garen19",
    "goal": "Savoir quoi fabriquer, pour qui, et à quel moment.",
@@ -874,7 +1333,7 @@
   },
   {
    "id": "placement",
-   "step": 1,
+   "step": 0,
    "name": "Le placement",
    "face": "DA_Vayne19",
    "goal": "Gagner des combats sans dépenser une seule pièce d'or.",
@@ -1001,196 +1460,8 @@
    "train": "placement"
   },
   {
-   "id": "augments",
-   "step": 1,
-   "name": "Les augments",
-   "face": "DA_Seraphine19_Indie",
-   "goal": "Choisir le bonus qui sert ta partie, pas celui qui a le plus beau nom.",
-   "blocks": [
-    {
-     "p": "Aux manches **2-1, 3-2 et 4-2**, tu choisis un augment parmi trois. Il reste actif jusqu'à la fin. Ils existent en trois niveaux de puissance : argent, or et prismatique. Tous les joueurs reçoivent le même niveau au même moment."
-    },
-    {
-     "w": "tiers"
-    },
-    {
-     "h": "Quatre familles"
-    },
-    {
-     "phases": [
-      "Économie : De l'or, de l'XP ou des relances. À prendre tôt, quand tu as beaucoup de PV et le temps d'en profiter.",
-      "Combat : Ton équipe devient plus forte tout de suite. À prendre quand tu es en danger, ou au dernier choix.",
-      "Objets : Des composants ou des objets. Utile dans presque toutes les parties.",
-      "Traits et champions : Très fort si tu joues déjà ce trait ou ce champion. Faible sinon."
-     ]
-    },
-    {
-     "h": "Trois questions pour choisir"
-    },
-    {
-     "ol": [
-      "Est-ce que je suis en danger ? Si oui, prends de la force maintenant.",
-      "Est-ce que ça aide la compo que je joue **déjà** ?",
-      "Combien de manches reste-t-il pour en profiter ?"
-     ]
-    },
-    {
-     "h": "Selon le moment"
-    },
-    {
-     "table": {
-      "head": [
-       "Choix",
-       "Ce qui marche bien"
-      ],
-      "rows": [
-       [
-        "2-1",
-        "Économie, objets, ou un trait que tu as déjà commencé"
-       ],
-       [
-        "3-2",
-        "Ce qui confirme ta direction"
-       ],
-       [
-        "4-2",
-        "De la force immédiate : il reste peu de temps"
-       ]
-      ]
-     }
-    },
-    {
-     "tip": "Chaque compo de l'app a ses augments conseillés, tout en bas de sa fiche. Repères-en deux ou trois avant de jouer."
-    }
-   ],
-   "recap": [
-    "Tôt : l'économie. Tard : la force.",
-    "Un augment de trait ne vaut rien si tu ne joues pas ce trait.",
-    "Trois augments par partie : 2-1, 3-2, 4-2."
-   ],
-   "quiz": [
-    {
-     "q": "Manche 4-2, il te reste 28 PV. Quel type d'augment prends-tu ?",
-     "a": [
-      "Un augment d'économie",
-      "Un augment de combat",
-      "Un augment pour un trait que tu ne joues pas"
-     ],
-     "ok": 1,
-     "why": "Tu dois survivre aux prochains combats. L'or gagné plus tard ne servira à rien si tu es éliminé."
-    },
-    {
-     "q": "Manche 2-1, 100 PV, aucune direction claire. Quel choix est solide ?",
-     "a": [
-      "De l'économie",
-      "Un augment réservé à un trait précis",
-      "Peu importe"
-     ],
-     "ok": 0,
-     "why": "Tu as du temps et des PV. L'or et l'XP restent utiles quelle que soit ta compo."
-    },
-    {
-     "q": "Ton adversaire peut-il avoir un prismatique pendant que tu as un argent, au même choix ?",
-     "a": [
-      "Oui, c'est tiré au sort par joueur",
-      "Non, le niveau est le même pour tous"
-     ],
-     "ok": 1,
-     "why": "Le niveau est commun à tous les joueurs. Seules les trois propositions changent."
-    }
-   ],
-   "sources": [
-    "augment",
-    "tables"
-   ],
-   "train": "augment"
-  },
-  {
-   "id": "deblocage",
-   "step": 2,
-   "name": "Les champions à débloquer",
-   "face": "DA_BaronNashor19",
-   "goal": "Profiter de la mécanique propre au set 19.",
-   "blocks": [
-    {
-     "p": "Dans ce set, une partie des champions n'apparaît pas en boutique au départ. Il faut remplir une condition pendant la partie pour les débloquer."
-    },
-    {
-     "h": "Comment ça marche"
-    },
-    {
-     "ol": [
-      "Le jeu affiche la condition de chaque champion verrouillé.",
-      "Tu la remplis : équiper un champion, monter des étoiles dans un trait, atteindre un niveau.",
-      "Il apparaît dans la case **la plus à droite** de ta prochaine boutique.",
-      "Ensuite, tu peux le retrouver en relançant, comme les autres."
-     ]
-    },
-    {
-     "w": "unlock"
-    },
-    {
-     "h": "Ce que les règles cachent"
-    },
-    {
-     "l": [
-      "La réserve reste commune : si un autre joueur débloque le même champion, vous piochez dans les mêmes copies.",
-      "Si tu n'en gardes aucune copie, il apparaît de moins en moins souvent, jusqu'à 20 % de sa fréquence normale. En acheter une le ramène à la normale.",
-      "À 4 et 5 PO, si peu de joueurs l'ont débloqué, il devient plus rare après ta 3e copie. Viser 3 étoiles reste donc très difficile."
-     ]
-    },
-    {
-     "h": "Faut-il courir après un déblocage ?"
-    },
-    {
-     "do": [
-      "Quand la condition arrive naturellement avec ta compo.",
-      "Quand ce champion est dans ton plateau final."
-     ],
-     "dont": [
-      "Affaiblir ton équipe plusieurs manches pour un champion que tu ne joueras pas.",
-      "Garder un objet sur le mauvais porteur trop longtemps."
-     ]
-    },
-    {
-     "tip": "Les conditions changent parfois d'un patch à l'autre, et les sites ne sont pas tous d'accord. Fie-toi à celle qui s'affiche en jeu."
-    }
-   ],
-   "recap": [
-    "Condition remplie : le champion arrive dans la case de droite de la prochaine boutique.",
-    "Achète une copie si tu veux continuer à le voir.",
-    "Ne casse pas ton équipe pour un déblocage."
-   ],
-   "quiz": [
-    {
-     "q": "Tu viens de débloquer un champion. Où apparaît-il ?",
-     "a": [
-      "Sur ton banc",
-      "Dans la case de droite de ta prochaine boutique",
-      "Au prochain carrousel"
-     ],
-     "ok": 1,
-     "why": "Il occupe la case la plus à droite de la prochaine boutique, gratuite ou relancée."
-    },
-    {
-     "q": "Tu l'ignores plusieurs fois. Que se passe-t-il ?",
-     "a": [
-      "Il se verrouille à nouveau",
-      "Il apparaît moins souvent",
-      "Rien"
-     ],
-     "ok": 1,
-     "why": "Le jeu évite d'encombrer ta boutique. Sa fréquence peut descendre à 20 % de la normale, jusqu'à ce que tu en achètes un."
-    }
-   ],
-   "sources": [
-    "p191",
-    "tables"
-   ]
-  },
-  {
    "id": "plan",
-   "step": 2,
+   "step": 0,
    "name": "Le plan d'une partie entière",
    "face": "DA_Jhin19",
    "goal": "Avoir un objectif clair au début, au milieu et à la fin.",
@@ -1311,7 +1582,7 @@
   },
   {
    "id": "adversaires",
-   "step": 2,
+   "step": 1,
    "name": "Regarder les adversaires",
    "face": "DA_Evelynn19",
    "goal": "Utiliser les informations que le jeu te donne gratuitement.",
@@ -1398,8 +1669,196 @@
    "train": "lecture"
   },
   {
+   "id": "augments",
+   "step": 1,
+   "name": "Les augments",
+   "face": "DA_Seraphine19_Indie",
+   "goal": "Choisir le bonus qui sert ta partie, pas celui qui a le plus beau nom.",
+   "blocks": [
+    {
+     "p": "Aux manches **2-1, 3-2 et 4-2**, tu choisis un augment parmi trois. Il reste actif jusqu'à la fin. Ils existent en trois niveaux de puissance : argent, or et prismatique. Tous les joueurs reçoivent le même niveau au même moment."
+    },
+    {
+     "w": "tiers"
+    },
+    {
+     "h": "Quatre familles"
+    },
+    {
+     "phases": [
+      "Économie : De l'or, de l'XP ou des relances. À prendre tôt, quand tu as beaucoup de PV et le temps d'en profiter.",
+      "Combat : Ton équipe devient plus forte tout de suite. À prendre quand tu es en danger, ou au dernier choix.",
+      "Objets : Des composants ou des objets. Utile dans presque toutes les parties.",
+      "Traits et champions : Très fort si tu joues déjà ce trait ou ce champion. Faible sinon."
+     ]
+    },
+    {
+     "h": "Trois questions pour choisir"
+    },
+    {
+     "ol": [
+      "Est-ce que je suis en danger ? Si oui, prends de la force maintenant.",
+      "Est-ce que ça aide la compo que je joue **déjà** ?",
+      "Combien de manches reste-t-il pour en profiter ?"
+     ]
+    },
+    {
+     "h": "Selon le moment"
+    },
+    {
+     "table": {
+      "head": [
+       "Choix",
+       "Ce qui marche bien"
+      ],
+      "rows": [
+       [
+        "2-1",
+        "Économie, objets, ou un trait que tu as déjà commencé"
+       ],
+       [
+        "3-2",
+        "Ce qui confirme ta direction"
+       ],
+       [
+        "4-2",
+        "De la force immédiate : il reste peu de temps"
+       ]
+      ]
+     }
+    },
+    {
+     "tip": "Chaque compo de l'app a ses augments conseillés, tout en bas de sa fiche. Repères-en deux ou trois avant de jouer."
+    }
+   ],
+   "recap": [
+    "Tôt : l'économie. Tard : la force.",
+    "Un augment de trait ne vaut rien si tu ne joues pas ce trait.",
+    "Trois augments par partie : 2-1, 3-2, 4-2."
+   ],
+   "quiz": [
+    {
+     "q": "Manche 4-2, il te reste 28 PV. Quel type d'augment prends-tu ?",
+     "a": [
+      "Un augment d'économie",
+      "Un augment de combat",
+      "Un augment pour un trait que tu ne joues pas"
+     ],
+     "ok": 1,
+     "why": "Tu dois survivre aux prochains combats. L'or gagné plus tard ne servira à rien si tu es éliminé."
+    },
+    {
+     "q": "Manche 2-1, 100 PV, aucune direction claire. Quel choix est solide ?",
+     "a": [
+      "De l'économie",
+      "Un augment réservé à un trait précis",
+      "Peu importe"
+     ],
+     "ok": 0,
+     "why": "Tu as du temps et des PV. L'or et l'XP restent utiles quelle que soit ta compo."
+    },
+    {
+     "q": "Ton adversaire peut-il avoir un prismatique pendant que tu as un argent, au même choix ?",
+     "a": [
+      "Oui, c'est tiré au sort par joueur",
+      "Non, le niveau est le même pour tous"
+     ],
+     "ok": 1,
+     "why": "Le niveau est commun à tous les joueurs. Seules les trois propositions changent."
+    }
+   ],
+   "sources": [
+    "augment",
+    "tables"
+   ],
+   "train": "augment"
+  },
+  {
+   "id": "deblocage",
+   "step": 1,
+   "name": "Les champions à débloquer",
+   "face": "DA_BaronNashor19",
+   "goal": "Profiter de la mécanique propre au set 19.",
+   "blocks": [
+    {
+     "p": "Dans ce set, une partie des champions n'apparaît pas en boutique au départ. Il faut remplir une condition pendant la partie pour les débloquer."
+    },
+    {
+     "h": "Comment ça marche"
+    },
+    {
+     "ol": [
+      "Le jeu affiche la condition de chaque champion verrouillé.",
+      "Tu la remplis : équiper un champion, monter des étoiles dans un trait, atteindre un niveau.",
+      "Il apparaît dans la case **la plus à droite** de ta prochaine boutique.",
+      "Ensuite, tu peux le retrouver en relançant, comme les autres."
+     ]
+    },
+    {
+     "w": "unlock"
+    },
+    {
+     "h": "Ce que les règles cachent"
+    },
+    {
+     "l": [
+      "La réserve reste commune : si un autre joueur débloque le même champion, vous piochez dans les mêmes copies.",
+      "Si tu n'en gardes aucune copie, il apparaît de moins en moins souvent, jusqu'à 20 % de sa fréquence normale. En acheter une le ramène à la normale.",
+      "À 4 et 5 PO, si peu de joueurs l'ont débloqué, il devient plus rare après ta 3e copie. Viser 3 étoiles reste donc très difficile."
+     ]
+    },
+    {
+     "h": "Faut-il courir après un déblocage ?"
+    },
+    {
+     "do": [
+      "Quand la condition arrive naturellement avec ta compo.",
+      "Quand ce champion est dans ton plateau final."
+     ],
+     "dont": [
+      "Affaiblir ton équipe plusieurs manches pour un champion que tu ne joueras pas.",
+      "Garder un objet sur le mauvais porteur trop longtemps."
+     ]
+    },
+    {
+     "tip": "Les conditions changent parfois d'un patch à l'autre, et les sites ne sont pas tous d'accord. Fie-toi à celle qui s'affiche en jeu."
+    }
+   ],
+   "recap": [
+    "Condition remplie : le champion arrive dans la case de droite de la prochaine boutique.",
+    "Achète une copie si tu veux continuer à le voir.",
+    "Ne casse pas ton équipe pour un déblocage."
+   ],
+   "quiz": [
+    {
+     "q": "Tu viens de débloquer un champion. Où apparaît-il ?",
+     "a": [
+      "Sur ton banc",
+      "Dans la case de droite de ta prochaine boutique",
+      "Au prochain carrousel"
+     ],
+     "ok": 1,
+     "why": "Il occupe la case la plus à droite de la prochaine boutique, gratuite ou relancée."
+    },
+    {
+     "q": "Tu l'ignores plusieurs fois. Que se passe-t-il ?",
+     "a": [
+      "Il se verrouille à nouveau",
+      "Il apparaît moins souvent",
+      "Rien"
+     ],
+     "ok": 1,
+     "why": "Le jeu évite d'encombrer ta boutique. Sa fréquence peut descendre à 20 % de la normale, jusqu'à ce que tu en achètes un."
+    }
+   ],
+   "sources": [
+    "p191",
+    "tables"
+   ]
+  },
+  {
    "id": "progresser",
-   "step": 2,
+   "step": 1,
    "name": "Progresser après chaque partie",
    "face": "DA_Sona19",
    "goal": "Transformer une défaite en leçon, en deux minutes.",
@@ -1508,8 +1967,1342 @@
     "niveaux"
    ],
    "train": "tout"
+  },
+  {
+   "id": "x-or",
+   "step": 1,
+   "name": "Gratter chaque PO",
+   "face": "DA_Draven19",
+   "goal": "Gagner 10 à 20 PO par partie sans jouer moins fort.",
+   "blocks": [
+    {
+     "p": "Une PO gagnée ici ou là ne change rien. Dix ou quinze sur une partie, c'est cinq à sept relances de plus au moment décisif."
+    },
+    {
+     "h": "Finir la manche sur un palier"
+    },
+    {
+     "p": "Les intérêts se calculent sur l'or que tu as à la **fin du combat**. Tu as donc tout le combat pour ajuster."
+    },
+    {
+     "l": [
+      "À 48 PO, vends un champion 1 étoile à 2 PO : il est remboursé en entier, et tu touches 5 PO d'intérêts au lieu de 4.",
+      "Ne le fais pas avec une paire utile à la manche suivante : la retrouver coûterait plus cher.",
+      "Ramasse les orbes avant la fin du combat : l'or qu'elles donnent peut te faire passer un palier."
+     ]
+    },
+    {
+     "tip": "Un palier manqué à la manche 2-5 n'est pas une perte de 1 PO. C'est 1 PO à chaque manche, jusqu'à ce que tu l'aies rattrapé."
+    },
+    {
+     "h": "Ce que coûte vraiment chaque geste"
+    },
+    {
+     "table": {
+      "head": [
+       "Geste",
+       "Coût réel"
+      ],
+      "rows": [
+       [
+        "Garder un 1 étoile sur le banc",
+        "0 PO, sauf s'il te fait passer sous une dizaine"
+       ],
+       [
+        "Mettre un champion à 1 PO en 2 étoiles, puis le vendre",
+        "0 PO : il est remboursé en entier"
+       ],
+       [
+        "Vendre un 2 étoiles à 2 PO ou plus",
+        "1 PO de perte"
+       ],
+       [
+        "Verrouiller la boutique",
+        "2 PO : tu renonces à une boutique gratuite"
+       ],
+       [
+        "Attendre une manche avant de monter de niveau",
+        "2 XP arrivent gratuitement, soit 2 PO d'XP"
+       ],
+       [
+        "Garder 60 PO au lieu de 50",
+        "10 PO qui dorment, sans intérêt en plus"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Les boutiques gratuites comptent aussi"
+    },
+    {
+     "p": "Les boutiques gratuites de l'étape 2 valent environ 10 PO de relances. Achète les paires solides dès qu'elles passent : un 1 étoile se revend au même prix."
+    },
+    {
+     "p": "D'après le wiki officiel, un champion que tu n'achètes pas ne revient pas dans la boutique juste après. Si tu hésites sur une copie utile, prends-la avant de relancer."
+    },
+    {
+     "h": "L'argent ne fait pas l'argent"
+    },
+    {
+     "p": "Les intérêts plafonnent à 5 PO. Gagner rapporte 1 PO par combat, jusqu'à 3 PO de série, et garde tes PV. Descendre d'un palier pour rester en série est donc souvent rentable."
+    },
+    {
+     "tip": "Une exception dans ce set : la quête d'[[champion:DA_Illaoi19]] avance plus vite avec ton or, jusqu'à 70 PO. Avec elle, dépasser 50 PO sert à quelque chose."
+    }
+   ],
+   "recap": [
+    "Vérifie ta dizaine pendant le combat, pas après.",
+    "Un 1 étoile ne coûte rien à garder ni à vendre.",
+    "Au-dessus de 50 PO, chaque PO doit travailler."
+   ],
+   "quiz": [
+    {
+     "q": "Le combat est en cours. Tu as 39 PO et un 1 étoile inutile à 1 PO sur le banc. Que fais-tu ?",
+     "a": [
+      "Je le garde",
+      "Je le vends maintenant",
+      "Je le vends à la manche suivante"
+     ],
+     "ok": 1,
+     "why": "Il est remboursé en entier : tu passes à 40 PO et tu gagnes 1 PO d'intérêt. Après le calcul, ce serait trop tard."
+    },
+    {
+     "q": "Combien perds-tu en revendant un champion à 1 PO monté à 2 étoiles ?",
+     "a": [
+      "0 PO",
+      "1 PO",
+      "2 PO"
+     ],
+     "ok": 0,
+     "why": "Les champions à 1 PO sont toujours remboursés en entier. C'est pour ça qu'ils font d'excellents porteurs d'objets provisoires."
+    },
+    {
+     "q": "Quand verrouiller la boutique est-il rentable ?",
+     "a": [
+      "Dès qu'un champion me plaît",
+      "Quand elle contient une copie importante que je ne peux pas payer",
+      "Jamais"
+     ],
+     "ok": 1,
+     "why": "Verrouiller fait perdre une boutique gratuite. Il faut que son contenu vaille plus que 2 PO de relance."
+    }
+   ],
+   "sources": [
+    "ninja-eco",
+    "ninja-boucle",
+    "ninja-niveau8",
+    "champion"
+   ],
+   "train": "expert"
+  },
+  {
+   "id": "x-relance",
+   "step": 1,
+   "name": "Réussir sa grosse relance",
+   "face": "DA_Gwen19",
+   "goal": "Trouver plus avec le même or, et t'arrêter au bon moment.",
+   "blocks": [
+    {
+     "p": "La grosse relance dure 30 secondes et décide souvent de la partie. Presque tout se joue **avant** la première relance."
+    },
+    {
+     "h": "Avant de relancer"
+    },
+    {
+     "ol": [
+      "Compte tes copies sur les plateaux **et les bancs** des autres.",
+      "Choisis trois cibles : ton champion principal, ton tank principal et un plan B.",
+      "Vide ton banc : il te faut des places libres.",
+      "Monte de niveau **d'abord**, relance ensuite. Jamais l'inverse.",
+      "Commence dès le début de la manche, pour garder du temps pour placer."
+     ]
+    },
+    {
+     "h": "Tes chances de trouver une copie"
+    },
+    {
+     "w": "rolldown"
+    },
+    {
+     "p": "Au niveau 7, les mêmes 30 PO ne donnent que 38 % de chances au lieu de 76 %. Attendre le niveau 8 double la valeur de ton or."
+    },
+    {
+     "h": "Combien garder"
+    },
+    {
+     "table": {
+      "head": [
+       "Situation",
+       "Descends jusqu'à"
+      ],
+      "rows": [
+       [
+        "Compo à relances, étape 3",
+        "32 PO : tu reviens à 50 en deux manches"
+       ],
+       [
+        "Niveau 8, manches 4-1 ou 4-2",
+        "Environ 10 PO : tu gardes un palier"
+       ],
+       [
+        "Plus que deux vies",
+        "0 PO : l'or ne sert plus si tu es éliminé"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Au niveau 8, il faut au moins 35 PO **après** être monté de niveau. En dessous, tu risques de t'arrêter juste avant de trouver. Attends plutôt la 4-5 si tes PV le permettent."
+    },
+    {
+     "h": "Pendant la relance"
+    },
+    {
+     "do": [
+      "Acheter toutes les paires utiles et trier à la fin.",
+      "Poser les champions trouvés au fur et à mesure.",
+      "T'arrêter quand tes trois pièces clés ont 2 étoiles.",
+      "Relancer dès la 4-1 si ton champion est disputé : le premier arrivé vide la réserve."
+     ],
+     "dont": [
+      "Relancer « pour voir », sans cible.",
+      "Continuer pour gagner de 5 champions au lieu de 2.",
+      "Insister après 40 PO sans une seule copie : regarde qui les tient."
+     ]
+    },
+    {
+     "h": "Une fausse bonne idée"
+    },
+    {
+     "p": "On entend souvent qu'il faut garder les autres champions à 4 PO pour « amincir » la réserve. Calcul fait, tenir 6 copies inutiles fait passer tes chances de 76 % à 77 %, et bloque 24 PO. Fais-le pour gêner quelqu'un, pas pour tes chances."
+    },
+    {
+     "h": "Le bon moment que personne ne regarde"
+    },
+    {
+     "p": "Quand un joueur est éliminé, **toutes** ses copies retournent dans la réserve. S'il tenait 3 ou 4 copies de ton champion, la manche suivante est la meilleure pour relancer."
+    }
+   ],
+   "recap": [
+    "Regarder, vider le banc, monter de niveau, puis relancer.",
+    "Au moins 35 PO après le passage au niveau 8.",
+    "Trois pièces clés à 2 étoiles : stop."
+   ],
+   "quiz": [
+    {
+     "q": "Manche 4-1, niveau 7, 56 PO. Il te manque 12 XP pour le niveau 8 et tu cherches un champion à 4 PO. Que fais-tu ?",
+     "a": [
+      "Je relance 20 PO, puis je monte",
+      "Je monte, puis je relance avec les 44 PO restantes",
+      "Je garde tout"
+     ],
+     "ok": 1,
+     "why": "Au niveau 8, chaque relance a trois fois plus de chances de montrer un champion à 4 PO. Et 44 PO, c'est plus que le minimum de 35."
+    },
+    {
+     "q": "Le joueur éliminé à l'instant tenait 4 copies de ton champion. Que faire ?",
+     "a": [
+      "Rien, elles sont perdues",
+      "Relancer bientôt : elles sont de retour dans la réserve",
+      "Changer de compo"
+     ],
+     "ok": 1,
+     "why": "Les copies d'un joueur éliminé retournent aussitôt dans la réserve commune."
+    },
+    {
+     "q": "Ton carry, ton tank et ton second champion ont 2 étoiles. Il te reste 24 PO. Que fais-tu ?",
+     "a": [
+      "Je relance jusqu'à 0",
+      "J'arrête et je garde mon or",
+      "Je vends le tank"
+     ],
+     "ok": 1,
+     "why": "Ton équipe est stable. Ces 24 PO rapportent des intérêts et préparent le niveau 9."
+    }
+   ],
+   "sources": [
+    "climb",
+    "ninja-niveau8",
+    "ninja-reserve",
+    "metabot",
+    "calcul"
+   ],
+   "train": "expert"
+  },
+  {
+   "id": "x-series",
+   "step": 1,
+   "name": "Échanger des PV contre de l'or",
+   "face": "DA_AkaliKDA19",
+   "goal": "Savoir ce que rapporte une série, et quand l'arrêter.",
+   "blocks": [
+    {
+     "p": "Tes PV sont une monnaie. Bien les dépenser, c'est perdre tôt et de peu. Mal les dépenser, c'est alterner victoires et défaites jusqu'à l'étape 4."
+    },
+    {
+     "h": "Le vrai prix d'une série cassée"
+    },
+    {
+     "table": {
+      "head": [
+       "Situation",
+       "Série gardée",
+       "Série cassée au premier combat"
+      ],
+      "rows": [
+       [
+        "Tu as 6 victoires de suite, et tu joues 6 combats de plus",
+        "18 PO de série",
+        "4 PO de série, même en gagnant les 5 suivants"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Une série paie 1 PO à 3 ou 4 de suite, 2 PO à 5, puis 3 PO à partir de 6. Elle paie **aussi** pendant les manches de monstres."
+    },
+    {
+     "p": "Avec une série de 5 ou 6, dépenser 4 PO d'XP pour garder l'avantage est donc un bon achat, même si tu perds 1 PO d'intérêt."
+    },
+    {
+     "h": "Perdre exprès, mais proprement"
+    },
+    {
+     "do": [
+      "Décider dès la fin de l'étape 1 ou le début de l'étape 2.",
+      "Garder quelques champions capables de tuer : chaque ennemi éliminé te rend 1 PV.",
+      "Repérer les adversaires plus faibles que toi : une victoire par accident casse la série.",
+      "Fixer ta sortie : 3-2 pour une compo à relances, 4-1 ou 4-2 pour une compo à 4 PO."
+     ],
+     "dont": [
+      "Laisser le plateau vide : tu prends le maximum de dégâts.",
+      "Continuer sous 40 PV.",
+      "Perdre à l'étape 3 comme à l'étape 2 : la perte de base passe de 2 à 6 PV."
+     ]
+    },
+    {
+     "h": "Ce que coûte une défaite habituelle"
+    },
+    {
+     "table": {
+      "head": [
+       "Étape",
+       "PV perdus",
+       "Défaites possibles avec 60 PV"
+      ],
+      "rows": [
+       [
+        "2",
+        "2 à 8",
+        "Au moins 7"
+       ],
+       [
+        "3",
+        "10 à 13",
+        "4 à 5"
+       ],
+       [
+        "4",
+        "12 à 15",
+        "3 à 4"
+       ],
+       [
+        "5",
+        "16 à 19",
+        "3"
+       ],
+       [
+        "6",
+        "19 à 22",
+        "2 à 3"
+       ]
+      ]
+     }
+    },
+    {
+     "tip": "Compte en **vies**, pas en PV. À 40 PV à l'étape 5, il te reste deux défaites. La troisième t'élimine."
+    },
+    {
+     "h": "Le bonus caché : le carrousel"
+    },
+    {
+     "p": "Les joueurs passent par deux, en commençant par ceux qui ont le moins de PV. Une série de défaites à l'étape 2 te donne donc aussi le meilleur choix en 2-4 et souvent en 3-4."
+    }
+   ],
+   "recap": [
+    "Une série de 6 vaut 3 PO par manche, monstres compris.",
+    "Une série de défaites sans sortie prévue mène à la 8e place.",
+    "Compte tes vies restantes à chaque étape."
+   ],
+   "quiz": [
+    {
+     "q": "Tu as gagné 6 combats de suite et la prochaine manche est contre des monstres. Que touches-tu ?",
+     "a": [
+      "Aucun bonus de série",
+      "3 PO de série",
+      "1 PO de série"
+     ],
+     "ok": 1,
+     "why": "La série reste active pendant les manches de monstres et continue de payer."
+    },
+    {
+     "q": "Tu perds exprès à l'étape 2. Pourquoi garder deux champions qui font des dégâts ?",
+     "a": [
+      "Pour gagner par surprise",
+      "Pour réduire le nombre de survivants ennemis",
+      "Pour les vendre plus cher"
+     ],
+     "ok": 1,
+     "why": "Chaque ennemi encore debout coûte 1 PV. Tuer 3 champions par défaite, sur 5 défaites, économise 15 PV."
+    },
+    {
+     "q": "35 PV à la manche 4-2, en série de défaites. Que fais-tu ?",
+     "a": [
+      "Je continue jusqu'en 5-1",
+      "Je dépense maintenant pour me stabiliser",
+      "Je vends mon équipe"
+     ],
+     "ok": 1,
+     "why": "Une défaite coûte 12 à 15 PV à l'étape 4 : il te reste deux vies. C'est la sortie."
+    }
+   ],
+   "sources": [
+    "ninja-serie",
+    "ninja-victoires",
+    "ninja-degats",
+    "elbroc"
+   ],
+   "train": "expert"
+  },
+  {
+   "id": "x-objets",
+   "step": 1,
+   "name": "Optimiser ses objets",
+   "face": "DA_Galio19",
+   "goal": "Faire plus avec les mêmes composants.",
+   "blocks": [
+    {
+     "h": "Un tank, trois ingrédients"
+    },
+    {
+     "p": "La solidité d'un tank, c'est ses **PV**, multipliés par ses **résistances**, multipliés par sa **durabilité**. Empiler un seul ingrédient est toujours moins bon que mélanger."
+    },
+    {
+     "l": [
+      "1 000 PV et 100 d'armure encaissent 2 000 dégâts physiques. Chaque tranche de 100 ajoute encore 1 000.",
+      "La scission enlève 30 % : un tank à 100 d'armure en perd 30, un tank à 300 en perd 90.",
+      "Deux sources de 10 % de durabilité réduisent les dégâts de 19 %, pas de 20 %."
+     ]
+    },
+    {
+     "table": {
+      "head": [
+       "Son trait lui donne déjà",
+       "Ajoute plutôt"
+      ],
+      "rows": [
+       [
+        "Des PV",
+        "[[objet:DA_GargoyleStoneplate]] ou [[objet:DA_SteadfastHeart]]"
+       ],
+       [
+        "Des résistances",
+        "[[objet:DA_WarmogsArmor]] ou [[objet:DA_SteadfastHeart]]"
+       ],
+       [
+        "De la durabilité",
+        "[[objet:DA_WarmogsArmor]] ou [[objet:DA_GargoyleStoneplate]]"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Deux effets à avoir dans chaque partie"
+    },
+    {
+     "p": "Vise-les à l'étape 4, au plus tard à l'étape 5. **Un seul exemplaire de chaque suffit** : le deuxième est presque perdu."
+    },
+    {
+     "l": [
+      "**Scission** : [[objet:DA_LastWhisper]] ou [[objet:DA_Evenshroud]] si ton équipe est physique, [[objet:DA_VoidStaff]] ou [[objet:DA_IonicSpark]] si elle est magique.",
+      "**Hémorragie** : [[objet:DA_Morellonomicon]], [[objet:DA_SunfireCape]] ou [[objet:DA_RedBuff]].",
+      "Quand tu as des objets en trop, déplace ces effets sur un second champion : ton champion principal garde trois objets de dégâts."
+     ]
+    },
+    {
+     "h": "Bouger des objets pour presque rien"
+    },
+    {
+     "l": [
+      "Un porteur provisoire à **1 PO** se revend sans perte, même à 2 étoiles.",
+      "Un porteur à 2 PO ou plus coûte 1 PO à la revente s'il a 2 étoiles.",
+      "Quand trois copies fusionnent avec plus de 3 objets au total, les objets en trop reviennent dans ton inventaire."
+     ]
+    },
+    {
+     "h": "Les pièges"
+    },
+    {
+     "dont": [
+      "Laisser un composant sur deux copies du même champion : à la fusion, ils se combinent en un objet que tu n'as pas choisi.",
+      "Répartir quatre objets sur l'arrière et deux sur le tank : tout est à moitié prêt.",
+      "Garder des composants à l'étape 2 : un objet fabriqué tôt sert à tous les combats suivants."
+     ],
+     "do": [
+      "Fabriquer en plein combat si besoin : c'est possible, et l'adversaire ne l'a pas vu avant.",
+      "Noter tes composants avant le carrousel, avec un 2e et un 3e choix.",
+      "Si ta compo demande 4 fois le même composant, prévoir d'en prendre un au carrousel."
+     ]
+    },
+    {
+     "tip": "Avant chaque objet, une seule question : est-ce qu'il m'aide à tuer leur tank principal, ou à garder le mien en vie ? Si c'est non, réfléchis encore."
+    }
+   ],
+   "recap": [
+    "Mélange PV, résistances et durabilité.",
+    "Une scission et une hémorragie, un seul exemplaire de chaque.",
+    "Le meilleur porteur provisoire coûte 1 PO."
+   ],
+   "quiz": [
+    {
+     "q": "Ton tank a déjà une Armure de Warmog et beaucoup de PV. Quel objet ajoute le plus de solidité ?",
+     "a": [
+      "Une deuxième Armure de Warmog",
+      "Un Lithoplastron de gargouille",
+      "Une Lame d'infini"
+     ],
+     "ok": 1,
+     "why": "Les résistances multiplient les PV déjà présents. Empiler les PV apporte moins."
+    },
+    {
+     "q": "Ton équipe a déjà un Morellonomicon. Que vaut un Buff rouge pour l'hémorragie ?",
+     "a": [
+      "Elle passe à 66 %",
+      "Presque rien de plus",
+      "Elle soigne ton équipe"
+     ],
+     "ok": 1,
+     "why": "Un seul porteur suffit. Utilise plutôt ces composants pour des dégâts ou pour ton tank."
+    },
+    {
+     "q": "Deux Garen 1 étoile portent chacun une Ceinture du géant. Tu achètes le troisième. Que se passe-t-il ?",
+     "a": [
+      "Les ceintures reviennent au banc",
+      "Elles deviennent une Armure de Warmog",
+      "L'une disparaît"
+     ],
+     "ok": 1,
+     "why": "À la fusion, deux composants portés par des copies se combinent tout seuls. Pratique si c'est voulu, coûteux sinon."
+    }
+   ],
+   "sources": [
+    "ninja-tank",
+    "ninja-utile",
+    "objet",
+    "jeu"
+   ],
+   "train": "expert"
+  },
+  {
+   "id": "x-tempo",
+   "step": 2,
+   "name": "Lire le rythme de la partie",
+   "face": "DA_Yone19",
+   "goal": "Savoir quand accélérer et quand économiser, en regardant les autres.",
+   "blocks": [
+    {
+     "p": "Une même décision est excellente dans une partie et mauvaise dans une autre. Tout dépend de la vitesse à laquelle les sept autres deviennent forts."
+    },
+    {
+     "h": "Partie rapide ou lente ?"
+    },
+    {
+     "table": {
+      "head": [
+       "Indice",
+       "Partie rapide",
+       "Partie lente"
+      ],
+      "rows": [
+       [
+        "PV avant l'étape 4",
+        "Plusieurs joueurs sous 50",
+        "Presque tous au-dessus de 70"
+       ],
+       [
+        "Niveaux",
+        "Des niveaux 7 pendant l'étape 3",
+        "Tout le monde au niveau habituel"
+       ],
+       [
+        "Or des autres",
+        "Souvent sous 20 PO",
+        "Plusieurs à 50 PO et plus"
+       ],
+       [
+        "Éliminations",
+        "Une avant la 5-1",
+        "Aucune avant la 5-1"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Ce que ça change pour toi"
+    },
+    {
+     "phases": [
+      "Partie rapide : Survis. Monte au niveau 8 et relance en 4-1 ou 4-2, même avec un peu moins d'or. Évite les relances lentes. Fabrique tes objets tout de suite.",
+      "Partie lente : Profite. Garde tes intérêts, attends le bon niveau pour relancer, vise le niveau 9. Tu peux attendre un meilleur objet."
+     ]
+    },
+    {
+     "h": "Regarder sans perdre de temps"
+    },
+    {
+     "l": [
+      "**Sans rien cliquer** : la liste des joueurs annonce les passages de niveau et les 2 ou 3 étoiles des autres. Garde un œil dessus pendant que tu joues.",
+      "**Pendant le carrousel** : ton plateau est bloqué, c'est le moment idéal pour faire le tour des équipes.",
+      "**Après chaque augment et chaque manche de monstres** : c'est là que les autres changent de plan.",
+      "**Avant ta grosse relance** : compte les copies."
+     ]
+    },
+    {
+     "h": "Deviner la compo d'un adversaire"
+    },
+    {
+     "p": "Les traits affichés trompent souvent : les bons joueurs posent des champions de passage. Regarde plutôt, dans l'ordre, ses **objets terminés**, ses **augments**, puis son **banc**."
+    },
+    {
+     "h": "Un exemple de décision"
+    },
+    {
+     "p": "Manche 3-2, équipe moyenne, trois paires. Si les autres relancent, dépense 10 à 20 PO pour suivre. S'ils économisent tous avec des équipes faibles, garde ton or : tu ne risques pas de grosse défaite."
+    },
+    {
+     "tip": "Regarde l'or du joueur le plus dangereux. À 0 PO, il a déjà montré sa force. À 50 PO au niveau 7, il va bientôt devenir bien plus fort."
+    }
+   ],
+   "recap": [
+    "Compare-toi aux autres, pas à un plan idéal.",
+    "Partie rapide : stabilise tôt. Partie lente : économise.",
+    "Objets, augments, banc : c'est là que se lit une compo."
+   ],
+   "quiz": [
+    {
+     "q": "Étape 3 : trois joueurs sont sous 50 PV et deux sont déjà niveau 7. Que fais-tu ?",
+     "a": [
+      "J'économise jusqu'à la 4-5",
+      "Je stabilise mon équipe plus tôt que prévu",
+      "Je ne change rien"
+     ],
+     "ok": 1,
+     "why": "La partie est rapide : attendre te coûterait plus de 10 PV par défaite."
+    },
+    {
+     "q": "Quel est le meilleur moment pour regarder toutes les équipes sans rien sacrifier ?",
+     "a": [
+      "Pendant ma grosse relance",
+      "Pendant le carrousel",
+      "Juste avant le combat"
+     ],
+     "ok": 1,
+     "why": "Tu ne peux rien faire sur ton plateau pendant le carrousel. Autant s'en servir."
+    },
+    {
+     "q": "Quel indice révèle le mieux la future compo d'un adversaire ?",
+     "a": [
+      "Le trait le plus haut affiché",
+      "Ses objets terminés et ses augments",
+      "Son nombre de champions"
+     ],
+     "ok": 1,
+     "why": "On change facilement de champions, presque jamais d'objets ou d'augments."
+    }
+   ],
+   "sources": [
+    "ninja-tempo",
+    "elbroc"
+   ],
+   "train": "expert"
+  },
+  {
+   "id": "x-bloquer",
+   "step": 2,
+   "name": "Gêner les adversaires",
+   "face": "DA_Thresh19",
+   "goal": "Ralentir le joueur le plus fort sans te ralentir toi-même.",
+   "blocks": [
+    {
+     "p": "Tu n'as pas besoin de battre tout le monde. Parfois, 8 PO bien placées empêchent un adversaire de devenir imbattable."
+    },
+    {
+     "h": "Rendre un 3 étoiles impossible"
+    },
+    {
+     "p": "Il faut 9 copies pour un 3 étoiles, et la réserve est limitée. Si toi et les autres en tenez assez, l'adversaire **ne peut plus** y arriver, quel que soit son or."
+    },
+    {
+     "w": "block"
+    },
+    {
+     "p": "Pour un champion à 4 PO, **2 copies sur ton banc suffisent**. Ce blocage vaut de l'or : un 4 PO à 3 étoiles gagne presque tous ses combats."
+    },
+    {
+     "tip": "Ces nombres comptent les copies tenues par tous les joueurs sauf lui. Un duplicateur de champion peut contourner le blocage : regarde s'il en a un."
+    },
+    {
+     "h": "Quand bloquer"
+    },
+    {
+     "do": [
+      "Il a 6 ou 7 copies et tu vois la suivante dans ta boutique.",
+      "Tu as une place libre et tu ne perds pas plus de 1 PO d'intérêt.",
+      "Vous êtes 4 ou moins : il sera souvent ton prochain adversaire."
+     ],
+     "dont": [
+      "Bloquer à l'étape 2 : il y a trop de copies en jeu.",
+      "Garder ces champions pendant ta grosse relance s'ils prennent les places qu'il te faut.",
+      "Revendre trop tôt : les copies retournent aussitôt dans la réserve."
+     ]
+    },
+    {
+     "p": "Une copie bloquée n'est pas une dépense : un 1 étoile se revend au prix d'achat. Tu paies seulement la place et, parfois, un palier d'intérêt."
+    },
+    {
+     "h": "Prendre au carrousel ce qu'il lui faut"
+    },
+    {
+     "p": "Si aucun objet ne change ta partie, prends celui qui compléterait l'équipe la plus forte. Repère **avant** le carrousel le composant qui manque à son champion principal, et cherche-le en premier."
+    },
+    {
+     "p": "Attention : les joueurs qui ont le plus de PV choisissent en dernier. Si tu es en tête, tu pourras rarement bloquer."
+    },
+    {
+     "h": "Mettre la pression"
+    },
+    {
+     "l": [
+      "**Un niveau d'avance** : passer niveau 5 en 2-3 ou niveau 6 en 3-1 oblige ceux qui économisent à dépenser trop tôt.",
+      "**Casser une série** : battre un joueur en série lui coûte jusqu'à 3 PO par manche.",
+      "**Finir les faibles** : un joueur éliminé rend ses copies à la réserve et te rapproche du top 4."
+     ]
+    },
+    {
+     "h": "Le cas des champions à débloquer"
+    },
+    {
+     "p": "Tu ne peux bloquer un champion à débloquer que si tu l'as débloqué aussi. À 4 et 5 PO, il devient plus rare pour son propriétaire après 3 copies, **tant que** moins de quatre joueurs l'ont débloqué. Le débloquer sans en avoir besoin peut donc aider ton adversaire."
+    }
+   ],
+   "recap": [
+    "2 copies d'un 4 PO sur ton banc empêchent son 3 étoiles.",
+    "Au carrousel, un bon refus vaut parfois un bon choix.",
+    "Gêner ne doit jamais affaiblir ta propre équipe."
+   ],
+   "quiz": [
+    {
+     "q": "Un adversaire a 7 copies de Jhin (4 PO). Combien de copies les autres joueurs doivent-ils tenir pour empêcher son 3 étoiles ?",
+     "a": [
+      "1",
+      "2",
+      "4"
+     ],
+     "ok": 1,
+     "why": "La réserve contient 10 copies. Si 2 sont prises ailleurs, il n'en reste que 8 au maximum pour lui, et il lui en faut 9."
+    },
+    {
+     "q": "Tu gardes 2 copies à 4 PO pour bloquer. Combien perds-tu quand tu les revends ?",
+     "a": [
+      "0 PO",
+      "2 PO",
+      "8 PO"
+     ],
+     "ok": 0,
+     "why": "Un 1 étoile se revend toujours au prix d'achat. Seul un palier d'intérêt manqué te coûte quelque chose."
+    },
+    {
+     "q": "Pourquoi bloquer un champion à 1 PO est-il rarement utile ?",
+     "a": [
+      "Il est faible",
+      "Il existe en 30 copies : il faudrait en retirer 22",
+      "On ne peut pas l'acheter"
+     ],
+     "ok": 1,
+     "why": "Avec une réserve aussi grande, une ou deux copies ne changent presque rien."
+    }
+   ],
+   "sources": [
+    "calcul",
+    "metabot",
+    "carrousel",
+    "ninja-tempo",
+    "p191"
+   ],
+   "train": "expert"
+  },
+  {
+   "id": "x-placement",
+   "step": 2,
+   "name": "La guerre du placement",
+   "face": "DA_Zoe19",
+   "goal": "Gagner des combats serrés en déplaçant deux champions.",
+   "blocks": [
+    {
+     "p": "À niveau égal, le placement décide. Et il ne coûte rien."
+    },
+    {
+     "h": "Contre qui te placer ?"
+    },
+    {
+     "p": "Tu n'affrontes pas n'importe qui : par exemple, tu ne retombes pas tout de suite sur celui que tu viens de combattre, tant qu'il reste assez de joueurs. Dans la liste des joueurs, une **marque** signale ceux que tu peux rencontrer. Regarde seulement ceux-là."
+    },
+    {
+     "ol": [
+      "Repère les adversaires marqués.",
+      "Place-toi contre le plus dangereux que tu peux battre.",
+      "Fais ton dernier déplacement dans les dernières secondes : l'autre n'a plus le temps de répondre."
+     ]
+    },
+    {
+     "h": "Les menaces du set 19"
+    },
+    {
+     "table": {
+      "head": [
+       "Ennemi",
+       "Ce qu'il vise",
+       "Ta réponse"
+      ],
+      "rows": [
+       [
+        "[[champion:DA_Thresh19]]",
+        "L'ennemi le plus éloigné, toutes les 6 secondes",
+        "Mets un champion secondaire dans le coin le plus loin de lui"
+       ],
+       [
+        "[[champion:DA_Zoe19]]",
+        "Vers le plus éloigné, mais touche le premier sur la trajectoire",
+        "Garde un tank entre elle et ton fond"
+       ],
+       [
+        "[[champion:DA_Elise19]]",
+        "Celui qui a fait le plus de dégâts, mais la toile touche le premier rencontré",
+        "Un allié dans l'axe la bloque"
+       ],
+       [
+        "[[champion:DA_Locke19]]",
+        "Le plus éloigné à 4 cases, puis il se téléporte dessus",
+        "Éloigne ton champion principal à plus de 4 cases"
+       ],
+       [
+        "[[champion:DA_Evelynn19]]",
+        "Elle apparaît derrière sa cible au début du combat",
+        "Éloigne ton champion principal du tank qui lui fait face"
+       ],
+       [
+        "[[champion:DA_Syndra19]]",
+        "Son ballon rebondit vers l'ennemi derrière qui a le moins d'objets",
+        "Ne colle pas deux champions fragiles derrière ton tank"
+       ],
+       [
+        "[[champion:DA_Mordekaiser19]]",
+        "Il attire les 4 ennemis les plus proches",
+        "Laisse un espace entre tes deux premières lignes"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "L'appât"
+    },
+    {
+     "w": "board",
+     "carry": "DA_Ashe19",
+     "note": "Ziggs et Lulu occupent les deux coins : ce sont eux les plus éloignés, pas Ashe.",
+     "at": {
+      "2": "DA_Taric19",
+      "3": "DA_Zac19",
+      "4": "DA_Annie19",
+      "21": "DA_Ziggs19",
+      "23": "DA_Ashe19",
+      "27": "DA_Lulu19"
+     }
+    },
+    {
+     "h": "Le coin fermé"
+    },
+    {
+     "w": "board",
+     "carry": "DA_Ashe19",
+     "note": "Toutes les cases voisines d'Ashe sont prises : un ennemi qui plonge ne peut pas atterrir à côté d'elle.",
+     "at": {
+      "1": "DA_Taric19",
+      "2": "DA_Zac19",
+      "14": "DA_Annie19",
+      "15": "DA_Lulu19",
+      "21": "DA_Ashe19",
+      "22": "DA_Ziggs19"
+     }
+    },
+    {
+     "p": "Ce coin fermé protège des plongeurs, mais regroupe ton équipe. Ne l'utilise pas contre de gros effets de zone."
+    },
+    {
+     "h": "D'autres réglages utiles"
+    },
+    {
+     "l": [
+      "**Garde du corps** : ton tank le plus solide juste dans l'axe de ton champion principal.",
+      "**Combattant au contact en 2e rangée** : il entre après les premiers dégâts.",
+      "**Un tank dans le coin avant** : il retient les ennemis de ce côté et allonge leur chemin.",
+      "**Changer de côté** toutes les deux ou trois manches : une équipe qui ne bouge jamais est facile à contrer."
+     ]
+    },
+    {
+     "p": "Quand il ne reste que deux ou trois joueurs, tu affrontes toujours les mêmes. Regarde leur plateau à **chaque** manche, sans exception."
+    }
+   ],
+   "recap": [
+    "Regarde seulement les adversaires marqués.",
+    "Dans les coins, un appât plutôt que ton champion principal si l'ennemi vise loin.",
+    "Dernier déplacement dans les dernières secondes."
+   ],
+   "quiz": [
+    {
+     "q": "L'adversaire joue Thresh. Qui mets-tu dans le coin le plus éloigné de lui ?",
+     "a": [
+      "Mon champion principal",
+      "Un champion secondaire",
+      "Personne ne risque rien"
+     ],
+     "ok": 1,
+     "why": "Thresh captive l'ennemi le plus éloigné. Autant qu'il prenne un champion dont tu peux te passer."
+    },
+    {
+     "q": "Pourquoi bouger dans les dernières secondes ?",
+     "a": [
+      "Les champions sont plus rapides",
+      "L'adversaire n'a plus le temps de s'adapter",
+      "C'est obligatoire"
+     ],
+     "ok": 1,
+     "why": "Lui aussi te regarde. Un déplacement tardif annule sa préparation."
+    },
+    {
+     "q": "Quand éviter le « coin fermé » ?",
+     "a": [
+      "Contre un ennemi qui plonge",
+      "Contre de gros effets de zone",
+      "Contre des tanks"
+     ],
+     "ok": 1,
+     "why": "Il regroupe tes champions : une seule compétence de zone les toucherait tous."
+    }
+   ],
+   "sources": [
+    "tftips",
+    "elbroc",
+    "ninja-place",
+    "ninja-carry",
+    "jeu"
+   ],
+   "train": "expert"
+  },
+  {
+   "id": "x-fin",
+   "step": 2,
+   "name": "Gagner des places à la fin",
+   "face": "DA_Taliyah19",
+   "goal": "Transformer une 5e place en 3e, et une 3e en victoire.",
+   "blocks": [
+    {
+     "p": "À partir de l'étape 5, chaque manche peut éliminer quelqu'un. Les bons choix ne sont plus les mêmes qu'avant."
+    },
+    {
+     "h": "La règle des deux vies"
+    },
+    {
+     "p": "Si deux défaites de plus t'éliminent, l'or n'a plus de valeur : dépense **tout** jusqu'à être stable. Vends aussi le banc inutile, chaque PO est une demi-relance."
+    },
+    {
+     "h": "Niveau 8 ou niveau 9 ?"
+    },
+    {
+     "table": {
+      "head": [
+       "Ta situation",
+       "Choix"
+      ],
+      "rows": [
+       [
+        "Ton champion principal ou ton tank principal est encore à 1 étoile",
+        "Reste niveau 8 et relance"
+       ],
+       [
+        "Les deux ont 2 étoiles",
+        "Passe niveau 9 dès que tu peux le payer"
+       ],
+       [
+        "Plus que deux vies",
+        "Reste au niveau actuel et relance"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Le niveau 9 change peu les champions à 4 PO, de 30 à 33 %. Il change surtout les champions à 5 PO : de 3 à 15 %, soit cinq fois plus."
+    },
+    {
+     "h": "2 étoiles ou légendaire ?"
+    },
+    {
+     "p": "Passer ton champion à 4 PO à 2 étoiles vaut presque toujours plus qu'ajouter un champion à 5 PO à 1 étoile. Cherche les légendaires quand **tout le reste** est à 2 étoiles."
+    },
+    {
+     "h": "Jouer la place"
+    },
+    {
+     "do": [
+      "Compter les vies des autres : qui peut tomber à cette manche ?",
+      "Te placer contre l'adversaire que tu peux battre, pas contre le plus fort.",
+      "Remplacer un champion sans trait actif par un meilleur, un à la fois.",
+      "Relancer juste après une élimination : la réserve s'est remplie."
+     ],
+     "dont": [
+      "Vendre ton équipe pour en tenter une parfaite à 15 PV.",
+      "Monter niveau 9 pour y arriver sans or.",
+      "Garder 50 PO en réserve au moment d'être éliminé."
+     ]
+    },
+    {
+     "tip": "Même battu, tu peux gagner une place : chaque champion ennemi éliminé te rend 1 PV. Contre une équipe trop forte, place-toi pour en tuer deux ou trois, pas pour gagner."
+    },
+    {
+     "h": "Ta routine d'expert, à chaque manche"
+    },
+    {
+     "ol": [
+      "**Or** : suis-je près d'une dizaine ?",
+      "**XP** : le niveau suivant est-il à 4 PO ?",
+      "**Banc** : qu'est-ce qui ne sert plus ?",
+      "**Adversaires marqués** : lequel est dangereux, où est son champion principal ?",
+      "**Placement** : dernier réglage dans les dernières secondes.",
+      "**Combat** : qui meurt en premier chez moi, et pourquoi ?"
+     ]
+    },
+    {
+     "p": "N'essaie pas de tout faire d'un coup. Choisis deux habitudes dans le [carnet d'optimisations](#/apprendre/carnet), et ajoute-en une quand elles sont automatiques."
+    }
+   ],
+   "recap": [
+    "Deux vies restantes : dépense tout.",
+    "Niveau 9 seulement avec un champion principal et un tank à 2 étoiles.",
+    "Chaque ennemi tué compte, même dans une défaite."
+   ],
+   "quiz": [
+    {
+     "q": "Étape 5, 34 PV, 40 PO. Ton champion principal est à 1 étoile. Que fais-tu ?",
+     "a": [
+      "Je monte niveau 9",
+      "Je relance au niveau 8",
+      "J'économise jusqu'à 50"
+     ],
+     "ok": 1,
+     "why": "Une défaite coûte 16 à 19 PV : il te reste une ou deux vies. Il te faut de la force tout de suite."
+    },
+    {
+     "q": "Tout ton plateau est à 2 étoiles, tu as 70 PV et 60 PO. Que fais-tu ?",
+     "a": [
+      "Je relance au niveau 8",
+      "Je monte niveau 9 pour chercher des champions à 5 PO",
+      "Je garde tout"
+     ],
+     "ok": 1,
+     "why": "Tu as les PV et l'équipe. Le niveau 9 multiplie par cinq tes chances de voir un champion à 5 PO."
+    },
+    {
+     "q": "Tu vas perdre contre le plus fort. À quoi sert encore ton placement ?",
+     "a": [
+      "À rien",
+      "À éliminer quelques champions pour perdre moins de PV",
+      "À gagner de l'or"
+     ],
+     "ok": 1,
+     "why": "Chaque ennemi en moins te rend 1 PV. Trois de moins, cela peut suffire à passer devant quelqu'un."
+    }
+   ],
+   "sources": [
+    "ninja-fin",
+    "ninja-degats",
+    "ninja-niveaux",
+    "climb"
+   ],
+   "train": "expert"
   }
  ],
+ "notebook": {
+  "kinds": {
+   "or": "Gagner de l'or",
+   "pv": "Garder ses PV",
+   "gene": "Gêner les autres",
+   "force": "Jouer plus juste"
+  },
+  "tips": [
+   {
+    "k": "or",
+    "t": "Vendre pour atteindre la dizaine",
+    "d": "Pendant le combat, vends un 1 étoile inutile si cela te fait passer à 10, 20, 30, 40 ou 50 PO.",
+    "g": "+1 PO par manche",
+    "l": "x-or"
+   },
+   {
+    "k": "or",
+    "t": "Ramasser les orbes tout de suite",
+    "d": "L'or qu'elles contiennent compte pour les intérêts si tu l'as avant la fin du combat.",
+    "g": "+1 PO possible",
+    "l": "x-or"
+   },
+   {
+    "k": "or",
+    "t": "Dépenser tout ce qui dépasse 50",
+    "d": "Au-delà de 50 PO, l'or ne rapporte rien. Achète de l'XP ou relance.",
+    "g": "Aucun or qui dort",
+    "l": "x-or"
+   },
+   {
+    "k": "or",
+    "t": "Attendre l'XP gratuite",
+    "d": "Chaque manche donne 2 XP. Si tu n'as pas besoin du niveau maintenant, attends.",
+    "g": "2 PO par manche",
+    "l": "x-or"
+   },
+   {
+    "k": "or",
+    "t": "Acheter les 4 derniers XP",
+    "d": "S'il manque 4 XP ou moins, le niveau ne coûte que 4 PO.",
+    "g": "1 champion de plus",
+    "l": "niveaux"
+   },
+   {
+    "k": "or",
+    "t": "Porteurs d'objets à 1 PO",
+    "d": "Même à 2 étoiles, ils se revendent sans perte.",
+    "g": "+1 PO par échange",
+    "l": "x-objets"
+   },
+   {
+    "k": "or",
+    "t": "Verrouiller avec parcimonie",
+    "d": "Verrouiller fait perdre une boutique gratuite. Seulement pour une copie importante.",
+    "g": "2 PO",
+    "l": "x-or"
+   },
+   {
+    "k": "or",
+    "t": "Garder les paires de l'étape 2",
+    "d": "Un 1 étoile se revend au même prix : garder une paire ne coûte que la place.",
+    "g": "Des relances en moins",
+    "l": "x-or"
+   },
+   {
+    "k": "or",
+    "t": "Protéger une série de 5 ou 6",
+    "d": "4 PO d'XP pour rester en tête valent mieux qu'un palier d'intérêt.",
+    "g": "Jusqu'à 3 PO par manche",
+    "l": "x-series"
+   },
+   {
+    "k": "or",
+    "t": "S'arrêter à 32 PO",
+    "d": "Compo à relances, étape 3 : à 32 PO, tu reviens à 50 en deux manches.",
+    "g": "Intérêts vite retrouvés",
+    "l": "x-relance"
+   },
+   {
+    "k": "or",
+    "t": "Garder 10 PO au niveau 8",
+    "d": "Après la grosse relance, conserve un palier, sauf en danger.",
+    "g": "+1 PO par manche",
+    "l": "x-relance"
+   },
+   {
+    "k": "pv",
+    "t": "Compter en vies",
+    "d": "Divise tes PV par la perte habituelle de l'étape. Deux vies : tu dépenses tout.",
+    "g": "Une élimination évitée",
+    "l": "x-series"
+   },
+   {
+    "k": "pv",
+    "t": "Perdre en tuant",
+    "d": "Même dans une défaite prévue, garde de quoi éliminer des ennemis.",
+    "g": "1 PV par ennemi tué",
+    "l": "x-series"
+   },
+   {
+    "k": "pv",
+    "t": "Fixer sa sortie de série",
+    "d": "Avant de perdre exprès, choisis la manche où tu arrêtes.",
+    "g": "20 à 30 PV",
+    "l": "x-series"
+   },
+   {
+    "k": "pv",
+    "t": "Fabriquer tôt à l'étape 2",
+    "d": "Un objet moyen maintenant sert à tous les combats suivants.",
+    "g": "Des défaites en moins",
+    "l": "x-objets"
+   },
+   {
+    "k": "pv",
+    "t": "2 étoiles avant les traits",
+    "d": "Un 2 étoiles sans trait bat souvent un 1 étoile qui complète un trait.",
+    "g": "Une équipe plus solide",
+    "l": "plan"
+   },
+   {
+    "k": "pv",
+    "t": "Suivre le rythme des autres",
+    "d": "S'ils accélèrent, stabilise plus tôt. S'ils économisent, économise aussi.",
+    "g": "10 PV par défaite évitée",
+    "l": "x-tempo"
+   },
+   {
+    "k": "pv",
+    "t": "Relancer après une élimination",
+    "d": "Les copies du joueur éliminé viennent de revenir dans la réserve.",
+    "g": "Plus de chances",
+    "l": "x-relance"
+   },
+   {
+    "k": "gene",
+    "t": "Tenir 2 copies d'un 4 PO",
+    "d": "Avec 2 copies hors de sa portée, personne ne peut atteindre 9 sur 10.",
+    "g": "3 étoiles impossible",
+    "l": "x-bloquer"
+   },
+   {
+    "k": "gene",
+    "t": "Tenir 1 copie d'un 5 PO",
+    "d": "Il n'existe que 9 copies : une seule suffit à empêcher le 3 étoiles.",
+    "g": "3 étoiles impossible",
+    "l": "x-bloquer"
+   },
+   {
+    "k": "gene",
+    "t": "Refuser au carrousel",
+    "d": "Si rien ne t'aide vraiment, prends l'objet qui manque au plus fort.",
+    "g": "Un objet clé en moins pour lui",
+    "l": "x-bloquer"
+   },
+   {
+    "k": "gene",
+    "t": "Prendre un niveau d'avance",
+    "d": "Niveau 5 en 2-3 ou niveau 6 en 3-1 force les autres à dépenser trop tôt.",
+    "g": "Leur économie cassée",
+    "l": "x-bloquer"
+   },
+   {
+    "k": "gene",
+    "t": "Relancer avant les autres",
+    "d": "Champion disputé ? Relance dès la 4-1 : le premier servi vide la réserve.",
+    "g": "Des copies en moins pour eux",
+    "l": "x-relance"
+   },
+   {
+    "k": "gene",
+    "t": "Bouger au dernier moment",
+    "d": "Un déplacement dans les dernières secondes annule leur préparation.",
+    "g": "Un combat serré gagné",
+    "l": "x-placement"
+   },
+   {
+    "k": "gene",
+    "t": "Ne pas débloquer pour rien",
+    "d": "À 4 ou 5 PO, quand quatre joueurs ont débloqué un champion, il redevient fréquent pour tous.",
+    "g": "Un avantage en moins pour lui",
+    "l": "x-bloquer"
+   },
+   {
+    "k": "gene",
+    "t": "Ne pas revendre trop tôt",
+    "d": "Les copies que tu revends retournent aussitôt dans la réserve commune.",
+    "g": "Blocage conservé",
+    "l": "x-bloquer"
+   },
+   {
+    "k": "force",
+    "t": "Regarder pendant le carrousel",
+    "d": "Ton plateau est bloqué : profites-en pour voir les sept autres.",
+    "g": "Du temps gagné",
+    "l": "x-tempo"
+   },
+   {
+    "k": "force",
+    "t": "Suivre les adversaires marqués",
+    "d": "La liste des joueurs montre qui tu peux affronter. Ignore les autres.",
+    "g": "Du temps gagné",
+    "l": "x-placement"
+   },
+   {
+    "k": "force",
+    "t": "Monter, puis relancer",
+    "d": "Au niveau 8, un champion à 4 PO est trois fois plus fréquent qu'au niveau 7.",
+    "g": "Des chances doublées",
+    "l": "x-relance"
+   },
+   {
+    "k": "force",
+    "t": "35 PO après le niveau 8",
+    "d": "En dessous, attends la 4-5 si tes PV le permettent.",
+    "g": "Une relance qui aboutit",
+    "l": "x-relance"
+   },
+   {
+    "k": "force",
+    "t": "Vider le banc avant de relancer",
+    "d": "Il te faut des places pour acheter toutes les paires utiles.",
+    "g": "Aucune copie manquée",
+    "l": "x-relance"
+   },
+   {
+    "k": "force",
+    "t": "Un appât dans le coin",
+    "d": "Contre Thresh, mets un champion secondaire au plus loin.",
+    "g": "Ton champion principal libre",
+    "l": "x-placement"
+   },
+   {
+    "k": "force",
+    "t": "Une scission, une hémorragie",
+    "d": "À l'étape 4, un seul exemplaire de chaque.",
+    "g": "Des tanks qui tombent",
+    "l": "x-objets"
+   },
+   {
+    "k": "force",
+    "t": "Mélanger les défenses du tank",
+    "d": "PV, résistances et durabilité se multiplient. N'en empile pas une seule.",
+    "g": "Un tank plus durable",
+    "l": "x-objets"
+   },
+   {
+    "k": "force",
+    "t": "Surveiller les composants portés",
+    "d": "Deux copies avec un composant chacune créent un objet à la fusion.",
+    "g": "Un objet raté évité",
+    "l": "x-objets"
+   },
+   {
+    "k": "force",
+    "t": "Regarder qui meurt en premier",
+    "d": "Si c'est ton champion principal, change sa place avant la manche suivante.",
+    "g": "Une erreur corrigée",
+    "l": "placement"
+   }
+  ]
+ },
  "glossary": [
   {
    "w": "Aggro",
@@ -1517,8 +3310,23 @@
    "l": "placement"
   },
   {
+   "w": "All-in",
+   "d": "Dépenser tout son or, sans rien garder.",
+   "l": "x-relance"
+  },
+  {
+   "w": "Amincir la réserve",
+   "d": "Acheter des champions dont on n'a pas besoin pour voir plus souvent les autres. Effet très faible.",
+   "l": "x-relance"
+  },
+  {
    "w": "Amplification des dégâts",
    "d": "Augmente tous les dégâts infligés."
+  },
+  {
+   "w": "Appât",
+   "d": "Champion secondaire placé pour attirer une compétence ou un ennemi à la place du champion principal.",
+   "l": "x-placement"
   },
   {
    "w": "Artefact",
@@ -1534,6 +3342,11 @@
    "w": "Banc",
    "d": "Les places sous ton plateau. Les champions du banc ne combattent pas.",
    "l": "boutique"
+  },
+  {
+   "w": "Bloquer, deny",
+   "d": "Prendre un champion ou un objet pour empêcher un adversaire de l'avoir.",
+   "l": "x-bloquer"
   },
   {
    "w": "Bouclier",
@@ -1664,6 +3477,11 @@
    "l": "adversaires"
   },
   {
+   "w": "Plongeur",
+   "d": "Ennemi qui passe derrière ta première ligne pour attaquer ton fond.",
+   "l": "x-placement"
+  },
+  {
    "w": "PO",
    "d": "Pièces d'or.",
    "l": "or"
@@ -1756,6 +3574,11 @@
    "w": "Trait unique",
    "d": "Trait porté par un seul champion, actif dès qu'il est sur le plateau.",
    "l": "traits"
+  },
+  {
+   "w": "Vies",
+   "d": "Nombre de défaites que tu peux encore encaisser à cette étape.",
+   "l": "x-series"
   }
  ],
  "keys": [

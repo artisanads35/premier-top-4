@@ -29,6 +29,18 @@
   "reserve": {
    "name": "Taille de la réserve, TFT Academy (set 19)",
    "url": "https://tftacademy.com/tools/tables"
+  },
+  "serie": {
+   "name": "TFT Ninja, séries de victoires",
+   "url": "https://tft.ninja/guides/strategy/win-streaking"
+  },
+  "relance": {
+   "name": "TFTClimb, guide des relances",
+   "url": "https://www.tftclimb.com/en/guides/tft-rolldown-guide"
+  },
+  "economie": {
+   "name": "TFT Ninja, économie",
+   "url": "https://tft.ninja/guides/game-mechanics/economy"
   }
  },
  "exercises": [
@@ -1830,6 +1842,552 @@
     }
    ],
    "rule": "Regarde quels dégâts tu vas subir avant de fabriquer un objet de tank : armure contre le physique, résistance magique contre la magie.",
+   "source": "jeu"
+  },
+  {
+   "id": "x-vente",
+   "kind": "expert",
+   "title": "Un PO avant le palier",
+   "stage": "3-3",
+   "level": 6,
+   "gold": 39,
+   "hp": 72,
+   "board": [
+    [
+     "DA_Nasus19",
+     2,
+     []
+    ],
+    [
+     "DA_Taric19",
+     2,
+     []
+    ],
+    [
+     "DA_Annie19",
+     1,
+     []
+    ],
+    [
+     "DA_Samira19",
+     2,
+     [
+      "DA_InfinityEdge"
+     ]
+    ],
+    [
+     "DA_Lucian19",
+     1,
+     []
+    ],
+    [
+     "DA_Lulu19",
+     1,
+     []
+    ]
+   ],
+   "bench": [
+    [
+     "DA_Olaf19",
+     1,
+     []
+    ],
+    [
+     "DA_Lucian19",
+     1,
+     []
+    ]
+   ],
+   "components": [],
+   "note": "Le combat vient de commencer. Ton plateau est déjà en train de se battre.",
+   "ask": "Que fais-tu de ton banc ?",
+   "options": [
+    {
+     "text": "Je vends Olaf",
+     "verdict": "buy",
+     "why": "Il est remboursé 1 PO. Tu passes à 40 PO avant le calcul des intérêts : +1 PO, sans rien perdre."
+    },
+    {
+     "text": "Je vends Lucian",
+     "verdict": "skip",
+     "why": "Tu atteins 41 PO, mais tu casses une paire utile. Retrouver cette copie coûterait plus cher que l'intérêt gagné."
+    },
+    {
+     "text": "Je ne touche à rien",
+     "verdict": "skip",
+     "why": "À 39 PO, tu touches 3 PO d'intérêts au lieu de 4, pour garder un champion qui ne sert pas."
+    }
+   ],
+   "rule": "Le combat est le bon moment pour ajuster ton or. Vends d'abord les 1 étoile sans avenir, jamais une paire utile.",
+   "source": "economie"
+  },
+  {
+   "id": "x-serie",
+   "kind": "expert",
+   "title": "La série vaut-elle un palier ?",
+   "stage": "3-1",
+   "level": 5,
+   "gold": 31,
+   "hp": 94,
+   "board": [
+    [
+     "DA_Taric19",
+     2,
+     []
+    ],
+    [
+     "DA_Nasus19",
+     2,
+     []
+    ],
+    [
+     "DA_Olaf19",
+     2,
+     []
+    ],
+    [
+     "DA_Samira19",
+     2,
+     [
+      "DA_InfinityEdge"
+     ]
+    ],
+    [
+     "DA_Lulu19",
+     1,
+     []
+    ]
+   ],
+   "bench": [
+    [
+     "DA_Annie19",
+     1,
+     []
+    ]
+   ],
+   "components": [],
+   "note": "Tu as 5 victoires de suite. Il te manque 4 XP pour le niveau 6, et tes prochains adversaires viennent d'y passer.",
+   "ask": "Que fais-tu ?",
+   "options": [
+    {
+     "text": "J'achète 4 XP et je pose Annie",
+     "verdict": "buy",
+     "why": "Tu perds 1 PO d'intérêt en passant à 27 PO, mais tu as bien plus de chances de garder une série qui paie 3 PO par manche."
+    },
+    {
+     "text": "Je garde mes 31 PO",
+     "verdict": "skip",
+     "why": "Tu protèges 1 PO d'intérêt et tu risques une série qui rapporte trois fois plus, avec 6 PV de perte de base en cas de défaite."
+    },
+    {
+     "text": "Je relance pour renforcer l'équipe",
+     "verdict": "ok",
+     "why": "L'idée est bonne, mais le résultat est incertain. Un sixième champion est garanti pour 4 PO."
+    }
+   ],
+   "rule": "Avec 5 ou 6 victoires de suite, protéger la série vaut mieux qu'un palier d'intérêt.",
+   "source": "serie"
+  },
+  {
+   "id": "x-blocage",
+   "kind": "expert",
+   "title": "Il cherche son Jhin à 3 étoiles",
+   "stage": "5-3",
+   "level": 8,
+   "gold": 58,
+   "hp": 55,
+   "board": [
+    [
+     "DA_KSante19",
+     2,
+     []
+    ],
+    [
+     "DA_Galio19",
+     2,
+     []
+    ],
+    [
+     "DA_Zac19",
+     2,
+     [
+      "DA_WarmogsArmor"
+     ]
+    ],
+    [
+     "DA_Vayne19",
+     2,
+     [
+      "DA_GuinsoosRageblade",
+      "DA_InfinityEdge",
+      "DA_GiantSlayer"
+     ]
+    ],
+    [
+     "DA_Kaisa19",
+     2,
+     []
+    ],
+    [
+     "DA_Thresh19",
+     1,
+     []
+    ],
+    [
+     "DA_Lulu19",
+     2,
+     []
+    ],
+    [
+     "DA_Jinx19",
+     1,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [],
+   "note": "Vous êtes cinq. Le joueur le plus fort a 7 copies de Jhin. Deux Jhin apparaissent dans ta boutique, et ton banc est vide.",
+   "ask": "Que fais-tu ?",
+   "options": [
+    {
+     "text": "J'achète les deux Jhin et je les garde",
+     "verdict": "buy",
+     "why": "Il existe 10 Jhin. Avec 2 chez toi, il ne peut plus en réunir 9. Tu gardes 50 PO, donc tous tes intérêts, et les Jhin se revendent à leur prix."
+    },
+    {
+     "text": "J'en achète un seul",
+     "verdict": "skip",
+     "why": "Il en resterait 9 en jeu, juste assez pour lui. Un seul Jhin rend le 3 étoiles plus difficile, pas impossible."
+    },
+    {
+     "text": "Je relance, ce n'est pas mon champion",
+     "verdict": "skip",
+     "why": "Les deux copies repartent dans la réserve. Tu lui rends service pour 2 PO."
+    }
+   ],
+   "rule": "Pour un champion à 4 PO, deux copies gardées ailleurs suffisent à empêcher un 3 étoiles.",
+   "source": "reserve"
+  },
+  {
+   "id": "x-elimine",
+   "kind": "expert",
+   "title": "Un joueur vient de tomber",
+   "stage": "5-1",
+   "level": 8,
+   "gold": 42,
+   "hp": 41,
+   "board": [
+    [
+     "DA_KSante19",
+     2,
+     []
+    ],
+    [
+     "DA_Galio19",
+     2,
+     []
+    ],
+    [
+     "DA_Zac19",
+     1,
+     []
+    ],
+    [
+     "DA_Vayne19",
+     1,
+     [
+      "DA_GuinsoosRageblade",
+      "DA_InfinityEdge"
+     ]
+    ],
+    [
+     "DA_Kaisa19",
+     2,
+     []
+    ],
+    [
+     "DA_Samira19",
+     2,
+     []
+    ],
+    [
+     "DA_Lulu19",
+     2,
+     []
+    ],
+    [
+     "DA_Ashe19",
+     2,
+     []
+    ]
+   ],
+   "bench": [
+    [
+     "DA_Vayne19",
+     1,
+     []
+    ]
+   ],
+   "components": [],
+   "note": "Il te manque une Vayne pour les 2 étoiles. Le joueur éliminé à l'instant en avait quatre.",
+   "ask": "Que fais-tu ?",
+   "options": [
+    {
+     "text": "Je relance maintenant",
+     "verdict": "buy",
+     "why": "Ses quatre Vayne viennent de revenir dans la réserve. C'est le meilleur moment, avant que les autres ne les trouvent. À 41 PV, il te faut aussi de la force."
+    },
+    {
+     "text": "J'attends d'avoir 50 PO",
+     "verdict": "skip",
+     "why": "Tu gagnerais 1 PO d'intérêt, et les autres joueurs auraient le temps de prendre ces copies."
+    },
+    {
+     "text": "Je remplace Vayne par un autre champion",
+     "verdict": "skip",
+     "why": "Elle a déjà deux objets et une copie sur le banc : il n'en manque qu'une, et la réserve vient de se remplir."
+    }
+   ],
+   "rule": "Un joueur éliminé rend toutes ses copies. Retiens ce qu'il tenait, et relance juste après.",
+   "source": "reserve"
+  },
+  {
+   "id": "x-trentedeux",
+   "kind": "expert",
+   "title": "Jusqu'où descendre ?",
+   "stage": "3-2",
+   "level": 6,
+   "gold": 54,
+   "hp": 68,
+   "board": [
+    [
+     "DA_Ashe19",
+     2,
+     [
+      "DA_InfinityEdge"
+     ]
+    ],
+    [
+     "DA_Taric19",
+     2,
+     []
+    ],
+    [
+     "DA_Annie19",
+     2,
+     []
+    ],
+    [
+     "DA_Lulu19",
+     1,
+     []
+    ],
+    [
+     "DA_Lucian19",
+     1,
+     []
+    ],
+    [
+     "DA_Nasus19",
+     1,
+     []
+    ]
+   ],
+   "bench": [
+    [
+     "DA_Ashe19",
+     2,
+     []
+    ],
+    [
+     "DA_Nasus19",
+     1,
+     []
+    ]
+   ],
+   "components": [],
+   "note": "Tu joues une compo à champions de 2 PO, et tu cherches Ashe à 3 étoiles. Tu commences à relancer.",
+   "ask": "À combien de PO t'arrêtes-tu ?",
+   "options": [
+    {
+     "text": "Vers 32 PO",
+     "verdict": "buy",
+     "why": "Onze relances, et tu retrouves 50 PO en environ deux manches. Tu pourras relancer encore à l'étape 3."
+    },
+    {
+     "text": "À 0 PO",
+     "verdict": "skip",
+     "why": "Avec 68 PV, tu n'es pas en danger. Tu perdrais tes intérêts pendant plusieurs manches, sans garantie de trouver."
+    },
+    {
+     "text": "À 50 PO",
+     "verdict": "ok",
+     "why": "C'est la relance lente. Elle est sûre, mais deux relances par manche risquent de te faire arriver trop tard."
+    }
+   ],
+   "rule": "Compo à relances, étape 3 : descends jusqu'à 32 PO environ, pour revenir vite à 50.",
+   "source": "relance"
+  },
+  {
+   "id": "x-vies",
+   "kind": "expert",
+   "title": "Une vie, pas trente PV",
+   "stage": "5-5",
+   "level": 8,
+   "gold": 52,
+   "hp": 30,
+   "board": [
+    [
+     "DA_KSante19",
+     2,
+     []
+    ],
+    [
+     "DA_Galio19",
+     2,
+     []
+    ],
+    [
+     "DA_Zac19",
+     2,
+     []
+    ],
+    [
+     "DA_Jhin19",
+     1,
+     [
+      "DA_InfinityEdge",
+      "DA_LastWhisper",
+      "DA_GiantSlayer"
+     ]
+    ],
+    [
+     "DA_Kaisa19",
+     2,
+     []
+    ],
+    [
+     "DA_Thresh19",
+     1,
+     []
+    ],
+    [
+     "DA_Lulu19",
+     2,
+     []
+    ],
+    [
+     "DA_Samira19",
+     2,
+     []
+    ]
+   ],
+   "bench": [
+    [
+     "DA_Jhin19",
+     1,
+     []
+    ]
+   ],
+   "components": [],
+   "note": "Tes derniers combats perdus t'ont coûté 17 PV en moyenne.",
+   "ask": "Que fais-tu de ton or ?",
+   "options": [
+    {
+     "text": "Je relance, jusqu'à 0 s'il le faut",
+     "verdict": "buy",
+     "why": "À 30 PV, une seconde défaite t'élimine. Jhin à 2 étoiles est l'amélioration la plus importante, et l'or gardé ne te sauvera pas."
+    },
+    {
+     "text": "J'achète de l'XP pour le niveau 9",
+     "verdict": "skip",
+     "why": "Le niveau 9 demande 68 XP au total. Tu n'aurais plus rien pour améliorer Jhin, encore à 1 étoile."
+    },
+    {
+     "text": "Je garde 50 PO et je relance une fois",
+     "verdict": "skip",
+     "why": "Une seule relance trouve rarement Jhin. Tu risques d'être éliminé avec 50 PO."
+    }
+   ],
+   "rule": "Divise tes PV par ta perte habituelle. S'il reste deux vies ou moins, tout l'or devient de la force.",
+   "source": "relance"
+  },
+  {
+   "id": "x-appat",
+   "kind": "expert",
+   "title": "Le coin de Thresh",
+   "stage": "5-2",
+   "level": 8,
+   "gold": 30,
+   "hp": 46,
+   "board": [
+    [
+     "DA_Taric19",
+     2,
+     []
+    ],
+    [
+     "DA_Zac19",
+     2,
+     []
+    ],
+    [
+     "DA_Galio19",
+     2,
+     []
+    ],
+    [
+     "DA_Ashe19",
+     2,
+     [
+      "DA_InfinityEdge",
+      "DA_LastWhisper",
+      "DA_GuinsoosRageblade"
+     ]
+    ],
+    [
+     "DA_Kaisa19",
+     2,
+     []
+    ],
+    [
+     "DA_Lulu19",
+     2,
+     []
+    ],
+    [
+     "DA_Lucian19",
+     2,
+     []
+    ],
+    [
+     "DA_Annie19",
+     2,
+     []
+    ]
+   ],
+   "bench": [],
+   "components": [],
+   "note": "Tu peux affronter un joueur dont Thresh captive, toutes les 6 secondes, l'ennemi le plus éloigné. Ashe porte tes trois objets.",
+   "ask": "Qui mets-tu dans le coin le plus loin de Thresh ?",
+   "options": [
+    {
+     "text": "Lulu",
+     "verdict": "buy",
+     "why": "Elle prend la première captivité à la place d'Ashe, qui peut attaquer librement dès le début."
+    },
+    {
+     "text": "Ashe",
+     "verdict": "skip",
+     "why": "C'est la place habituelle d'une tireuse, mais ici elle serait la première captivée."
+    },
+    {
+     "text": "Zac",
+     "verdict": "skip",
+     "why": "Ton tank quitterait la première ligne, et toute l'équipe serait exposée."
+    }
+   ],
+   "rule": "Contre un effet qui vise le plus éloigné, mets un champion secondaire dans le coin.",
    "source": "jeu"
   }
  ]
